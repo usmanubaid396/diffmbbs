@@ -8,6 +8,14 @@ with sync_playwright() as pw:
         p.set_default_timeout(4000)
         p.on('pageerror',lambda e:print(e))
         p.goto(os.getenv('QUIZ_URL', 'http://localhost:4173/#final-year'))
+        # Simulate the hosting overlay when testing against local static files.
+        if not p.locator("#nl-badge-frame").count():
+            p.evaluate("""()=>{
+                const badge=document.createElement('iframe');
+                badge.id='nl-badge-frame';
+                badge.style.cssText='position:fixed;right:0;bottom:0;width:194px;height:64px;z-index:9999';
+                document.body.append(badge);
+            }""")
         def click(name): p.get_by_role('button',name=name,exact=True).first.click()
         click("Medicine")
         if timed:click('Timed')
