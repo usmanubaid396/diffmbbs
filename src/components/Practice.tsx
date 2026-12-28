@@ -50,11 +50,11 @@ export function Practice(){
     try {
       const data = await loadQuiz({subject,choices,count:size,seed,offset});
       try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset}));} catch {}
-      start(data.questions); window.scrollTo(0,0);
+      start(data.questions); window.scrollTo({top:0,behavior:"instant"});
     } catch {fail(true)} finally {loading(false)}
   }
 
-  if(questions.length) return <Quiz questions={questions} timed={timed} exit={()=>{start([]);window.scrollTo(0,0)}}/>;
+  if(questions.length) return <Quiz questions={questions} timed={timed} exit={()=>{start([]);window.scrollTo({top:0,behavior:"instant"})}}/>;
   return <div className={paper.paper+" practice"}>
     <Header/>
     <main id="main" className={styles.library}>

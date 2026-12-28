@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Clock, Grid3X3 } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { ArrowLeft, ArrowRight, Clock, Grid3X3, X } from "lucide-react";
 import paper from "./MdcatPaper.module.css";
 
 export type Question = {
@@ -12,7 +12,14 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
   const [index,move]=useState(0);
   const [answers,set]=useState<Record<number,string>>({});
   const [done,finish]=useState(false);
-  const [map,show]=useState(false);
+  const dialog=useRef<HTMLDialogElement>(null);
+  const [panel,open]=useState<"map"|"submit"|"exit">("map");
+  const [filter,select]=useState("All");
+  function display(kind:typeof panel){
+    open(kind);
+    select("All");
+    dialog.current?.showModal();
+  }
   const [deadline]=useState(()=>Date.now()+total*60000);
   const [left,tick]=useState(total*60);
   const q=questions[index];
@@ -23,7 +30,7 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
   const clock=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,"0")).join(":");
 
   function jump(i:number){
-    move(i);show(false);window.scrollTo(0,0);
+    dialog.current?.close();move(i);window.scrollTo({top:0,behavior:"instant"});
   }
   useEffect(()=>{
     if(done || !timed) return;
@@ -42,33 +49,60 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
   },[done]);
 
   function submit(){
-    if(answered===total || confirm("Submit with "+(total-answered)+" unanswered?")){
-      finish(true);jump(0);
-    }
+    finish(true);
+    jump(0);
   }
+  const graded=done || !timed;
+  const states=questions.map((item,i)=>!answers[i] ? "Unanswered" :
+    !graded ? "Answered" : answers[i]===item.answer ? "Correct" : "Incorrect");
+  const categories=graded ? ["Correct","Incorrect","Unanswered"] : ["Answered","Unanswered"];
+
   return <main className={paper.paper+" practice session"} id="main">
-    <div className="study-quiz">
-      <header className="spread">
-        <button onClick={()=>{if(done || confirm("Leave this quiz and discard your answers?")) exit()}}><ArrowLeft size={16}/> {done?"New quiz":"Exit"}</button>
-        <strong>{done?"Review":timed?"Timed":"Tutor"}</strong>
-        {timed && !done && <strong role="timer"><Clock size={16}/> {clock}</strong>}
-        <button aria-expanded={map} onClick={()=>show(!map)}><Grid3X3 size={17}/> {answered}/{total}</button>
+    <div className="quiz-page">
+      <header>
+        <div className="spread">
+          <button onClick={()=>done ? exit() : display("exit")}><ArrowLeft size={16}/> {done?"New quiz":"Exit"}</button>
+          {timed && !done ? <strong role="timer"><Clock size={15}/> {clock}</strong> :
+            <strong>{done?"Quiz review":"Tutor"}</strong>}
+          <button aria-label="Question map" aria-haspopup="dialog" onClick={()=>display("map")}><Grid3X3 size={16}/> Map</button>
+        </div>
+        <progress max={total} value={answered} aria-label="Answered"/>
       </header>
-      <progress max={total} value={answered} aria-label="Answered"/>
       {done && <div className={paper.sheet+" results"} role="status">
         <h2>{score} / {total} correct · {Math.round(score*100/total)}%</h2>
         <p>{answered-score} incorrect · {total-answered} unanswered{timed && left===0?" · Time expired":""}</p>
-        <button onClick={()=>show(!map)}>Review questions</button>
+        <button onClick={()=>display("map")}>Review questions</button>
       </div>}
-      {map && <section className={paper.sheet}>
-        <h2>Question map</h2>
-        <div className={paper.map}>{questions.map((item,i)=>{
-          const state=!answers[i]?"Unanswered":!done && timed?"Answered":answers[i]===item.answer?"Correct":"Incorrect";
-          return <button key={i} aria-current={i===index} aria-label={"Question "+(i+1)+", "+state} data-state={state} onClick={()=>jump(i)}>{i+1}</button>
-        })}</div>
-      </section>}
+      <dialog ref={dialog} className="quiz-dialog" aria-labelledby="panel-title">
+        <div className="spread">
+          <h2 id="panel-title">{panel==="map"?"Question map":panel==="submit"?"Submit quiz?":"Leave quiz?"}</h2>
+          <button aria-label="Close" onClick={()=>dialog.current?.close()}><X size={18}/></button>
+        </div>
+        {panel==="map" ? <>
+          <div className="map-filters">
+            {["All",...categories].map(name=><button key={name} aria-pressed={filter===name}
+              data-state={name} onClick={()=>select(name)}>
+              {name} {name==="All"?total:states.filter(s=>s===name).length}
+            </button>)}
+          </div>
+          <div className="numbers" key={filter}>
+            {states.map((state,i)=>filter==="All" || state===filter ?
+              <button key={i} aria-current={i===index} aria-label={"Question "+(i+1)+", "+state}
+                data-state={state} onClick={()=>jump(i)}>{i+1}</button> : null)}
+          </div>
+          {filter!=="All" && !states.some(s=>s===filter) && <p>No questions in this group.</p>}
+        </> : <>
+          <p>{panel==="submit" ? answered+" of "+total+" answered. Submit to review your answers and explanations." :
+            "Your answers will be discarded."}</p>
+          <div className="spread">
+            <button onClick={()=>dialog.current?.close()}>Keep practising</button>
+            <button className="primary" onClick={panel==="submit"?submit:exit}>{panel==="submit"?"Submit quiz":"Leave quiz"}</button>
+          </div>
+        </>}
+      </dialog>
       <article className="study-question" data-answer-number={index+1}>
-        <div className="eyebrow">Question {index+1} of {total} · {q.subject} · {q.topic}</div>
+        <div className="eyebrow">Question {index+1} of {total} · {answered} answered</div>
+        <div className="quiz-topic">{q.subject} · {q.topic}</div>
         <h1 className="study-stem">{q.question}</h1>
         {q.options.map((option,i)=>{
           const letter="ABCDE"[i];
@@ -86,11 +120,11 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
           <p>{q.reference} {q.note}</p>
         </section>}
       </article>
-      <nav className="spread">
+      <nav className="spread" aria-label="Quiz navigation">
         <button disabled={!index} onClick={()=>jump(index-1)}><ArrowLeft size={16}/> Previous</button>
-        {!done && index<total-1 && <button onClick={submit}>Submit</button>}
+        {!done && index<total-1 && <button onClick={()=>display("submit")}>Submit</button>}
         {index<total-1 ? <button className="primary" onClick={()=>jump(index+1)}>Next <ArrowRight size={16}/></button> :
-          <button className="primary" onClick={done?exit:submit}>{done?"New quiz":"Submit quiz"}</button>}
+          <button className="primary" onClick={done?()=>display("map"):()=>display("submit")}>{done?"Review map":"Submit quiz"}</button>}
       </nav>
     </div>
   </main>
