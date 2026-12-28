@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ArrowUpRight, Plus } from "lucide-react";
-import { clerkships, curriculum, finalYear, years } from "../programme";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { curriculum, years } from "../programme";
 import styles from "./Landing.module.css";
 import local from "./MBBS.module.css";
 
@@ -12,39 +12,25 @@ export function Home() {
       <div className={styles.layout}>
         <section className={styles.index} aria-labelledby="years">
           <h1 id="years" tabIndex={-1}>MBBS<br /><em>MCQ practice</em></h1>
-          <p className={local.intro}>Final Professional practice is open. <a href="#final-year"><strong>Choose a subject →</strong></a></p>
           <div className={local.key}>
-            <span>UHS 2K23 curriculum</span>
+            <span>Choose your professional year</span>
             <a href={curriculum} target="_blank" rel="noopener noreferrer">
-              View on UHS <ArrowUpRight size={15} aria-hidden />
+              UHS curriculum <ArrowUpRight size={14} aria-hidden />
             </a>
           </div>
-          <div className={styles.rows}>
-            {years.map((year, index) => (
-              <details key={year.id} name="professional-year" className={local.year}>
-                <summary className={styles.exam}
-                  onMouseEnter={() => setActive(index)} onMouseLeave={() => setActive(null)}
-                  onFocus={() => setActive(index)} onBlur={() => setActive(null)}>
-                  <small>0{year.number}</small>
-                  <h2>{year.ordinal} Professional</h2>
-                  <span>{year.summary}</span>
-                  <Plus size={20} aria-hidden />
-                </summary>
-                <div className={local.details}>
-                  <dl>
-                    {year.groups.map((group) => (
-                      <div key={group.label}>
-                        <dt>{group.label}</dt>
-                        <dd>{group.topics}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  {year.number < 5 && <a href={"#year-" + year.number}>Coming soon <ArrowUpRight size={15} aria-hidden /></a>}
-                  {year.number === 5 && <a href="#final-year">Explore final year <ArrowUpRight size={15} aria-hidden /></a>}
-                </div>
-              </details>
+          <nav aria-label="Professional years" className={styles.rows}>
+            {years.map((year,index)=>(
+              <a key={year.id} href={year.number===5?"/final-year/":"#year-"+year.number}
+                className={styles.exam+" "+local.year}
+                onMouseEnter={()=>setActive(index)} onMouseLeave={()=>setActive(null)}
+                onFocus={()=>setActive(index)} onBlur={()=>setActive(null)}>
+                <small>0{year.number}</small>
+                <h2>{year.ordinal} Professional</h2>
+                <span>{year.number===5?"Practise":"Coming soon"}</span>
+                {year.number===5 && <ArrowRight size={19} aria-hidden/>}
+              </a>
             ))}
-          </div>
+          </nav>
         </section>
           <figure className={styles.plate}>
             <div className={styles.scene} aria-hidden="true">
@@ -104,27 +90,6 @@ export function Home() {
             </figcaption>
           </figure>
       </div>
-      <section id="final-year" className={styles.lab} aria-labelledby="final-title">
-        <div className={styles.layout}>
-          <div>
-            <p className={styles.kicker}>Final Professional &nbsp; / &nbsp; 2026</p>
-            <h2 id="final-title">16,000+ MCQs across five subjects</h2>
-            <p className={local.hint}>
-              Practise by topic or mix all five subjects in a timed quiz. <a href="#final-year"><strong>Start practising →</strong></a>
-            </p>
-          </div>
-          <nav className={local.subjects} aria-label="Final year clerkships in the UHS curriculum">
-            <p className={styles.kicker}>UHS curriculum &nbsp; / &nbsp; PDF</p>
-            <div className={styles.options}>
-              {clerkships.map(({ label, page }) => (
-                <a key={label} href={finalYear + "#page=" + page} target="_blank" rel="noopener noreferrer">
-                  {label}<ArrowUpRight size={17} aria-hidden />
-                </a>
-              ))}
-            </div>
-          </nav>
-        </div>
-      </section>
     </main>
   );
 }

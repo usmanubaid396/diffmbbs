@@ -4,7 +4,7 @@ import { Home } from "./components/Home";
 import { Practice } from "./components/Practice";
 import { years } from "./programme";
 
-export function App() {
+export function App({final=false}:{final?:boolean}) {
   const [path,setPath] = useState("");
   useEffect(()=>{
     const change = () => {
@@ -19,7 +19,7 @@ export function App() {
     return ()=>window.removeEventListener("hashchange",change);
   },[]);
   const year = years.slice(0,4).find(y=>path==="#year-"+y.number);
-  if(path==="#final-year") return <Practice/>;
+  if(final || path==="#final-year") return <Practice/>;
   return <>
     <a className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-paper focus:p-4" href="#main">Skip to content</a>
     <Header />

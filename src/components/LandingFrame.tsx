@@ -8,7 +8,7 @@ import style from "./MBBS.module.css";
 
 function Signature() {
   return (
-    <a href="#top" className={frame.signature} data-exam="MBBS" aria-label="DIFF MBBS home">
+    <a href="/" className={frame.signature} data-exam="MBBS" aria-label="DIFF MBBS home">
       <svg
         width="46"
         height="42"
@@ -97,8 +97,8 @@ function HeaderMenu() {
         data-open={open}
         aria-label="Main"
       >
-        <a href="#years">MBBS years</a>
-        <a href="#final-year">Final year</a>
+        <a href="/#years">MBBS years</a>
+        <a href="/final-year/">Final year</a>
         <a href={curriculum} target="_blank" rel="noopener noreferrer">UHS curriculum</a>
         <a className={frame.join} href="https://difflms.com/" target="_blank" rel="noopener noreferrer">
           DIFF LMS <ArrowUpRight size={16} aria-hidden />
@@ -115,12 +115,12 @@ export function Footer() {
         <div className={frame.columns}>
           <div className={frame.byline}>
             <Signature />
-            <p>Developed by <span className={style.credit}>Usman Ubaid</span></p>
+            <p>Developed by <a className={style.credit} href="https://usmanubaid.vercel.app" target="_blank" rel="noopener noreferrer">Usman Ubaid <ArrowUpRight size={18} aria-hidden /></a></p>
           </div>
           <nav aria-label="On this page">
             <h2>DIFF MBBS</h2>
-            <a href="#years">MBBS years</a>
-            <a href="#final-year">Final year</a>
+            <a href="/#years">MBBS years</a>
+            <a href="/final-year/">Final year</a>
           </nav>
           <nav aria-label="UHS resources">
             <h2>UHS Lahore</h2>

@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Stethoscope, Scissors, Baby, HeartPulse, Flower2, Shuffle } from "lucide-react";
 import { loadQuiz, type Session } from "../loadQuiz";
 import { TopicPicker } from "./TopicPicker";
+import {clerkships,finalYear} from "../programme";
 import topics from "../topics.json";
 import { Header, Footer } from "./LandingFrame";
 import { Quiz } from "./Quiz";
@@ -60,10 +61,10 @@ export function Practice(){
     <main id="main" className={styles.library}>
       <section className={styles.intro}>
         <div className={styles.copy}>
-          <a href="#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
+          <a href="/#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
           <h1>Final year<br/><em>MCQ practice</em></h1>
           <p>UHS · Final Professional · 2026</p>
-          <p>Choose a book to explore its topics, or select Mixed for a quiz across all five subjects.</p>
+          <p>16,000+ MCQs across five subjects. Choose a book to practise by topic, or select Mixed to combine subjects.</p>
         </div>
         <div className={styles.shelf+" "+medical.shelf} role="group" aria-label="Choose a subject">
           <svg
@@ -146,6 +147,12 @@ export function Practice(){
           {error && <p role="alert">Questions could not be downloaded. Check your connection and retry, or refresh this page.</p>}
         </fieldset>
       </div>
+      <details className="syllabus">
+        <summary>UHS final-year curriculum</summary>
+        <nav aria-label="Clerkship PDFs">{clerkships.map(({label,page})=>
+          <a key={label} href={finalYear+"#page="+page} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
+        </nav>
+      </details>
     </main>
     <Footer/>
   </div>
