@@ -21,6 +21,7 @@ export default function practice(req,res){
   const {topics,bank} = cache ??= load();
   try {
     res.end(JSON.stringify(sample(topics,bank,{
+      choices:params.get('choices') ? params.get('choices').split(',').map(Number) : [],
       subject:params.get('subject'),topic:params.get('topic') ? Number(params.get('topic')) : null,
       count:Number(params.get('count')),seed:Number(params.get('seed')),offset:Number(params.get('offset'))
     })));

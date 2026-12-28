@@ -35,9 +35,9 @@ function shuffle(items) {
   return items;
 }
 
-export function sample(topics,bank,{subject,topic,count,seed,offset}) {
+export function sample(topics,bank,{subject,topic=null,choices=[],count,seed,offset}) {
   const selected = topics.flatMap((t,i)=>
-    (!subject || t.subject===subject) && (topic===null || topic===i) ? [i] : []);
+    (!subject || t.subject===subject) && (topic===null || topic===i) && (!choices.length || choices.includes(i)) ? [i] : []);
   const max = Math.min(100,selected.reduce((n,i)=>n+bank[i].length,0));
   if(![count,seed,offset].every(Number.isSafeInteger) || offset<0 || count<1 || count>max)
     throw Error('Invalid selection');

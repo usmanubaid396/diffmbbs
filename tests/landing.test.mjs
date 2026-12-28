@@ -10,7 +10,7 @@ test("renders all five years without JavaScript", () => {
   for (const name of ["First", "Second", "Third", "Fourth", "Final"]) {
     assert.ok(text.includes(name + " Professional"));
   }
-  assert.match(text, /17,375 MCQs/);
+  assert.match(text, /16,000[+] MCQs/);
   assert.doesNotMatch(text, /past papers|start quiz|study notes/i);
 });
 

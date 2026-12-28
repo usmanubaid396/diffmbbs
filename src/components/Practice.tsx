@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Stethoscope, Scissors, Baby, HeartPulse, Flower2, Shuffle } from "lucide-react";
+import { loadQuiz } from "../loadQuiz";
+import { TopicPicker } from "./TopicPicker";
 import topics from "../topics.json";
 import { Header, Footer } from "./LandingFrame";
 import { Quiz, type Question } from "./Quiz";
@@ -14,8 +16,8 @@ const number = (n:number)=>n.toLocaleString("en-US");
 
 export function Practice(){
   const [subject,choose] = useState("");
-  const [topic,pick] = useState("");
-  const [search,filter] = useState("");
+  const [choices,pick] = useState<number[]>([]);
+
   const [count,resize] = useState(20);
   const [timed,time] = useState(false);
   const [busy,loading] = useState(false);
@@ -23,14 +25,21 @@ export function Practice(){
   const [questions,start] = useState<Question[]>([]);
   const list = topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
   const total = list.reduce((n,t)=>n+t.count,0);
-  const selected = topic ? topics[Number(topic)] : null;
-  const maximum = Math.min(100,selected?.count ?? total);
+  const selected = list.filter(t=>choices.includes(t.i));
+  const available = selected.length ? selected.reduce((n,t)=>n+t.count,0) : total;
+  const maximum = Math.min(100,available);
   const size = Math.min(count,maximum);
-  const sections = [...new Set(list.map(t=>t.section))];
+  function toggle(indices:number[]){
+    const next = new Set(choices);
+    const remove = indices.every(i=>next.has(i));
+    for(const i of indices) remove ? next.delete(i) : next.add(i);
+    pick([...next].sort((a,b)=>a-b));
+    fail(false);
+  }
 
   async function begin(){
     loading(true); fail(false);
-    const key = "diff.practice.v1/"+subject+"/"+topic;
+    const key = "diff.practice.v2/"+subject+"/"+choices.join(",");
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
@@ -39,11 +48,7 @@ export function Practice(){
       }
     } catch { /* Private browsing can disable storage. */ }
     try {
-      const params = new URLSearchParams({subject,topic,count:String(size),seed:String(seed),offset:String(offset)});
-      const response = await fetch("/api/practice?"+params);
-      if(!response.ok) throw Error();
-      const data = await response.json();
-      if(data.questions.length!==size) throw Error();
+      const data = await loadQuiz({subject,choices,count:size,seed,offset});
       try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset}));} catch {}
       start(data.questions); window.scrollTo(0,0);
     } catch {fail(true)} finally {loading(false)}
@@ -112,7 +117,7 @@ export function Practice(){
             {subjects.map((name,i)=>{
               const Icon=icons[i];
               return <button key={name} disabled={busy} className={styles.book} aria-pressed={name===subject}
-                onClick={()=>{choose(name);pick("");filter("");fail(false)}}>
+                onClick={()=>{if(subject!==name){choose(name);pick([]);fail(false)}}}>
                 <Icon/><span>{name||"Mixed"}</span><small aria-hidden="true">0{i+1}</small>
               </button>
             })}
@@ -122,35 +127,25 @@ export function Practice(){
       <div className="desk">
         <section key={subject} className={medical.pages}>
           <h2>{subject || "Mixed practice"}</h2>
-          <p>{number(total)} questions · {list.length} topics</p>
+          <p>{subject ? number(total)+" questions" : "16,000+ MCQs"} · {list.length} topics</p>
           {!subject ? <p className="description">Each session mixes questions from different topics. On this device, the next mixed session continues through the remaining topics.</p> :
-          <>
-            <input className="find" type="search" placeholder="Search sections and topics" aria-label="Search topics" value={search} onChange={e=>filter(e.target.value)}/>
-            <div className="topics">
-              <button disabled={busy} aria-pressed={!topic} onClick={()=>pick("")}>All topics <span>{number(total)}</span></button>
-              {sections.map(section=>{
-                const items=list.filter(t=>t.section===section && (section+" "+t.topic).toLowerCase().includes(search.trim().toLowerCase()));
-                if(!items.length) return null;
-                return <div key={section}><h3>{section}</h3>
-                  {items.map(t=><button key={t.i} disabled={busy} aria-pressed={topic===String(t.i)}
-                    onClick={()=>pick(String(t.i))}>{t.topic} <span>{t.count}</span></button>)}</div>
-              })}
-              {!list.some(t=>(t.section+" "+t.topic).toLowerCase().includes(search.trim().toLowerCase())) && <p>No matching topics.</p>}
-            </div>
-          </>}
+          <TopicPicker list={list} choices={choices} toggle={toggle} busy={busy} clear={()=>pick([])}/>}
         </section>
         <fieldset disabled={busy} className={paper.sheet+" settings"}>
-          <h2>{selected?.topic || (subject ? "All "+subject+" topics" : "All five subjects")}</h2>
+          <h2>{selected.length===1 ? selected[0].topic : selected.length ? selected.length+" topics selected" : subject ? "All "+subject+" topics" : "All five subjects"}</h2>
+          {selected.length>0 && <p aria-live="polite">{number(available)} questions available</p>}
+          {selected.length>1 && <details className="selection"><summary>Review selection</summary>
+            {selected.map(t=><button key={t.i} onClick={()=>toggle([t.i])} aria-label={"Remove "+t.topic}>{t.topic} ×</button>)}
+          </details>}
           <div className="modes">{["Tutor","Timed"].map((label,i)=><button key={label} aria-pressed={timed===!!i} onClick={()=>time(!!i)}>{label}</button>)}</div>
           <p>{timed ? "One minute per question. Review answers after submission." : "Check each answer and its reference as you go."}</p>
           <label htmlFor="size">Questions <b>{size}</b></label>
           <input type="range" id="size" min="1" max={maximum} disabled={maximum===1} value={size} onChange={e=>resize(+e.target.value)}/>
           <div className="spread"><small>1</small><small>{maximum} max</small></div>
           <button className="primary" onClick={begin}>{busy?"Preparing…":"Start quiz"} <ArrowRight size={17}/></button>
-          {error && <p role="alert">Unable to load questions. Please try again.</p>}
+          {error && <p role="alert">Questions could not be downloaded. Check your connection and retry, or refresh this page.</p>}
         </fieldset>
       </div>
-      <p className="notice">For exam practice only. The bank has not been reviewed by a doctor. <a href="/credits.txt" target="_blank" rel="noreferrer">Credits and licences</a></p>
     </main>
     <Footer/>
   </div>

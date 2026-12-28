@@ -4,6 +4,7 @@ import {join} from 'node:path';
 const root = process.argv[2];
 const read = file => JSON.parse(fs.readFileSync(join(root,file),'utf8'));
 const index = read('index.json');
+const excluded = new Set(read("../flagged-keys.json").map(q=>q.id));
 const ids = new Set(), topics = [], rows = [];
 let skipped = 0;
 for(const {subject,section,topic,file,count} of index.topics){
@@ -16,7 +17,7 @@ for(const {subject,section,topic,file,count} of index.topics){
     ids.add(q.id);
     const options = [...'ABCDE'].map(k=>q.options[k]?.trim());
     const pending = q.sourceCheck!=='Checked in a UHS book';
-    if(q.doubtful || q.flagged || q.indiaOnly || !q.question.trim() || !q.reference.trim() ||
+    if(excluded.has(q.id) || q.doubtful || q.flagged || q.indiaOnly || !q.question.trim() || !q.reference.trim() ||
        options.some(o=>!o) || new Set(options).size!==5 || !/^[A-E]$/.test(q.answer) ||
        (pending && !q.explanation.trim())) { skipped++; continue; }
     group.push({id:q.id,question:q.question.trim(),options,answer:q.answer,

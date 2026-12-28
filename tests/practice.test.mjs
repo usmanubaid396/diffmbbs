@@ -13,8 +13,8 @@ const input={subject:"",topic:null,count:100,seed:3265,offset:0};
 
 test("all imported questions are unique by ID, have five options and a reference",()=>{
   const rows=bank.flat();
-  assert.equal(new Set(rows.map(q=>q.id)).size,17375);
-  assert.equal(rows.length,17375);
+  assert.equal(new Set(rows.map(q=>q.id)).size,16446);
+  assert.equal(rows.length,16446);
   assert.ok(rows.every(q=>new Set(q.options).size===5 && /^[A-E]$/.test(q.answer) && q.reference && (!q.pending || q.explanation)));
 });
 
@@ -55,5 +55,25 @@ test("API enforces limits and omits backend fields",()=>{
       assert.equal(res.data.questions.length,count);
       assert.ok(res.data.questions.every(q=>!('id' in q || 'source' in q || 'flagged' in q)));
     }
+  }
+});
+
+test("multi-select draws only from chosen topics in each subject",()=>{
+  for(const subject of new Set(topics.map(t=>t.subject))){
+    const indices=topics.flatMap((t,i)=>t.subject===subject?[i]:[]);
+    const choices=[indices[0],indices[1],indices.at(-1)];
+    const count=Math.min(100,choices.reduce((s,i)=>s+bank[i].length,0));
+    const result=sample(topics,bank,{...input,subject,choices,count});
+    assert.deepEqual(new Set(result.questions.map(q=>q.topic)),new Set(choices.map(i=>topics[i].topic)));
+    assert.equal(result.questions.length,count);
+    assert.ok(result.questions.every(q=>q.subject===subject));
+  }
+});
+test("static bundles cover every topic without internal IDs",()=>{
+  const bundles=JSON.parse(readFileSync('src/bundles.json'));
+  const rows=Object.assign({},...Object.values(bundles).map(url=>JSON.parse(readFileSync('dist'+url))));
+  for(const [i,t] of topics.entries()){
+    assert.equal(rows[i].length,t.count);
+    assert.ok(rows[i].every(q=>!('id' in q) && q.options.length===5));
   }
 });

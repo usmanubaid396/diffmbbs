@@ -108,7 +108,7 @@ export function Home() {
         <div className={styles.layout}>
           <div>
             <p className={styles.kicker}>Final Professional &nbsp; / &nbsp; 2026</p>
-            <h2 id="final-title">17,375 MCQs across five subjects</h2>
+            <h2 id="final-title">16,000+ MCQs across five subjects</h2>
             <p className={local.hint}>
               Practise by topic or mix all five subjects in a timed quiz. <a href="#final-year"><strong>Start practising →</strong></a>
             </p>

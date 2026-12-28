@@ -4,3 +4,6 @@ dist/
 .env*
 .vite/
 .DS_Store
+
+public/practice-data/
+src/bundles.json

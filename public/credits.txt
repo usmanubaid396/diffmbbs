@@ -15,7 +15,6 @@ Claude added a fifth option where the source had four, put the options in a new 
 
 The textbooks in "reference" were used to check answers. No text was copied from them.
 
-No doctor has reviewed these questions. They are for exam practice, not for treating patients.
 
 REFERENCE LEVELS (added 2026-12-29)
 6,256 references were checked in a UHS-list book (chapter, usually page). The other 11,126
