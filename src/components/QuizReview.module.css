@@ -1,0 +1,351 @@
+.review {
+  position: relative;
+  height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  color: var(--ink);
+}
+.inner {
+  width: min(100%, 820px);
+  margin: auto;
+  padding: 20px 24px max(30px, env(safe-area-inset-bottom));
+}
+.crumb {
+  margin-bottom: 14px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px 12px;
+  padding: 26px 30px 20px;
+  border-radius: 20px;
+  background: linear-gradient(118deg, #102b51, #13489d);
+  color: white;
+}
+.summary h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 680;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  color: white;
+}
+.summary em {
+  font:
+    italic 1.05em Georgia,
+    serif;
+  color: #ffd281;
+}
+.summary p {
+  margin-top: 7px;
+  color: #e0ecff;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.summary p:first-of-type {
+  font-size: 17px;
+  font-weight: 600;
+  color: white;
+}
+.ring {
+  width: 106px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 7px;
+}
+.ring strong {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #133e7a;
+  height: 100%;
+  font-size: 25px;
+  color: white;
+}
+.review button,
+.review select {
+  min-height: 42px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 550;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.review button:disabled,
+.review select:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  grid-column: 1/-1;
+  border-top: 1px solid #ffffff44;
+  padding-top: 16px;
+}
+.actions button {
+  background: #fff;
+  color: #113465;
+  border: 1px solid white;
+  padding-inline: 16px;
+}
+.actions button + button {
+  background: transparent;
+  color: white;
+  border-color: #ffffff70;
+}
+.toolbar {
+  background: var(--paper);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: 14px 0 10px;
+  display: grid;
+  gap: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.filters,
+.controls {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.filters {
+  flex-wrap: wrap;
+}
+.filters button,
+.controls button,
+.controls select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  padding-inline: 12px;
+}
+.filters button {
+  flex: 1 0 auto;
+}
+.filters button[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-fg);
+}
+.filters b {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.controls select {
+  max-width: 300px;
+  min-width: 0;
+  flex: 1;
+}
+.controls button:last-child {
+  margin-left: auto;
+}
+.controls button:not(:disabled):hover,
+.filters button:hover {
+  border-color: var(--primary);
+}
+.card {
+  margin-top: 16px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 22px;
+  box-shadow: 0 4px 16px #112c5106;
+  overflow-wrap: anywhere;
+}
+.card:focus {
+  outline: none;
+}
+.card h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 650;
+  color: var(--primary);
+  gap: 6px;
+}
+.card [data-result] {
+  font-size: 12px;
+  color: var(--ink-soft);
+  background: var(--deep-paper);
+  padding: 5px 10px;
+  border-radius: 20px;
+}
+.card [data-result="Incorrect"] {
+  color: var(--rust);
+  background: var(--rust-soft);
+}
+.card [data-result="Correct"] {
+  color: var(--ok-text);
+  background: var(--ok-soft);
+}
+.id {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+.card ol {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.card li {
+  line-height: 1.6;
+}
+.card li > span:first-child {
+  margin-right: 5px;
+}
+.explanation {
+  margin-top: 16px;
+  background: var(--deep-paper);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.explanation h3 {
+  color: var(--primary);
+  font-size: 15px;
+  letter-spacing: normal;
+}
+.links {
+  display: flex;
+  gap: 4px 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--primary);
+  margin-top: 20px;
+}
+.links a {
+  line-height: 44px;
+}
+.empty {
+  padding: 30px 0;
+  text-align: center;
+}
+@media (max-width: 620px) {
+  .inner {
+    padding: 12px 14px 32px;
+  }
+  .summary {
+    padding: 19px 16px 16px;
+    gap: 14px 6px;
+  }
+  .summary p {
+    font-size: 12px;
+  }
+  .summary p:first-of-type {
+    font-size: 15px;
+  }
+  .ring {
+    width: 76px;
+    padding: 5px;
+  }
+  .ring strong {
+    font-size: 18px;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .actions button {
+    font-size: 13px;
+    padding-inline: 6px;
+    flex: 1 0 auto;
+  }
+  .filters,
+  .controls {
+    gap: 5px;
+  }
+  .filters button {
+    flex-direction: column;
+    gap: 0;
+    font-size: 11px;
+    padding-inline: 3px;
+    min-height: 50px;
+  }
+  .filters b {
+    font-size: 14px;
+  }
+  .filters:has(> :nth-child(5)) {
+    flex-wrap: wrap;
+  }
+  .filters:has(> :nth-child(5)) button {
+    flex-basis: 28%;
+  }
+  .controls button,
+  .controls select {
+    padding: 0 8px;
+    font-size: 13px;
+  }
+  .controls button {
+    min-width: 40px;
+  }
+  .card {
+    padding: 15px;
+    margin-top: 10px;
+  }
+  .toolbar {
+    padding-top: 8px;
+    gap: 7px;
+  }
+}
+@media (max-height: 460px) {
+  .toolbar {
+    position: static;
+  }
+}
+.crumb,
+.crumb a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.crumb a {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  min-height: 40px;
+  text-decoration: none;
+}
+.crumb {
+  margin-bottom: 8px;
+}
+.map summary {
+  cursor: pointer;
+  color: var(--primary);
+  font-size: 13px;
+  line-height: 30px;
+  font-weight: 600;
+}
+.map > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+  gap: 6px;
+  max-height: 30dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.map button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.map button[data-result="Correct"] {
+  color: var(--ok-text);
+  background: var(--ok-soft);
+}
+.map button[data-result="Incorrect"] {
+  color: var(--rust);
+  background: var(--rust-soft);
+}
+.review .card:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

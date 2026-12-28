@@ -1,0 +1,41 @@
+.shelf.shelf button:nth-child(1) {
+  --cloth: #076568;
+}
+.shelf.shelf button:nth-child(2) {
+  --cloth: #9cd9da;
+}
+.shelf.shelf button:nth-child(4) {
+  --cloth: #245fbb;
+}
+.shelf.shelf button:nth-child(5) {
+  --cloth: #c1dbfa;
+  height: 91%;
+}
+.shelf.shelf button:nth-child(6) {
+  --cloth: #174780;
+  height: 96%;
+  rotate: -10deg;
+  margin-left: 8cqw;
+}
+.shelf button[data-marked="true"]::before {
+  background: linear-gradient(#ffba43, #ffba43) center top / 42% 1.1cqw
+    no-repeat;
+}
+.shelf.shelf button span {
+  font-size: 3.35cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pages {
+    animation: openPage 0.24s ease-out;
+  }
+  @keyframes openPage {
+    from {
+      transform: translateY(6px);
+      opacity: 0.55;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
+}

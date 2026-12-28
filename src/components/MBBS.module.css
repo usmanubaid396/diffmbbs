@@ -1,0 +1,114 @@
+/* MBBS-specific layout adjustments. Brand colours come from the shared DIFF modules. */
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2");
+}
+
+.birds.birds { left: 16%; top: 15%; }
+:global(footer) a[data-exam="MBBS"] { width: fit-content; }
+:global(.theme-dark) .panorama {
+  background:
+    radial-gradient(ellipse 30% 72% at 15% 53%, #6d9bdc, transparent),
+    radial-gradient(ellipse 30% 72% at 85% 53%, #6d9bdc, transparent),
+    linear-gradient(transparent, #16457a 40%, #5089d2 82%, #103976 82%);
+}
+.credit {
+  display: block;
+  color: var(--link);
+  font: italic 30px/1.3 Georgia, serif;
+  letter-spacing: -0.04em;
+}
+.panorama > svg:last-child { display: none; }
+.trail { animation: trace 5s linear infinite; }
+@keyframes trace { to { stroke-dashoffset: -40; } }
+
+.intro {
+  margin-top: 18px;
+  color: var(--dim);
+  line-height: 1.5;
+}
+.key, .key a, .details a, .subjects a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.key {
+  justify-content: space-between;
+  color: var(--dim);
+  font-size: 14px;
+  margin: 16px 0 6px;
+}
+.key a, .details a {
+  min-height: 44px;
+  color: var(--blue);
+  font-weight: 600;
+}
+.key a:hover, .details a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.year summary {
+  grid-template-columns: 9% 55% 1fr auto;
+  cursor: pointer;
+  list-style: none;
+}
+.year summary::-webkit-details-marker { display: none; }
+.year[open] summary svg { transform: rotate(45deg); }
+.year[open] h2 { color: var(--blue); }
+.details {
+  padding: 12px 0 16px 9%;
+  border-bottom: 1px solid var(--ink2);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.details dl > div {
+  display: grid;
+  grid-template-columns: minmax(72px, auto) 1fr;
+  gap: 12px;
+  padding-block: 6px;
+}
+.details dt { font-weight: 600; }
+.details dd { color: var(--dim); }
+.year:last-child dl > div { grid-template-columns: 1fr auto; }
+.hint { color: #dcecff; max-width: 420px; }
+.subjects p { margin-bottom: 16px; }
+.subjects a {
+  justify-content: space-between;
+  min-height: 60px;
+  padding: 14px 16px;
+  border: 1px solid #ffffff66;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+.subjects svg { flex: none; color: #bedaff; }
+.subjects a:hover { border-color: white; background: #ffffff10; }
+.subjects a:focus-visible { outline-color: white !important; }
+@media (max-width: 800px) {
+  .panorama > svg:nth-child(2) { display: none; }
+  .panorama > svg:last-child { display: block; }
+}
+@media (max-width: 740px) {
+  .intro { margin-top: clamp(38px, 13vw, 84px); }
+  .key { margin-top: 10px; }
+  .year summary { grid-template-columns: 9% 56% 1fr auto; }
+  .year summary h2 { font-size: clamp(15px, 4.8vw, 22px); }
+  .subjects { margin-top: 28px; }
+  .subjects a { padding: 12px; font-size: 14px; }
+  .subjects > div { gap: 8px; }
+}
+@media (max-width: 380px) {
+  :global(#years) { font-size: 8vw; max-width: 63%; }
+  :global(#final-year) p:first-child { letter-spacing: 0.06em; }
+  .year summary { grid-template-columns: 9% 1fr auto; padding-block: 9px; }
+  .year summary h2 { font-size: 17px; }
+  .year summary span { grid-column: 2; font-size: 12px; }
+  .year summary svg { grid-row: 1/3; grid-column: 3; }
+  .subjects > div { grid-template-columns: 1fr; }
+  .subjects a { min-height: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trail { animation: none; }
+  :global(html) { scroll-behavior: auto; }
+}

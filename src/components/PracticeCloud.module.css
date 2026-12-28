@@ -1,0 +1,123 @@
+.saves {
+  margin-top: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 18px;
+  background: var(--sheet);
+  color: var(--course-ink);
+  overflow-wrap: anywhere;
+}
+.saves summary,
+.resume,
+.result {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.saves summary {
+  list-style: none;
+  padding: 16px 18px;
+  border-radius: 17px;
+  background: linear-gradient(105deg, var(--mist), transparent);
+}
+.saves summary::-webkit-details-marker {
+  display: none;
+}
+.saves summary svg {
+  flex: none;
+}
+.saves summary > svg:last-child {
+  margin-left: auto;
+  color: var(--course-blue);
+}
+.saves[open] summary > svg:last-child {
+  transform: rotate(180deg);
+}
+.saves summary strong {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+}
+.saves small,
+.list p {
+  display: block;
+  color: var(--course-soft);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.list {
+  margin: 0 18px;
+  padding: 6px 0 14px;
+  border-top: 1px solid var(--hairline);
+}
+.list p,
+.list [role="alert"] {
+  margin: 10px 0;
+}
+.list [role="alert"] {
+  color: var(--rust);
+}
+.list h3 {
+  margin-top: 20px;
+  font-size: 16px;
+  font-weight: 650;
+}
+.list button {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--course-blue);
+  min-height: 44px;
+  font-weight: 600;
+}
+.list .resume,
+.result {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 14px 0;
+  line-height: 1.45;
+  font-size: 14px;
+  border-radius: 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.list .resume strong {
+  display: block;
+  color: var(--course-ink);
+  font-size: 16px;
+  margin-top: 3px;
+}
+.list .resume b {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+}
+.list .resume:hover strong {
+  color: var(--course-blue);
+}
+.list b {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+.result:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+@media (max-width: 480px) {
+  .saves summary {
+    gap: 10px;
+    padding: 13px;
+  }
+  .saves summary span:first-child svg {
+    width: 37px;
+  }
+  .saves small {
+    font-size: 12px;
+  }
+  .list {
+    margin-inline: 14px;
+  }
+}
+.saves[open] summary {
+  border-radius: 17px 17px 0 0;
+}

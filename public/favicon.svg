@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000"><title>DIFF.</title><rect x="0" y="0" width="1000" height="1000" fill="#fafaf6" rx="0"/><g transform="translate(91 130) scale(16.346153846153847)"><path d="M1 43 24 3 31 15 15 43Z" fill="#2476e6" />
+        <path d="M24 3 49 43H35L17 15Z" fill="#164eb7" />
+        <path
+          d="M17 43h16l-2.4-4.2H19.4zm4-7h8l-2.3-4h-3.4z"
+          fill="#164eb7"
+        />
+        <circle cx="41" cy="9" r="5.2" fill="#ffae32" /></g></svg>

@@ -1,0 +1,181 @@
+@font-face {
+  font-family: "DIFF Caveat";
+  src: url("/fonts/Caveat-latin.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+.note {
+  --note-ink: #164888;
+  grid-column: 1/-1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 8px 26px;
+  margin: 40px 4px 18px;
+  padding: 24px 46px 26px 34px;
+  color: var(--note-ink);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 121px,
+      #da767747 121px 122px,
+      transparent 122px
+    ),
+    repeating-linear-gradient(transparent 0 30px, #3374b21c 30px 31px), #fffdf4;
+  border: 1px solid #dcdacb;
+  border-radius: 2px 5px 10px 3px;
+  box-shadow:
+    0 9px 14px -10px #332f1a42,
+    0 2px 3px #192f4a0c;
+}
+.note::before {
+  content: "";
+  position: absolute;
+  right: 7%;
+  top: -10px;
+  width: 96px;
+  height: 23px;
+  transform: rotate(6deg);
+  background: repeating-linear-gradient(
+    90deg,
+    #ffcf6c99 0 3px,
+    #ffce64b5 3px 4px
+  );
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    98% 25%,
+    100% 43%,
+    98% 64%,
+    100% 91%,
+    99% 100%,
+    0 100%,
+    2% 77%,
+    0 58%,
+    2% 34%
+  );
+}
+.label {
+  grid-column: 2;
+  font:
+    600 11px/16px ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #506581;
+}
+.note p,
+.sign {
+  font:
+    400 25px/31px "DIFF Caveat",
+    "Segoe Print",
+    cursive;
+  color: var(--note-ink);
+  margin: 0;
+}
+.note p {
+  grid-column: 2;
+  text-wrap: pretty;
+}
+.note mark {
+  background: linear-gradient(
+    177deg,
+    transparent 51%,
+    #ffe294 52% 84%,
+    transparent 85%
+  );
+  color: inherit;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.note svg {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sketch {
+  grid-column: 1;
+  grid-row: 1/3;
+  width: 64px;
+  transform: rotate(-8deg);
+}
+.sign {
+  grid-column: 3;
+  grid-row: 1/3;
+  align-self: end;
+  transform: rotate(-6deg);
+  font-size: 30px;
+  white-space: nowrap;
+}
+.sign svg {
+  width: 85px;
+  height: 12px;
+  margin: -4px 0 0 auto;
+  stroke-width: 1.6;
+}
+@media (max-width: 800px) {
+  .note {
+    grid-row: 4;
+    grid-template-columns: 1fr auto;
+    padding: 22px 16px 16px 24px;
+    margin: 30px 0 14px;
+    gap: 8px;
+    background:
+      linear-gradient(
+        90deg,
+        transparent 13px,
+        #da767747 13px 14px,
+        transparent 14px
+      ),
+      repeating-linear-gradient(transparent 0 27px, #3374b21c 27px 28px),
+      #fffdf4;
+  }
+  .note::before {
+    width: 74px;
+    height: 19px;
+  }
+  .label,
+  .note p {
+    grid-column: 1/-1;
+  }
+  .label {
+    font-size: 10px;
+  }
+  .note p {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .sign {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 26px;
+  }
+  .sketch {
+    grid-column: 1;
+    grid-row: 3;
+    width: 42px;
+  }
+}
+:global(.theme-dark) .note {
+  --note-ink: #dbeaff;
+  background-color: #1b3553;
+  border-color: #405c7d;
+  background-image: repeating-linear-gradient(
+    transparent 0 30px,
+    #aac6ef1a 30px 31px
+  );
+}
+:global(.theme-dark) .label {
+  color: #b6d2f3;
+}
+:global(.theme-dark) .note mark {
+  background: linear-gradient(
+    177deg,
+    transparent 50%,
+    #946b2f 51% 85%,
+    transparent 86%
+  );
+}

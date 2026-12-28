@@ -1,0 +1,1488 @@
+@import "tailwindcss";
+
+/* ============================================
+   DIFF. MDCAT Design Tokens (UI #9)
+   ============================================
+   Colors:     --paper, --primary, --accent-muted, --accent-subtle, --accent-hover
+   Type:       --text-xs … --text-5xl, --leading-*, --tracking-*
+   Spacing:    --space-1 … --space-12
+   Elevation:  --elevation-sm, --elevation-md, --elevation-lg
+   Components: Button, Input, Field, Badge, .card, .card-interactive, .page, .page-header
+   Prefer tokens and components over arbitrary values.
+   ============================================ */
+
+/* Dark utilities activate only when the visitor selects the site's dark theme. */
+@custom-variant dark (&:where(.theme-dark, .theme-dark *));
+
+@theme inline {
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --font-numeric: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-urdu: "Noto Nastaliq Urdu", "Geeza Pro", serif;
+
+  /* Type scale — use these instead of arbitrary sizes */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+  --leading-loose: 1.75;
+
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--deep-paper);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-accent: var(--primary);
+  --color-accent-fg: var(--primary-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-fg: var(--sidebar-fg);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-rust: var(--rust);
+  --color-rust-soft: var(--rust-soft);
+  --color-correct: var(--ok-text);
+  --color-correct-soft: var(--ok-soft);
+  --color-success: var(--ok-text);
+  --color-warning: var(--warn-text);
+  --color-error: var(--err-text);
+  --color-marigold: var(--marigold);
+  --color-wa: var(--primary);
+  --color-wa-fg: var(--primary-fg);
+  --color-wa-soft: var(--accent-soft);
+  --color-subject-biology: var(--bio);
+  --color-subject-chemistry: var(--chem);
+  --color-subject-physics: var(--phys);
+  --color-subject-english: var(--eng);
+  --color-subject-vocabulary: var(--vocab);
+  --color-subject-logical: var(--logic);
+  --color-subject-pastpapers: var(--past);
+
+  --shadow-border: 0 1px 3px rgb(45 27 82 / .05), 0 8px 22px rgb(45 27 82 / .06);
+  --shadow-border-hover: 0 2px 6px rgb(45 27 82 / .08), 0 12px 26px rgb(45 27 82 / .09);
+
+  /* Unified elevation levels */
+  --elevation-sm: 0 1px 2px rgb(45 27 82 / .04), 0 1px 3px rgb(45 27 82 / .06);
+  --elevation-md: 0 2px 4px rgb(45 27 82 / .06), 0 6px 16px rgb(45 27 82 / .08);
+  --elevation-lg: 0 4px 8px rgb(45 27 82 / .08), 0 12px 24px rgb(45 27 82 / .10);
+
+  /* Spacing scale */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+}
+
+:root {
+  color-scheme: light;
+  --paper: #ffffff;
+  --deep-paper: #eef1f6;
+  --surface: #ffffff;
+  --elevated: #f9fafb;
+  --ink: #1f2937;
+  --ink-soft: #374151;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --hair: #f3f4f6;
+  --primary: #1e4d8c;
+  --primary-fg: #ffffff;
+  --accent-soft: #e8f0fa;
+  --sidebar: #1e4d8c;
+  --sidebar-fg: #ffffff;
+  --sidebar-muted: #c5d4ea;
+  --sidebar-active: #163a6b;
+  --accent-muted: color-mix(in srgb, var(--primary) 10%, var(--paper));
+  --accent-hover: color-mix(in srgb, var(--primary) 85%, #000);
+  --accent-subtle: color-mix(in srgb, var(--primary) 5%, var(--paper));
+  --rust: #9f1239;
+  --rust-soft: #fff1f2;
+  --ok: #15803d;
+  --warn: #c2410c;
+  --err: #b91c1c;
+  --marigold: #a16207;
+  --bio: #15803d;
+  --chem: #0369a1;
+  --phys: #be185d;
+  --eng: #c2410c;
+  --vocab: #be123c;
+  --logic: #4338ca;
+  --past: #1e4d8c;
+  --ok-text: color-mix(in srgb, var(--ok) 70%, var(--ink));
+  --warn-text: color-mix(in srgb, var(--warn) 75%, var(--ink));
+  --err-text: color-mix(in srgb, var(--err) 85%, var(--ink));
+  --ok-soft: color-mix(in srgb, var(--ok) 8%, var(--paper));
+  --feedback-fg: #ffffff;
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--deep-paper);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-accent: var(--primary);
+  --color-accent-fg: var(--primary-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-muted: var(--accent-muted);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-rust: var(--rust);
+  --color-rust-soft: var(--rust-soft);
+  --color-correct: var(--ok-text);
+  --color-correct-soft: var(--ok-soft);
+  --color-success: var(--ok-text);
+  --color-warning: var(--warn-text);
+  --color-error: var(--err-text);
+  --color-marigold: var(--marigold);
+  --color-wa: var(--primary);
+  --color-wa-fg: var(--primary-fg);
+  --color-wa-soft: var(--accent-soft);
+  --color-subject-biology: var(--bio);
+  --color-subject-chemistry: var(--chem);
+  --color-subject-physics: var(--phys);
+  --color-subject-english: var(--eng);
+  --color-subject-vocabulary: var(--vocab);
+  --color-subject-logical: var(--logic);
+  --color-subject-pastpapers: var(--past);
+  --shadow-soft: 0 1px 3px rgb(45 27 82 / .04), 0 8px 24px rgb(45 27 82 / .05);
+}
+
+:root.theme-dark {
+  color-scheme: dark;
+  --paper: #1c1917;
+  --deep-paper: #0c0a09;
+  --surface: #292524;
+  --elevated: #44403c;
+  --ink: #fafaf9;
+  --ink-soft: #e7e5e4;
+  --muted: #a8a29e;
+  --line: #44403c;
+  --hair: #292524;
+  --primary: #60a5fa;
+  --primary-fg: #1c1917;
+  --accent-soft: #1e3a5f;
+  --accent-muted: color-mix(in srgb, var(--primary) 14%, var(--paper));
+  --accent-hover: color-mix(in srgb, var(--primary) 80%, #fff);
+  --accent-subtle: color-mix(in srgb, var(--primary) 6%, var(--paper));
+  --rust: #fda4af;
+  --rust-soft: #4c0519;
+  --ok: #4ade80;
+  --warn: #fdba74;
+  --err: #fca5a5;
+  --marigold: #fcd34d;
+  --bio: #4ade80;
+  --chem: #7dd3fc;
+  --phys: #f9a8d4;
+  --eng: #fdba74;
+  --vocab: #fda4af;
+  --logic: #a5b4fc;
+  --past: #c4b5fd;
+  --ok-text: var(--ok);
+  --warn-text: var(--warn);
+  --err-text: var(--err);
+  --ok-soft: color-mix(in srgb, var(--ok) 8%, var(--paper));
+  --feedback-fg: #120f1b;
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--deep-paper);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-accent: var(--primary);
+  --color-accent-fg: var(--primary-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-rust: var(--rust);
+  --color-rust-soft: var(--rust-soft);
+  --color-correct: var(--ok-text);
+  --color-correct-soft: var(--ok-soft);
+  --color-success: var(--ok-text);
+  --color-warning: var(--warn-text);
+  --color-error: var(--err-text);
+  --color-marigold: var(--marigold);
+  --color-wa: var(--primary);
+  --color-wa-fg: var(--primary-fg);
+  --color-wa-soft: var(--accent-soft);
+  --color-subject-biology: var(--bio);
+  --color-subject-chemistry: var(--chem);
+  --color-subject-physics: var(--phys);
+  --color-subject-english: var(--eng);
+  --color-subject-vocabulary: var(--vocab);
+  --color-subject-logical: var(--logic);
+  --color-subject-pastpapers: var(--past);
+  --shadow-soft: 0 1px 4px rgb(0 0 0 / .12), 0 10px 26px rgb(0 0 0 / .17);
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html,
+  body {
+    background: var(--deep-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: var(--leading-tight);
+  }
+  h1 { font-size: var(--text-4xl); font-weight: 700; }
+  h2 { font-size: var(--text-3xl); font-weight: 700; }
+  h3 { font-size: var(--text-2xl); font-weight: 600; }
+  h4 { font-size: var(--text-xl); font-weight: 600; }
+  h5 { font-size: var(--text-lg); font-weight: 600; }
+  h6 { font-size: var(--text-base); font-weight: 600; }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-fg);
+  }
+  input[type="range"] {
+    accent-color: var(--color-accent);
+  }
+  .urdu {
+    direction: rtl;
+    font-family: var(--font-urdu);
+    line-height: 2;
+  }
+}
+
+.prose-lab {
+  max-width: 42rem;
+}
+.prose-lab h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-ink);
+  text-wrap: balance;
+  scroll-margin-top: 1.25rem;
+}
+.prose-lab h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.prose-lab p,
+.prose-lab li {
+  color: var(--color-ink-soft);
+  line-height: var(--leading-relaxed);
+  margin-bottom: 0.85rem;
+  text-wrap: pretty;
+}
+.prose-lab a {
+  color: var(--color-accent);
+  text-underline-offset: 3px;
+}
+.prose-lab a.bg-rust {
+  color: var(--color-paper);
+}
+.prose-lab ul,
+.prose-lab ol {
+  padding-left: 1.2rem;
+  margin: 0.4rem 0 1.1rem;
+}
+.prose-lab ul {
+  list-style: disc;
+}
+.prose-lab ol {
+  list-style: decimal;
+}
+.prose-lab li::marker {
+  color: var(--color-rust);
+}
+.prose-lab .formula-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.5rem 0 1.2rem;
+  display: grid;
+  gap: 0.45rem;
+}
+.prose-lab .formula-list li {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 1.02rem;
+  letter-spacing: 0;
+  color: var(--color-ink);
+  background: var(--color-accent-soft);
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 0.5rem;
+  padding: 0.55rem 0.85rem;
+  margin: 0;
+  overflow-x: auto;
+  font-weight: 600;
+}
+
+.example-card {
+  margin: 1.1rem 0 1.4rem;
+  padding: 1rem 1.1rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-rust);
+  background: var(--color-rust-soft);
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+.example-card ol {
+  margin: 0.55rem 0 0.7rem;
+  padding-left: 1.15rem;
+  list-style: decimal;
+}
+.example-card li {
+  color: var(--color-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin-bottom: 0.35rem;
+}
+.example-result {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  line-height: 1.55;
+}
+
+.toc {
+  margin: 1.75rem 0 0.5rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-ink);
+  background: var(--color-paper-deep);
+  border-radius: 0.5rem;
+}
+.toc ol {
+  list-style: none;
+  padding: 0;
+  margin: 0.55rem 0 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.toc a {
+  color: var(--color-ink);
+  text-decoration: none;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  font-weight: 600;
+}
+.toc a:hover {
+  color: var(--color-accent);
+}
+#faq {
+  scroll-margin-top: 1.25rem;
+}
+
+.outcome-block {
+  padding-top: 0.25rem;
+}
+.outcome-code {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-rust);
+  margin: 2.1rem 0 0.2rem;
+}
+.outcome-official {
+  font-size: 0.92rem;
+  color: var(--color-muted);
+  border-left: 3px solid var(--color-line);
+  padding: 0.35rem 0 0.35rem 0.85rem;
+  margin: 0.35rem 0 0.9rem;
+}
+.remember-box {
+  margin: 0.9rem 0 1.4rem;
+  padding: 0.85rem 1rem 0.35rem;
+  border: 1px solid var(--color-line);
+  border-left: 4px solid var(--color-rust);
+  background: var(--color-rust-soft);
+  border-radius: 0.5rem;
+  font-weight: 500;
+}
+.remember-box ul {
+  margin: 0.4rem 0 0.5rem;
+}
+.remember-box li {
+  color: var(--color-ink);
+  font-size: 0.92rem;
+}
+
+.notes-lab {
+  margin: 1rem 0 1.4rem;
+}
+.notes-lab .kicker {
+  margin-bottom: 0.45rem;
+}
+.notes-lab figure {
+  margin: 0;
+}
+.notes-lab ul,
+.notes-lab ol {
+  padding-left: 0;
+  list-style: none;
+}
+
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+@utility font-display {
+  font-family: var(--font-display);
+}
+
+@utility kicker {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: var(--leading-snug);
+}
+
+@utility physics-unit {
+  text-transform: none;
+  font-variant-caps: normal;
+}
+
+.physics-math {
+  text-transform: none;
+  font-variant-caps: normal;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.physics-math .katex {
+  font-size: 1.06em;
+  color: inherit;
+}
+.physics-math .katex-html {
+  white-space: nowrap;
+}
+.physics-math sup,
+.physics-math sub {
+  font-size: 0.72em;
+  line-height: 1;
+  font-style: italic;
+  font-variant-caps: normal;
+  text-transform: none;
+}
+.physics-math sup {
+  vertical-align: super;
+}
+.physics-math sub {
+  vertical-align: sub;
+}
+
+/* Mobile Touch & Safe Area Support */
+.safe-top {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+.safe-bottom {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.touch-card {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+/* Native-feel sheet animation */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0.8;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-sheet-up {
+  animation: sheet-up 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Premium Performance Optimizations */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Let browsers allocate compositor layers only while an element animates. */
+.touch-card,
+button,
+a,
+input[type="range"] {
+  will-change: auto;
+  backface-visibility: hidden;
+}
+
+/* Smooth inertia scrolling for mobile devices */
+.overflow-y-auto,
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Off-screen rendering containment optimization */
+section,
+article {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 300px;
+}
+
+/* Explicit Content-Visibility Utilities for Heavy Mobile Surfaces */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 350px;
+}
+
+.cv-auto-sm {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 120px;
+}
+
+.cv-auto-lg {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 600px;
+}
+
+/* Exclude active viewport-critical header and main player containers from content-visibility to avoid flash */
+header,
+main,
+footer {
+  content-visibility: visible !important;
+}
+
+
+/* Active quiz workspaces only: setup, reviews and all other pages retain their typography. */
+.study-quiz {
+  --study-reading-width: 48rem;
+  --study-card-radius: 16px;
+  --study-option-radius: 10px;
+  --study-question-size: 1rem;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  color: var(--color-ink);
+}
+.study-quiz header { box-shadow: none; }
+.study-quiz header h1 { font-weight: 800; letter-spacing: -0.02em; }
+.study-quiz .font-mono { font-family: var(--font-numeric); font-variant-numeric: lining-nums tabular-nums; }
+.study-quiz .uppercase { text-transform: none; letter-spacing: 0.015em; }
+.study-quiz aside { padding: 1.5rem 1rem; }
+.study-quiz aside ul { font-size: 0.8125rem; line-height: 1.7; }
+.study-quiz .study-reading { background: var(--color-paper-deep); }
+.study-quiz .study-reading > div { max-width: var(--study-reading-width); }
+.study-quiz .study-question {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: var(--study-card-radius);
+  padding: 1.5rem;
+  box-shadow: none;
+}
+.study-quiz .study-question > .absolute { display: none; }
+.study-quiz .study-stem {
+  font-family: var(--font-sans);
+  font-size: var(--study-question-size);
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+.study-quiz [aria-label="Answer options"] { gap: 0.75rem; }
+.study-quiz [aria-label="Answer options"] > button {
+  min-height: 3.5rem;
+  border-radius: var(--study-option-radius);
+  padding: 0.875rem 1rem;
+  box-shadow: none;
+}
+.study-quiz .quiz-answer-option {
+  transition:
+    background-color 180ms ease-out,
+    border-color 180ms ease-out,
+    color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+@media (hover: hover) {
+  .study-quiz .quiz-answer-option:not(:disabled):hover {
+    box-shadow: 0 2px 8px rgb(15 15 30 / 7%);
+  }
+}
+.study-quiz [aria-label="Answer options"] > button > span:first-child {
+  border-radius: 0.5rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+.study-quiz [aria-label="Answer options"] > button > span:nth-child(2) {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.study-quiz button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .study-quiz { --study-question-size: 1.125rem; }
+  .study-quiz .study-reading { padding: 2rem; }
+  .study-quiz .study-question { padding: 2rem; }
+  .study-quiz .study-reading > div { justify-content: flex-start; margin-top: auto; margin-bottom: auto; }
+}
+@media (max-width: 767px) {
+  /* Keep the quiz chrome anchored while Safari collapses its address bar or the question scrolls. */
+  .study-quiz {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    overscroll-behavior: none;
+  }
+  .study-quiz .study-question { padding: 1.25rem; }
+  .study-quiz .study-reading { padding: 1rem; }
+  .study-quiz .study-reading > div:not(.study-question) { padding: 0; }
+}
+/* iOS Safari can report a zero safe-area inset in browser tabs despite a visible status bar. */
+@supports (-webkit-touch-callout: none) {
+  @media (max-width: 767px) {
+    .study-quiz > header {
+      padding-top: max(3.25rem, env(safe-area-inset-top));
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .study-quiz, .study-quiz * { animation: none !important; transition-duration: 0ms !important; }
+}
+
+
+/* Landing feedback stays in place: no perspective, lift, or animated layers. */
+.landing-motion .landing-depth-card {
+  transform: none;
+  scale: none;
+  translate: none;
+  transition: border-color 160ms ease-out, background-color 160ms ease-out, color 160ms ease-out;
+}
+.landing-motion :is(a, button):is(:hover, :focus-visible, :active) {
+  transform: none;
+  scale: none;
+  translate: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .landing-motion .landing-depth-card:is(:hover, :focus-visible) {
+    border-color: var(--primary);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-motion .landing-depth-card {
+    transition: none;
+  }
+}
+
+/* Subject colors follow the dashboard palette, with layered icons as visual anchors. */
+.landing-motion .landing-subject-card {
+  --study-color: var(--color-accent);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem;
+  min-height: 88px;
+  background-image: none;
+  background-color: var(--paper);
+  border-color: var(--line);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--study-color) 14%, transparent), 0 5px 12px rgb(0 0 0 / .035);
+}
+.landing-motion .landing-subject-card[data-subject="Biology"] { --study-color: var(--color-subject-biology); }
+.landing-motion .landing-subject-card[data-subject="Chemistry"] { --study-color: var(--color-subject-chemistry); }
+.landing-motion .landing-subject-card[data-subject="Physics"] { --study-color: var(--color-subject-physics); }
+.landing-motion .landing-subject-card[data-subject="English"] { --study-color: var(--color-subject-english); }
+.landing-motion .landing-subject-card[data-subject="Vocabulary"] { --study-color: var(--color-subject-vocabulary); }
+.landing-motion .landing-subject-card[data-subject="Logical Reasoning"] { --study-color: var(--color-subject-logical); }
+.landing-motion .landing-subject-card[data-subject="Past Papers"] { --study-color: var(--color-subject-pastpapers); }
+.landing-motion .landing-subject-icon {
+  position: relative;
+}
+.landing-motion .landing-subject-name { white-space: normal; line-height: 1.35; overflow-wrap: anywhere; }
+.landing-motion .landing-subject-card > div:last-child { flex-direction: column; gap: .3rem; align-items: flex-end; }
+.landing-motion .landing-hero { border-color: color-mix(in srgb, var(--color-accent) 30%, var(--color-line)); }
+.landing-motion .landing-hero .kicker { line-height: 1.6; }
+@media (hover: hover) and (pointer: fine) {
+  .landing-motion .landing-subject-card:is(:hover, :focus-visible) { border-color: var(--study-color); }
+}
+@media (max-width: 767px) {
+  .landing-motion .landing-subject-card { min-height: 96px; gap: .5rem; }
+  .landing-motion .landing-subject-card > div:first-child { gap: .75rem; }
+  .landing-motion .landing-subject-card > div:last-child { max-width: 7rem; }
+  .landing-motion .landing-hero a { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-motion { animation: none; }
+}
+
+/* Fast, readable dashboard type: expressive titles and a consistent study UI. */
+.landing-motion {
+  font-family: var(--font-sans);
+}
+.landing-motion .landing-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  font-weight: 800;
+  overflow-wrap: break-word;
+}
+.landing-motion :is(h3, .landing-subject-name) {
+  font-family: var(--font-display);
+  letter-spacing: -.02em;
+  font-weight: 800;
+}
+.landing-motion .kicker {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+.landing-motion .landing-subject-card .font-mono {
+  font-family: var(--font-numeric);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.015em;
+}
+.landing-motion .landing-hero p { line-height: 1.7; }
+@media (max-width: 767px) {
+  .landing-motion .landing-hero-title { font-size: clamp(1.75rem, 7.4vw, 2.25rem); }
+  .landing-motion .landing-hero p { font-size: .875rem; line-height: 1.65; }
+  .landing-motion .landing-hero .kicker { font-size: 11px; letter-spacing: .16em; }
+  .landing-motion .landing-subject-name { font-size: .875rem; }
+}
+
+/* Shared subject palette: matching hubs, route cues, and readable action colors. */
+.study-palette-card, [data-nav-area] { --study-color: var(--color-accent); }
+.study-palette-card[data-subject="Biology"] { --study-color: var(--color-subject-biology); }
+.study-palette-card[data-subject="Chemistry"] { --study-color: var(--color-subject-chemistry); }
+.study-palette-card[data-subject="Physics"] { --study-color: var(--color-subject-physics); }
+.study-palette-card[data-subject="English"] { --study-color: var(--color-subject-english); }
+.study-palette-card[data-subject="Vocabulary"] { --study-color: var(--color-subject-vocabulary); }
+.study-palette-card[data-subject="Logical Reasoning"] { --study-color: var(--color-subject-logical); }
+.study-palette-card[data-subject="Mathematics"] { --study-color: #d97706; }
+.study-palette-card[data-subject="Reading"] { --study-color: var(--color-subject-english); }
+[data-nav-area="/practice"] { --study-color: var(--color-subject-english); }
+[data-nav-area="/past"] { --study-color: var(--color-subject-pastpapers); }
+[data-nav-area="/test-session"] { --study-color: var(--color-subject-logical); }
+[data-nav-area="/leaderboard"] { --study-color: var(--color-subject-biology); }
+[data-nav-area="/notes"] { --study-color: var(--color-subject-chemistry); }
+[data-nav-area="/calculator"] { --study-color: var(--color-subject-physics); }
+[data-nav-area="/blog"] { --study-color: var(--color-subject-vocabulary); }
+[data-nav-area] > svg { color: color-mix(in srgb, var(--study-color) 75%, var(--color-ink)); }
+[data-nav-area][aria-current="page"], [data-nav-area]:hover {
+  background-color: color-mix(in srgb, var(--study-color) 10%, var(--color-surface));
+  color: color-mix(in srgb, var(--study-color) 65%, var(--color-ink));
+}
+[data-nav-area][aria-current="page"] :is(svg, span) { color: inherit; }
+.study-palette-card {
+  background-image: none;
+  background-color: var(--paper);
+  border-color: var(--line);
+}
+.study-palette-card > .absolute { background-image: none; background-color: var(--accent-soft); }
+.study-palette-card > p:first-of-type { background-image: none; color: color-mix(in srgb, var(--study-color) 65%, var(--color-ink)); }
+.study-palette-card a {
+  background-image: none;
+  background-color: var(--primary);
+  color: var(--primary-fg);
+}
+.study-palette-card a:hover { background-color: var(--primary); }
+.past-palette-card { border-color: color-mix(in srgb, var(--color-subject-pastpapers) 25%, var(--color-surface)); }
+.past-palette-card .text-subject-biology { color: color-mix(in srgb, var(--color-subject-biology) 65%, var(--color-ink)); }
+.past-palette-card .text-subject-chemistry { color: color-mix(in srgb, var(--color-subject-chemistry) 65%, var(--color-ink)); }
+.past-palette-card .text-subject-physics { color: color-mix(in srgb, var(--color-subject-physics) 65%, var(--color-ink)); }
+.past-palette-card .text-subject-english { color: color-mix(in srgb, var(--color-subject-english) 65%, var(--color-ink)); }
+.past-palette-card .text-subject-logical { color: color-mix(in srgb, var(--color-subject-logical) 65%, var(--color-ink)); }
+
+
+
+
+
+
+
+/* Restyle only: these rules leave all sizing, placement, and component logic intact. */
+body { font-size: 16px; line-height: 1.6; }
+.bg-canvas, .min-h-screen.bg-paper { background-color: var(--deep-paper); }
+:is(h1, h2, h3, .display) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  color: var(--ink);
+}
+.font-mono, .tabular-nums, [role="timer"] {
+  font-family: var(--font-numeric);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.kicker, .eyebrow, .label, .landing-motion .kicker,
+:is(p, span, label).uppercase.text-muted:not(.physics-unit):not(.physics-math) {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+.urdu, [lang="ur"] { font-family: var(--font-urdu); direction: rtl; }
+:is(a, button, input, select, textarea, summary, [tabindex], [role="button"], [role="tab"]):focus-visible {
+  outline: 2px solid var(--primary) !important;
+  outline-offset: 2px !important;
+}
+:is(a, button, input, select, textarea, summary, [role="button"]) {
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+/* Existing primary panels, including both desktop and mobile dashboards. */
+:is(div, section, article, a):is(.rounded-2xl, .rounded-3xl).border:is(.bg-surface, .bg-paper),
+.landing-motion .landing-depth-card, .landing-motion .landing-hero,
+.study-quiz .study-question, .study-palette-card, .past-palette-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+/* Secondary surfaces retain their existing geometry. */
+:is(div, section, article):is(.rounded-lg, .rounded-xl).border:is(.bg-surface, .bg-paper, .bg-paper-deep),
+.toc, .example-card, .remember-box {
+  border-color: var(--hair);
+  background-color: var(--paper);
+  box-shadow: var(--shadow-soft);
+}
+.theme-dark :is(div, section, article):is(.rounded-lg, .rounded-xl).border:is(.bg-surface, .bg-paper, .bg-paper-deep),
+.theme-dark :is(.toc, .example-card, .remember-box) {
+  box-shadow: var(--shadow-soft);
+}
+header.sticky {
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+/* Opaque surfaces replace existing glass treatment everywhere except sticky headers. */
+:is(aside, nav)[class*="backdrop-blur"] {
+  background: var(--paper);
+  backdrop-filter: none;
+}
+button, [role="button"], a.inline-flex:is(.bg-accent, .bg-rust, .border) {
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--line);
+  border-radius: 10px;
+  transition-property: color, background-color, border-color, box-shadow, transform;
+}
+:is(button, a.inline-flex).bg-accent { background: var(--primary); color: var(--primary-fg); }
+:is(button, a.inline-flex).bg-rust { background: var(--rust); color: var(--feedback-fg); }
+:is(button, a.inline-flex).border.bg-surface { background: var(--paper); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  :is(button:not(:disabled), [role="button"]:not([aria-disabled="true"]), a.inline-flex):is(:hover, :focus-visible) {
+    box-shadow: var(--shadow-border-hover);
+  }
+}
+.rounded-full, .pill, .tag { border-radius: 999px; }
+.tag { --c: var(--primary); background: color-mix(in srgb, var(--c) 14%, transparent); color: var(--c); }
+/* Subject color appears on the left edge; paper stays the card's dominant color. */
+.landing-motion .landing-subject-card, .study-palette-card {
+  --c: var(--study-color);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--study-color);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+.study-palette-card > .absolute { background: transparent; }
+.landing-motion .landing-subject-icon {
+  background: color-mix(in srgb, var(--study-color) 14%, var(--paper));
+  color: var(--ink);
+  border-color: var(--hair);
+  box-shadow: var(--shadow-soft);
+}
+[data-nav-area] > svg { color: var(--muted); }
+[data-nav-area]:is([aria-current="page"], :hover) {
+  background: var(--accent-soft);
+  color: var(--primary);
+}
+.study-palette-card > p:first-of-type { color: var(--ink); }
+.study-palette-card a { background: var(--primary); color: var(--primary-fg); border: 1px solid var(--line); border-radius: 10px; }
+/* Body-sized subject labels use darker variants; the strip tokens stay exact. */
+:root:not(.theme-dark) :is(.text-subject-biology, .past-palette-card .text-subject-biology) { color: color-mix(in srgb, var(--bio) 70%, var(--ink)); }
+:root:not(.theme-dark) :is(.text-subject-chemistry, .past-palette-card .text-subject-chemistry) { color: color-mix(in srgb, var(--chem) 70%, var(--ink)); }
+:root:not(.theme-dark) :is(.text-subject-physics, .past-palette-card .text-subject-physics) { color: color-mix(in srgb, var(--phys) 70%, var(--ink)); }
+:root:not(.theme-dark) :is(.text-subject-english, .past-palette-card .text-subject-english) { color: color-mix(in srgb, var(--eng) 70%, var(--ink)); }
+:root:not(.theme-dark) .text-subject-vocabulary { color: color-mix(in srgb, var(--vocab) 70%, var(--ink)); }
+:root:not(.theme-dark) :is(.text-subject-logical, .past-palette-card .text-subject-logical) { color: color-mix(in srgb, var(--logic) 70%, var(--ink)); }
+:root:not(.theme-dark) .text-subject-pastpapers { color: color-mix(in srgb, var(--past) 70%, var(--ink)); }
+.theme-dark .past-palette-card :is(.text-subject-biology, .text-subject-chemistry, .text-subject-physics, .text-subject-english, .text-subject-logical) { color: var(--ink); }
+[class*="text-muted/"], .text-marigold { color: var(--muted); }
+/* Existing progress tracks and rings animate without a JavaScript render loop. */
+.rounded-full.overflow-hidden:has(> [style*="width"]), [role="progressbar"] {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hair);
+}
+.rounded-full.overflow-hidden > [style*="width"] {
+  border-radius: 999px;
+  transform-origin: left;
+  animation: study-progress-in 200ms ease-out both;
+}
+@keyframes study-progress-in { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+[aria-label="Answer options"] > button {
+  border: 2px solid var(--hair);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: none;
+  opacity: 1;
+}
+[aria-label="Answer options"] > button[class*="border-correct"] {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 8%, var(--paper));
+  color: var(--color-correct);
+  --tw-ring-shadow: 0 0 transparent;
+}
+[aria-label="Answer options"] > button[class*="border-rust"] {
+  border-color: var(--err);
+  background: color-mix(in srgb, var(--err) 7%, var(--paper));
+  color: var(--color-error);
+  --tw-ring-shadow: 0 0 transparent;
+}
+[aria-label="Answer options"] > button[class~="border-accent"] {
+  border-color: var(--primary);
+  background: var(--accent-soft);
+}
+[aria-label="Answer options"] > button:hover:not(:disabled) { border-color: var(--primary); }
+[aria-label="Answer options"] > button > span:first-child:is(.bg-correct, .bg-rust) {
+  background: var(--color-correct);
+  color: var(--feedback-fg);
+}
+[aria-label="Answer options"] > button[class*="border-rust"] > span:first-child.bg-rust { background: var(--color-error); }
+[aria-label="Answer options"] > button[class*="border-rust"] .text-rust { color: var(--color-error); }
+.study-question div[class*="bg-correct-soft"][class*="border"],
+.study-question div[class*="bg-rust-soft"][class*="border"],
+.study-question > section.bg-paper-deep,
+div.animate-in[class*="bg-correct-soft"][class*="border"],
+div.animate-in[class*="bg-rust-soft"][class*="border"],
+article > div.border-t:has(> h3) {
+  background: var(--deep-paper);
+  border-color: var(--hair);
+  border-left: 4px solid var(--ok);
+  box-shadow: none;
+}
+[role="timer"], div.font-mono.rounded-full.border {
+  font-family: var(--font-numeric);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--rust);
+  background: var(--rust-soft);
+  border-radius: 999px;
+}
+/* Recipes for existing personality hooks; no content or logic is introduced. */
+.marquee { background: var(--primary); color: var(--primary-fg); border: 1px solid var(--line); border-radius: 999px; }
+.marquee-track { animation: study-marquee 30s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes study-marquee { to { transform: translateX(-50%); } }
+.sticker { background: var(--rust); color: var(--feedback-fg); border: 1px solid var(--line); box-shadow: var(--shadow-soft); transform: rotate(-3deg); }
+.vibe-check { border: 1px solid var(--line); border-radius: 999px; }
+.vibe-check:is([aria-pressed="true"], .active) { background: var(--ink-soft); color: var(--paper); }
+.xp-bar { background: linear-gradient(90deg, var(--primary), var(--rust)); }
+.confetti { color: var(--c, var(--primary)); }
+/* Normalize legacy Tailwind accents without changing any component class names. */
+[class*="from-"]:not(.xp-bar) { background-image: none; background-color: var(--paper); color: var(--ink); }
+[class*="text-amber-"], [class*="text-orange-"] { color: var(--color-warning); }
+[class*="text-emerald-"], [class*="text-green-"], [class*="text-teal-"] { color: var(--color-success); }
+[class*="text-sky-"], [class*="text-blue-"], [class*="text-indigo-"], [class*="text-purple-"], [class*="text-violet-"] { color: var(--primary); }
+[class*="text-pink-"], [class*="text-rose-"] { color: var(--rust); }
+[class*="text-red-"] { color: var(--color-error); }
+[class*="text-zinc-"], [class*="text-neutral-"], [class*="text-slate-"], [class*="text-gray-"] { color: var(--ink-soft); }
+[class*="bg-amber-"], [class*="bg-orange-"], [class*="bg-emerald-"], [class*="bg-green-"], [class*="bg-teal-"],
+[class*="bg-sky-"], [class*="bg-blue-"], [class*="bg-indigo-"], [class*="bg-purple-"], [class*="bg-violet-"] {
+  background-color: var(--accent-soft);
+}
+[class*="bg-pink-"], [class*="bg-rose-"], [class*="bg-red-"] { background-color: var(--rust-soft); }
+[class*="bg-zinc-"], [class*="bg-neutral-"], [class*="bg-gray-"], [class*="bg-slate-"] { background-color: var(--deep-paper); }
+[class*="border-amber-"], [class*="border-orange-"], [class*="border-emerald-"], [class*="border-green-"], [class*="border-teal-"],
+[class*="border-sky-"], [class*="border-blue-"], [class*="border-indigo-"], [class*="border-purple-"], [class*="border-violet-"],
+[class*="border-pink-"], [class*="border-rose-"], [class*="border-zinc-"], [class*="border-neutral-"] { border-color: var(--hair); }
+[class*="bg-"][class*="text-white"]:not(:is(.bg-accent, .bg-rust, .bg-correct)) { color: var(--ink); }
+.bg-rust.text-white, .bg-rust.text-paper, .prose-lab a.bg-rust { color: var(--feedback-fg); }
+.bg-correct.text-white { color: var(--feedback-fg); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto !important; }
+  .landing-motion .landing-depth-card, .landing-motion .landing-subject-icon { transform: none !important; }
+}
+
+.study-quiz h2.study-stem { font-family: var(--font-display); font-weight: 800; letter-spacing: -.02em; }
+.bg-white { background-color: var(--paper); }
+
+/* Specific hooks take precedence over legacy accent utility normalization. */
+.study-palette-card[data-subject] { border-left: 5px solid var(--study-color); }
+.study-palette-card a[class].text-white { background: var(--primary); color: var(--primary-fg); }
+.landing-motion .landing-depth-card > div:first-child[class*="bg-"] { background: var(--accent-soft); color: var(--primary); }
+.outcome-code { font-size: 11px; font-weight: 600; letter-spacing: .16em; color: var(--muted); }
+:is(div, section, article).rounded-xl.border[class*="bg-paper-deep"] { border: 1px solid var(--hair); background: var(--deep-paper); box-shadow: var(--shadow-soft); }
+.theme-dark :is(div, section, article).rounded-xl.border[class*="bg-paper-deep"] { box-shadow: var(--shadow-soft); }
+article li.border-correct { border: 2px solid var(--ok); background: color-mix(in srgb, var(--ok) 8%, var(--paper)); }
+article li.border-rust { border: 2px solid var(--err); background: color-mix(in srgb, var(--err) 7%, var(--paper)); }
+
+.bg-accent .text-white { color: var(--primary-fg); }
+.bg-rust .text-white, .bg-correct .text-white { color: var(--feedback-fg); }
+
+/* Compact reading type only while answering a quiz; setup and reviews keep their type. */
+:is(div, section):has(> [aria-label="Answer options"]) h2 {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.study-quiz [aria-label="Answer options"] > button > span:nth-child(2),
+[aria-label="Answer options"] > button > span:nth-child(2) {
+  font-size: .875rem;
+  line-height: 1.6;
+}
+@media (min-width: 768px) {
+  :is(div, section):has(> [aria-label="Answer options"]) h2 {
+    font-size: 1.125rem;
+  }
+  .study-quiz [aria-label="Answer options"] > button > span:nth-child(2),
+  [aria-label="Answer options"] > button > span:nth-child(2) {
+    font-size: .9375rem;
+  }
+}
+
+/* Compact active-quiz sections without changing the reading type scale. */
+.study-quiz .study-question {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+}
+.study-quiz .study-question > * {
+  margin-block: 0;
+}
+.study-quiz .study-question > .min-w-0 {
+  padding-block: .25rem;
+}
+.study-quiz [aria-label="Answer options"] {
+  gap: .5rem;
+}
+.study-quiz [aria-label="Answer options"] > button {
+  min-height: 2.75rem;
+  padding: .5rem .875rem;
+  gap: .75rem;
+}
+.study-quiz [aria-label="Answer options"] > button > span:first-child {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+@media (min-width: 768px) {
+  .study-quiz {
+    height: 100dvh;
+    min-height: 0;
+  }
+  .study-quiz > header {
+    flex-shrink: 0;
+    min-height: 3.5rem;
+    padding: .5rem 1rem;
+    gap: .75rem;
+  }
+  .study-quiz > .grid {
+    grid-template-columns: 10rem minmax(0, 1fr) 12rem;
+    height: auto;
+    min-height: 0;
+    flex: 1 1 0%;
+  }
+  .study-quiz aside {
+    min-height: 0;
+    padding: 1rem .75rem;
+    gap: 1rem;
+  }
+  .study-quiz aside:last-child > div > .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .375rem;
+  }
+  .study-quiz .study-reading {
+    min-height: 0;
+    padding: 1rem;
+  }
+  .study-quiz .study-reading > div {
+    flex: 0 0 auto;
+    margin-block: 0;
+  }
+  .study-quiz .study-question {
+    padding: 1.25rem;
+  }
+  .study-quiz > footer {
+    height: 3.5rem;
+    min-height: 3.5rem;
+    flex-shrink: 0;
+    padding-inline: 1rem;
+  }
+}
+@media (min-width: 1024px) {
+  .study-quiz > .grid {
+    grid-template-columns: 12rem minmax(0, 1fr) 14rem;
+  }
+  .study-quiz aside:last-child > div > .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 767px) {
+  .study-quiz .study-reading {
+    padding: .75rem;
+    gap: .75rem;
+  }
+  .study-quiz .study-question {
+    gap: .75rem;
+  }
+  .study-quiz .study-question > :not(:first-child) {
+    margin-top: 0;
+  }
+}
+
+/* The dashboard is readable immediately and does not animate progress on entry. */
+.landing-motion .rounded-full.overflow-hidden > [style*="width"] { animation: none; }
+
+/* The profile dashboard is lightweight; keep its small panels fully rendered. */
+.profile-dashboard section {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+
+/* Practice catalogue: uniform borders with subject color on the heading. */
+.study-palette-card.practice-subject-card[data-subject] {
+  border: 1px solid var(--line);
+}
+.study-palette-card.practice-subject-card > h2 {
+  color: color-mix(in srgb, var(--study-color) 75%, var(--ink));
+}
+
+/* Home syllabus cards: subject emphasis belongs on names, not borders. */
+.landing-motion .landing-subject-card[data-subject] { border: 1px solid var(--line); }
+.landing-motion .landing-subject-card .landing-subject-name {
+  color: color-mix(in srgb, var(--study-color) 75%, var(--ink));
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* Keep the center action emphasized in both active and inactive states. */
+
+/* ============================================
+   Card & Surface Utilities (UI #4)
+   ============================================ */
+
+/* Base card — static, non-interactive */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem; /* xl */
+  padding: 1.25rem;
+  box-shadow: var(--elevation-sm);
+}
+
+/* Interactive card — hover border + subtle lift */
+.card-interactive {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: var(--elevation-sm);
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out, transform 160ms ease-out;
+}
+.card-interactive:hover,
+.card-interactive:focus-visible {
+  border-color: var(--primary);
+  box-shadow: var(--elevation-md);
+  transform: translateY(-1px);
+}
+.card-interactive:active {
+  transform: translateY(0);
+}
+
+/* Hero / large surface — 2xl radius, medium elevation */
+.card-hero {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1rem; /* 2xl */
+  padding: 1.5rem;
+  box-shadow: var(--elevation-md);
+}
+
+/* Compact card for dense lists */
+.card-compact {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  box-shadow: var(--elevation-sm);
+}
+
+/* Subject-tinted card (lighter treatment for practice lists) */
+.card-subject {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.25rem;
+  box-shadow: var(--elevation-sm);
+  border-left: 3px solid var(--study-color, var(--primary));
+}
+.card-subject[data-subject="biology"] { --study-color: var(--color-subject-biology); }
+.card-subject[data-subject="chemistry"] { --study-color: var(--color-subject-chemistry); }
+.card-subject[data-subject="physics"] { --study-color: var(--color-subject-physics); }
+.card-subject[data-subject="english"] { --study-color: var(--color-subject-english); }
+.card-subject[data-subject="vocabulary"] { --study-color: var(--color-subject-vocabulary); }
+.card-subject[data-subject="logical"] { --study-color: var(--color-subject-logical); }
+.card-subject[data-subject="past"] { --study-color: var(--color-subject-pastpapers); }
+
+/* ============================================
+   Spacing & Layout Utilities (UI #6)
+   ============================================ */
+
+/* Consistent page container */
+.page {
+  width: 100%;
+  max-width: 72rem; /* max-w-6xl */
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+  padding-block: var(--space-6);
+}
+@media (min-width: 640px) {
+  .page { padding-inline: var(--space-8); padding-block: var(--space-8); }
+}
+
+/* Page header pattern: title + description + optional actions */
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-6);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .page-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+.page-header h1 {
+  margin: 0;
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-tight);
+}
+.page-header p {
+  margin: var(--space-1) 0 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  max-width: 42rem;
+}
+.page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+@media (min-width: 640px) {
+  .page-header-actions { margin-top: 0; }
+}
+
+/* Section spacing */
+.section {
+  margin-bottom: var(--space-8);
+}
+.section-tight {
+  margin-bottom: var(--space-6);
+}
+
+/* Stack utilities for consistent gaps */
+.stack-2 { display: flex; flex-direction: column; gap: var(--space-2); }
+.stack-3 { display: flex; flex-direction: column; gap: var(--space-3); }
+.stack-4 { display: flex; flex-direction: column; gap: var(--space-4); }
+.stack-6 { display: flex; flex-direction: column; gap: var(--space-6); }
+
+/* ============================================
+   Responsive Utilities (UI #8)
+   ============================================ */
+
+/* Mobile card table — stack table rows as cards below md */
+.table-cards {
+  width: 100%;
+}
+@media (max-width: 767px) {
+  .table-cards thead {
+    display: none;
+  }
+  .table-cards tbody,
+  .table-cards tr,
+  .table-cards td {
+    display: block;
+    width: 100%;
+  }
+  .table-cards tr {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    margin-bottom: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    box-shadow: var(--elevation-sm);
+  }
+  .table-cards td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--space-1) 0;
+    border: none;
+    text-align: right;
+  }
+  .table-cards td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    font-size: var(--text-xs);
+    color: var(--muted);
+    text-align: left;
+    margin-right: var(--space-3);
+  }
+}
+
+/* Small screen adjustments (< 360px) */
+@media (max-width: 359px) {
+  .page {
+    padding-inline: var(--space-3);
+  }
+  .page-header h1 {
+    font-size: var(--text-2xl);
+  }
+  .card,
+  .card-interactive,
+  .card-subject {
+    padding: var(--space-3);
+  }
+}
+
+/* Safe area helpers for fixed elements */
+.safe-area-bottom {
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+}
+.safe-area-top {
+  padding-top: max(var(--space-2), env(safe-area-inset-top));
+}
+
+/* Distraction-free session container */
+.session-focus {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--deep-paper);
+}
+.session-focus header {
+  flex-shrink: 0;
+}
+.session-focus main {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Hide secondary UI during active sessions on mobile */
+@media (max-width: 767px) {
+  .session-focus .session-secondary {
+    display: none;
+  }
+}
+
+/* Icon color sync with primary accent */
+[data-pack-icon],
+.lucide {
+  color: currentColor;
+}
+
+/* Primary action icons use accent foreground */
+button[class*="bg-accent"] svg,
+button[class*="bg-accent"] [data-pack-icon],
+.bg-accent svg,
+.bg-accent [data-pack-icon] {
+  color: var(--primary-fg);
+}
+
+/* Sidebar icons inherit light foreground on blue */
+aside[class*="bg-sidebar"] [data-pack-icon],
+aside[class*="bg-sidebar"] .lucide {
+  color: inherit;
+}
+
+/* Accent wells keep icons in primary blue */
+.bg-accent-soft [data-pack-icon],
+.bg-accent-soft .lucide {
+  color: var(--primary);
+}
