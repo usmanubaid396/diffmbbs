@@ -10,7 +10,7 @@ test("renders all five years without JavaScript", () => {
   for (const name of ["First", "Second", "Third", "Fourth", "Final"]) {
     assert.ok(text.includes(name + " Professional"));
   }
-  assert.match(text, /15,000 MCQs planned/);
+  assert.match(text, /17,375 MCQs/);
   assert.doesNotMatch(text, /past papers|start quiz|study notes/i);
 });
 
@@ -23,7 +23,8 @@ test("shows only the developer credit and the Lahore to New York flight", () => 
 
 test("local assets and fragment targets exist, and external links use HTTPS", () => {
   for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
-    if (value.startsWith("#")) assert.ok(html.includes('id="' + value.slice(1) + '"'), value);
+    if (value.startsWith("#") && !value.startsWith("#year-")) assert.ok(html.includes('id="' + value.slice(1) + '"'), value);
+    else if (value.startsWith("#year-")) assert.match(value, /^#year-[1-4]$/);
     else if (value.startsWith("/")) assert.ok(existsSync("dist" + value), value);
     else assert.equal(new URL(value).protocol, "https:");
   }

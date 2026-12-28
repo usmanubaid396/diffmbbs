@@ -12,7 +12,7 @@ export function Home() {
       <div className={styles.layout}>
         <section className={styles.index} aria-labelledby="years">
           <h1 id="years" tabIndex={-1}>MBBS<br /><em>MCQ practice</em></h1>
-          <p className={local.intro}>Coming soon for medical students in Punjab, Pakistan.</p>
+          <p className={local.intro}>Final Professional practice is open. <a href="#final-year"><strong>Choose a subject →</strong></a></p>
           <div className={local.key}>
             <span>UHS 2K23 curriculum</span>
             <a href={curriculum} target="_blank" rel="noopener noreferrer">
@@ -39,6 +39,7 @@ export function Home() {
                       </div>
                     ))}
                   </dl>
+                  {year.number < 5 && <a href={"#year-" + year.number}>Coming soon <ArrowUpRight size={15} aria-hidden /></a>}
                   {year.number === 5 && <a href="#final-year">Explore final year <ArrowUpRight size={15} aria-hidden /></a>}
                 </div>
               </details>
@@ -106,10 +107,10 @@ export function Home() {
       <section id="final-year" className={styles.lab} aria-labelledby="final-title">
         <div className={styles.layout}>
           <div>
-            <p className={styles.kicker}>Final year &nbsp; / &nbsp; In development</p>
-            <h2 id="final-title">15,000 MCQs planned for final year</h2>
+            <p className={styles.kicker}>Final Professional &nbsp; / &nbsp; 2026</p>
+            <h2 id="final-title">17,375 MCQs across five subjects</h2>
             <p className={local.hint}>
-              You’ll be able to practise by UHS topic and check the source for each answer.
+              Practise by topic or mix all five subjects in a timed quiz. <a href="#final-year"><strong>Start practising →</strong></a>
             </p>
           </div>
           <nav className={local.subjects} aria-label="Final year clerkships in the UHS curriculum">

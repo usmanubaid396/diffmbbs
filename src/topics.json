@@ -1,0 +1,2858 @@
+[
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Headache",
+    "count": 63,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Stroke and TIA",
+    "count": 110,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Epilepsy and seizure disorders",
+    "count": 60,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Neuropathy and myopathy",
+    "count": 39,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Meningitis and encephalitis",
+    "count": 68,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Parkinsonism and movement disorders",
+    "count": 60,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Demyelinating disorders",
+    "count": 41,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Neurological emergencies",
+    "count": 28,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Localising lesions in the CNS",
+    "count": 136,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Neurodegenerative disorders",
+    "count": 62,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Cerebellar disorders",
+    "count": 36,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Neuromuscular disorders",
+    "count": 60,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Brain death",
+    "count": 2,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Spinal cord lesions",
+    "count": 33,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Central nervous system diseases",
+    "topic": "Space-occupying lesions",
+    "count": 68,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Hypertension",
+    "count": 47,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Coronary artery disease",
+    "count": 98,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Heart failure",
+    "count": 29,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Cardiac arrhythmias",
+    "count": 131,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Cardiac arrest",
+    "count": 19,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Diseases of heart valves",
+    "count": 82,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Infective endocarditis",
+    "count": 41,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Rheumatic fever and rheumatic heart disease",
+    "count": 13,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Diseases of myocardium",
+    "count": 23,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Diseases of pericardium",
+    "count": 21,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Diseases of aorta",
+    "count": 38,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Congenital heart disease",
+    "count": 17,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Peripheral vascular disease",
+    "count": 2,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Cardiovascular diseases",
+    "topic": "Cardiogenic shock",
+    "count": 15,
+    "weight": 19
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Common respiratory symptoms",
+    "count": 69,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Pneumonia",
+    "count": 79,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Tuberculosis",
+    "count": 35,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Bronchial asthma",
+    "count": 36,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "COPD",
+    "count": 24,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Pleural effusion",
+    "count": 31,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Pneumothorax",
+    "count": 10,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Lung cancer",
+    "count": 33,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Occupational and interstitial lung disease",
+    "count": 35,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Pulmonary embolism",
+    "count": 51,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Respiratory failure and ARDS",
+    "count": 31,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Bronchiectasis and lung abscess",
+    "count": 24,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Respiratory diseases",
+    "topic": "Pulmonary hypertension and cor pulmonale",
+    "count": 15,
+    "weight": 18
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Introduction to autoimmune diseases",
+    "count": 9,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Rheumatoid arthritis",
+    "count": 44,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Systemic lupus erythematosus",
+    "count": 35,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Osteoarthritis",
+    "count": 3,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Crystal arthropathies",
+    "count": 16,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Progressive systemic sclerosis",
+    "count": 16,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Polymyositis and dermatomyositis",
+    "count": 8,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Mixed connective tissue disorders",
+    "count": 1,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Seronegative spondyloarthropathies",
+    "count": 26,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Vasculitis syndromes",
+    "count": 59,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Juvenile idiopathic arthritis",
+    "count": 2,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Rheumatic diseases",
+    "topic": "Drugs in rheumatology",
+    "count": 3,
+    "weight": 12
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Glomerular diseases",
+    "count": 71,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Nephrotic syndrome",
+    "count": 20,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Acute kidney injury",
+    "count": 48,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Chronic kidney disease",
+    "count": 88,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Renal tubular disorders",
+    "count": 21,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Hypertension and kidney",
+    "count": 5,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Urinary tract infections",
+    "count": 9,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Renal diseases",
+    "topic": "Renal replacement therapy",
+    "count": 20,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Dermatology",
+    "topic": "Dermatology (tested in Medicine I)",
+    "count": 143,
+    "weight": 17
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Diabetes mellitus and hypoglycaemia",
+    "count": 81,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Thyroid disorders",
+    "count": 56,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Pituitary and hypothalamic disorders",
+    "count": 72,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Adrenal disorders",
+    "count": 83,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Disorders of calcium and bone metabolism",
+    "count": 61,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Reproductive endocrinology",
+    "count": 6,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Multiple endocrine neoplasia",
+    "count": 19,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Paraneoplastic endocrine syndromes",
+    "count": 5,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Endocrine hypertension",
+    "count": 1,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Endocrine disorders",
+    "topic": "Endocrine emergencies",
+    "count": 1,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Diseases of oral cavity",
+    "count": 8,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Acute gastroenteritis",
+    "count": 15,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Chronic diarrhoea",
+    "count": 15,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Dysphagia",
+    "count": 25,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "GERD",
+    "count": 12,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Peptic ulcer disease and dyspepsia",
+    "count": 34,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Irritable bowel syndrome",
+    "count": 9,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Malabsorption syndromes",
+    "count": 67,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Inflammatory bowel disease",
+    "count": 36,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Gastrointestinal diseases",
+    "topic": "Gastrointestinal malignancies",
+    "count": 14,
+    "weight": 15
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Approach to a patient with jaundice",
+    "count": 10,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Acute liver failure",
+    "count": 14,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Chronic liver disease",
+    "count": 23,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Hepatitis B and C",
+    "count": 58,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Portal hypertension",
+    "count": 17,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Variceal bleeding",
+    "count": 8,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Ascites",
+    "count": 15,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Hepatic encephalopathy",
+    "count": 15,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Hepatocellular carcinoma",
+    "count": 12,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Pancreatitis (acute and chronic)",
+    "count": 20,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Obstructive and cholestatic jaundice",
+    "count": 15,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "MASLD (fatty liver disease)",
+    "count": 1,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Alcoholic liver disease",
+    "count": 14,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Autoimmune hepatitis",
+    "count": 3,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Wilson's disease",
+    "count": 19,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Haemochromatosis",
+    "count": 12,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Alpha-1 antitrypsin deficiency",
+    "count": 2,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Congenital hyperbilirubinaemia",
+    "count": 9,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Liver disease in pregnancy",
+    "count": 6,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Hepatobiliary diseases",
+    "topic": "Parasitic infections of the liver",
+    "count": 13,
+    "weight": 23
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "Approach to a patient with fever",
+    "count": 64,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "Malaria",
+    "count": 21,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "Dengue fever",
+    "count": 14,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "Enteric fever (typhoid)",
+    "count": 8,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "Amoebiasis",
+    "count": 7,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "COVID-19",
+    "count": 5,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "HIV/AIDS",
+    "count": 74,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "Rabies",
+    "count": 7,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Infectious diseases",
+    "topic": "Tetanus",
+    "count": 9,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Iron deficiency anaemia",
+    "count": 26,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Megaloblastic anaemia",
+    "count": 12,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Haemolytic anaemia",
+    "count": 67,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Aplastic anaemia",
+    "count": 9,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Leukaemias",
+    "count": 64,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Hodgkin lymphoma",
+    "count": 16,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Non-Hodgkin lymphoma",
+    "count": 11,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Bleeding disorders",
+    "count": 36,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Platelet disorders",
+    "count": 19,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Haematologic disorders",
+    "topic": "Plasma cell disorders",
+    "count": 38,
+    "weight": 13
+  },
+  {
+    "subject": "Medicine",
+    "section": "Poisoning",
+    "topic": "General principles of poisoning management",
+    "count": 28,
+    "weight": 9
+  },
+  {
+    "subject": "Medicine",
+    "section": "Poisoning",
+    "topic": "Organophosphate poisoning",
+    "count": 1,
+    "weight": 9
+  },
+  {
+    "subject": "Medicine",
+    "section": "Poisoning",
+    "topic": "Opioid poisoning",
+    "count": 7,
+    "weight": 9
+  },
+  {
+    "subject": "Medicine",
+    "section": "Psychiatry",
+    "topic": "Psychiatry (tested in Medicine II)",
+    "count": 132,
+    "weight": 14
+  },
+  {
+    "subject": "Medicine",
+    "section": "Other",
+    "topic": "Other",
+    "count": 58,
+    "weight": null
+  },
+  {
+    "subject": "Surgery",
+    "section": "Preoperative care",
+    "topic": "Preoperative evaluation and investigations",
+    "count": 10,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Preoperative care",
+    "topic": "High-risk patients and optimisation",
+    "count": 21,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Preoperative care",
+    "topic": "Consent",
+    "count": 14,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Postoperative care",
+    "topic": "Recovery and postoperative complications",
+    "count": 21,
+    "weight": 6
+  },
+  {
+    "subject": "Surgery",
+    "section": "Postoperative care",
+    "topic": "Wound care",
+    "count": 46,
+    "weight": 6
+  },
+  {
+    "subject": "Surgery",
+    "section": "Nutrition and fluid therapy",
+    "topic": "Malnutrition, assessment and nutritional support",
+    "count": 32,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Nutrition and fluid therapy",
+    "topic": "Fluids and perioperative fluid therapy",
+    "count": 35,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Nutrition and fluid therapy",
+    "topic": "Acid-base and electrolyte balance",
+    "count": 138,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Shock, haemorrhage and wounds",
+    "topic": "Metabolic response to trauma",
+    "count": 11,
+    "weight": 11
+  },
+  {
+    "subject": "Surgery",
+    "section": "Shock, haemorrhage and wounds",
+    "topic": "Shock",
+    "count": 72,
+    "weight": 11
+  },
+  {
+    "subject": "Surgery",
+    "section": "Shock, haemorrhage and wounds",
+    "topic": "Transfusion",
+    "count": 50,
+    "weight": 11
+  },
+  {
+    "subject": "Surgery",
+    "section": "Shock, haemorrhage and wounds",
+    "topic": "Wounds and compartment syndrome",
+    "count": 58,
+    "weight": 11
+  },
+  {
+    "subject": "Surgery",
+    "section": "Surgical infections",
+    "topic": "Risk factors and surgical site infection",
+    "count": 35,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Surgical infections",
+    "topic": "Gas gangrene and necrotising fasciitis",
+    "count": 11,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Surgical infections",
+    "topic": "Sepsis",
+    "count": 21,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Surgical infections",
+    "topic": "Viral infections and surgery",
+    "count": 2,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Surgical infections",
+    "topic": "Hospital-acquired and tropical infections",
+    "count": 32,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Anaesthesia and pain",
+    "topic": "General anaesthesia",
+    "count": 151,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Anaesthesia and pain",
+    "topic": "Regional anaesthesia",
+    "count": 60,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Anaesthesia and pain",
+    "topic": "Pain management",
+    "count": 6,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Anaesthesia and pain",
+    "topic": "Intensive care",
+    "count": 24,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Radiology, burns, plastic and minimally invasive surgery",
+    "topic": "Diagnostic radiology",
+    "count": 162,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Radiology, burns, plastic and minimally invasive surgery",
+    "topic": "Burns",
+    "count": 71,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Radiology, burns, plastic and minimally invasive surgery",
+    "topic": "Plastic surgery",
+    "count": 63,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Radiology, burns, plastic and minimally invasive surgery",
+    "topic": "Laparoscopic and robotic surgery",
+    "count": 11,
+    "weight": 13
+  },
+  {
+    "subject": "Surgery",
+    "section": "Ethics and patient safety",
+    "topic": "Ethics, patient safety and medico-legal issues",
+    "count": 12,
+    "weight": 5
+  },
+  {
+    "subject": "Surgery",
+    "section": "Vascular and nerve",
+    "topic": "Limb ischaemia and gangrene",
+    "count": 77,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Vascular and nerve",
+    "topic": "Varicose veins and venous insufficiency",
+    "count": 29,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Vascular and nerve",
+    "topic": "Venous thromboembolism",
+    "count": 20,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Vascular and nerve",
+    "topic": "Nerve injuries",
+    "count": 98,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Paediatric surgery",
+    "topic": "Cleft lip and palate",
+    "count": 27,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Paediatric surgery",
+    "topic": "Clubfoot",
+    "count": 4,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Paediatric surgery",
+    "topic": "Anorectal malformations and Hirschsprung disease",
+    "count": 19,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Paediatric surgery",
+    "topic": "Abdominal wall defects",
+    "count": 9,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Paediatric surgery",
+    "topic": "Intussusception",
+    "count": 22,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Paediatric surgery",
+    "topic": "Infantile hypertrophic pyloric stenosis",
+    "count": 24,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Paediatric surgery",
+    "topic": "Oesophageal atresia and tracheo-oesophageal fistula",
+    "count": 15,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Urogenital surgery",
+    "topic": "Renal calculi",
+    "count": 41,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Urogenital surgery",
+    "topic": "Benign prostatic hyperplasia and prostate cancer",
+    "count": 59,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Urogenital surgery",
+    "topic": "Scrotal swellings",
+    "count": 83,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Urogenital surgery",
+    "topic": "Bladder",
+    "count": 47,
+    "weight": 8
+  },
+  {
+    "subject": "Surgery",
+    "section": "Head, face and neck",
+    "topic": "Head injury",
+    "count": 132,
+    "weight": 5
+  },
+  {
+    "subject": "Surgery",
+    "section": "Head, face and neck",
+    "topic": "Oral cavity and salivary glands",
+    "count": 91,
+    "weight": 5
+  },
+  {
+    "subject": "Surgery",
+    "section": "Head, face and neck",
+    "topic": "Neck lumps",
+    "count": 116,
+    "weight": 5
+  },
+  {
+    "subject": "Surgery",
+    "section": "Breast",
+    "topic": "Anatomy and triple assessment",
+    "count": 33,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Breast",
+    "topic": "Benign breast disease",
+    "count": 33,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Breast",
+    "topic": "Malignant breast disease",
+    "count": 139,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Breast",
+    "topic": "Nipple disorders",
+    "count": 16,
+    "weight": 9
+  },
+  {
+    "subject": "Surgery",
+    "section": "Thoracic surgery",
+    "topic": "Thoracic injuries",
+    "count": 45,
+    "weight": 5
+  },
+  {
+    "subject": "Surgery",
+    "section": "Thoracic surgery",
+    "topic": "Lung abscess and empyema",
+    "count": 7,
+    "weight": 5
+  },
+  {
+    "subject": "Surgery",
+    "section": "Thoracic surgery",
+    "topic": "Thoracic tumours",
+    "count": 37,
+    "weight": 5
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Oesophageal obstruction",
+    "count": 96,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Peptic ulcer",
+    "count": 81,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Volvulus and perforation",
+    "count": 10,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Gastric tumours",
+    "count": 55,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Crohn's disease",
+    "count": 11,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Intestinal tuberculosis",
+    "count": 9,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Diverticular disease",
+    "count": 26,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Intestinal obstruction",
+    "count": 45,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Stomas, fistulas and short bowel",
+    "count": 19,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Small bowel tumours",
+    "count": 11,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Ulcerative colitis",
+    "count": 17,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Vascular lesions of the bowel",
+    "count": 17,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Large bowel tumours",
+    "count": 82,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Appendicitis and appendix tumours",
+    "count": 53,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Haemorrhoids",
+    "count": 16,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Anal fissure and fistula",
+    "count": 20,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Gastrointestinal surgery",
+    "topic": "Pilonidal disease and anal tumours",
+    "count": 16,
+    "weight": 34
+  },
+  {
+    "subject": "Surgery",
+    "section": "Hernia and peritoneum",
+    "topic": "Inguinal, femoral and ventral hernia",
+    "count": 70,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Hernia and peritoneum",
+    "topic": "Peritonitis, abscess and adhesions",
+    "count": 33,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Pancreatitis",
+    "count": 59,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Pancreatic cancer",
+    "count": 30,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Splenic trauma, splenomegaly and splenectomy",
+    "count": 48,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Gallstones, cholecystitis and cholecystectomy",
+    "count": 75,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Biliary tumours",
+    "count": 11,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Liver trauma",
+    "count": 9,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Obstructive jaundice",
+    "count": 21,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Liver abscess and hydatid disease",
+    "count": 25,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Pancreas, spleen, gallbladder and liver",
+    "topic": "Liver malignancy",
+    "count": 17,
+    "weight": 27
+  },
+  {
+    "subject": "Surgery",
+    "section": "Orthopaedics and trauma",
+    "topic": "Fractures and tendon injuries",
+    "count": 286,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Orthopaedics and trauma",
+    "topic": "Arthritis",
+    "count": 59,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Orthopaedics and trauma",
+    "topic": "Spine",
+    "count": 58,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Orthopaedics and trauma",
+    "topic": "Bone tumours",
+    "count": 69,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Orthopaedics and trauma",
+    "topic": "Medico-legal aspects of trauma",
+    "count": 9,
+    "weight": 10
+  },
+  {
+    "subject": "Surgery",
+    "section": "Other",
+    "topic": "Other",
+    "count": 222,
+    "weight": null
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Maternal physiology, fetal growth and development",
+    "topic": "Physiological adaptations in pregnancy",
+    "count": 121,
+    "weight": 3
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Maternal physiology, fetal growth and development",
+    "topic": "Fetal growth, development and abnormalities",
+    "count": 163,
+    "weight": 3
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Maternal physiology, fetal growth and development",
+    "topic": "Twin and multiple gestations",
+    "count": 69,
+    "weight": 3
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Maternal physiology, fetal growth and development",
+    "topic": "Obstetric history and examination",
+    "count": 32,
+    "weight": 3
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Early pregnancy and antenatal care",
+    "topic": "Confirmation and dating of pregnancy",
+    "count": 63,
+    "weight": 6
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Early pregnancy and antenatal care",
+    "topic": "Antenatal care",
+    "count": 68,
+    "weight": 6
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Early pregnancy and antenatal care",
+    "topic": "Obstetric ultrasound and fetal well-being",
+    "count": 48,
+    "weight": 6
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Early pregnancy and antenatal care",
+    "topic": "Prenatal diagnosis",
+    "count": 91,
+    "weight": 6
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Hyperemesis gravidarum",
+    "count": 14,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Musculoskeletal complaints in pregnancy",
+    "count": 3,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Urinary tract infections in pregnancy",
+    "count": 19,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Abdominal pain in pregnancy",
+    "count": 10,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Oligohydramnios and polyhydramnios",
+    "count": 30,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Rhesus isoimmunisation",
+    "count": 46,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Prolonged and post-term pregnancy",
+    "count": 14,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Infections in pregnancy",
+    "count": 46,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Perinatal infections",
+    "count": 54,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Pregnancy-induced hypertension",
+    "count": 34,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Gestational diabetes",
+    "count": 66,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Antenatal obstetric problems",
+    "topic": "Anaemia in pregnancy",
+    "count": 24,
+    "weight": 14
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Labour",
+    "topic": "Fetal and maternal anatomy relevant to labour",
+    "count": 58,
+    "weight": 10
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Labour",
+    "topic": "Process of labour",
+    "count": 120,
+    "weight": 10
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Labour",
+    "topic": "Cardiotocography",
+    "count": 41,
+    "weight": 10
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Labour",
+    "topic": "Abnormal labour",
+    "count": 51,
+    "weight": 10
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Labour",
+    "topic": "Fetal malpresentation",
+    "count": 78,
+    "weight": 10
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Labour",
+    "topic": "Preterm labour",
+    "count": 67,
+    "weight": 10
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Puerperium",
+    "topic": "Introduction to puerperium",
+    "count": 38,
+    "weight": 5
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Puerperium",
+    "topic": "Puerperal disorders",
+    "count": 9,
+    "weight": 5
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Puerperium",
+    "topic": "Puerperal pyrexia",
+    "count": 17,
+    "weight": 5
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Puerperium",
+    "topic": "Breast disorders in the puerperium",
+    "count": 10,
+    "weight": 5
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Puerperium",
+    "topic": "Mental health in the puerperium",
+    "count": 7,
+    "weight": 5
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Puerperium",
+    "topic": "Neonatal care",
+    "count": 45,
+    "weight": 5
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Pre-eclampsia and eclampsia",
+    "count": 97,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Shoulder dystocia",
+    "count": 16,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Umbilical cord prolapse",
+    "count": 7,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Uterine rupture",
+    "count": 16,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Venous thromboembolism in pregnancy",
+    "count": 18,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Amniotic fluid embolism",
+    "count": 8,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Antepartum haemorrhage",
+    "count": 104,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Obstetric emergencies",
+    "topic": "Postpartum haemorrhage",
+    "count": 86,
+    "weight": 18
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Operative interventions",
+    "topic": "Episiotomy",
+    "count": 11,
+    "weight": 4
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Operative interventions",
+    "topic": "Perineal trauma and repair",
+    "count": 11,
+    "weight": 4
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Operative interventions",
+    "topic": "Assisted vaginal delivery",
+    "count": 27,
+    "weight": 4
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Operative interventions",
+    "topic": "Caesarean section",
+    "count": 40,
+    "weight": 4
+  },
+  {
+    "subject": "Obstetrics",
+    "section": "Other",
+    "topic": "Other",
+    "count": 112,
+    "weight": null
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Basics",
+    "topic": "Development of the genitourinary tract",
+    "count": 137,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Basics",
+    "topic": "Anatomy of the female pelvis",
+    "count": 120,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Basics",
+    "topic": "Puberty",
+    "count": 29,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Physiology of the menstrual cycle",
+    "count": 164,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Abnormal uterine bleeding",
+    "count": 72,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Dysmenorrhoea",
+    "count": 12,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Endometriosis",
+    "count": 76,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Amenorrhoea",
+    "count": 112,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Polycystic ovary syndrome",
+    "count": 74,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Premenstrual syndrome",
+    "count": 2,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menstrual cycle and disorders",
+    "topic": "Postmenopausal bleeding",
+    "count": 14,
+    "weight": 10
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Menopause",
+    "topic": "Menopause and hormone replacement therapy",
+    "count": 80,
+    "weight": 2
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Vaginal candidiasis",
+    "count": 16,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Trichomoniasis",
+    "count": 16,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Bacterial vaginosis",
+    "count": 29,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Gonorrhoea and chlamydia",
+    "count": 37,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Genital herpes",
+    "count": 12,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Human papillomavirus",
+    "count": 26,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Syphilis",
+    "count": 23,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Urinary tract infection",
+    "count": 3,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Genital infections",
+    "topic": "Pelvic inflammatory disease",
+    "count": 53,
+    "weight": 9
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Contraception",
+    "topic": "Hormonal contraception",
+    "count": 142,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Contraception",
+    "topic": "Intrauterine and barrier methods",
+    "count": 109,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Contraception",
+    "topic": "Emergency contraception",
+    "count": 31,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Contraception",
+    "topic": "Sterilisation",
+    "count": 29,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Subfertility",
+    "topic": "Female subfertility",
+    "count": 98,
+    "weight": 4
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Subfertility",
+    "topic": "Male subfertility",
+    "count": 46,
+    "weight": 4
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Early pregnancy problems",
+    "topic": "Ectopic pregnancy",
+    "count": 90,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Early pregnancy problems",
+    "topic": "Gestational trophoblastic disease",
+    "count": 99,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Early pregnancy problems",
+    "topic": "Miscarriage",
+    "count": 76,
+    "weight": 5
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Benign and malignant disease",
+    "topic": "Benign and malignant ovarian tumours",
+    "count": 173,
+    "weight": 12
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Benign and malignant disease",
+    "topic": "Benign uterine disease",
+    "count": 102,
+    "weight": 12
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Benign and malignant disease",
+    "topic": "Endometrial cancer",
+    "count": 67,
+    "weight": 12
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Benign and malignant disease",
+    "topic": "Benign cervical disease",
+    "count": 14,
+    "weight": 12
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Benign and malignant disease",
+    "topic": "Premalignant and malignant cervical disease",
+    "count": 130,
+    "weight": 12
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Vulva and vagina",
+    "topic": "Bartholin gland disorders",
+    "count": 9,
+    "weight": 1
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Vulva and vagina",
+    "topic": "Vulvar neoplasia",
+    "count": 36,
+    "weight": 1
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Urogynaecology",
+    "topic": "Urinary incontinence",
+    "count": 76,
+    "weight": 2
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Urogynaecology",
+    "topic": "Prolapse",
+    "count": 53,
+    "weight": 2
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Gynaecological surgery",
+    "topic": "Infection prevention, perioperative care and procedures",
+    "count": 44,
+    "weight": 4
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Ethics",
+    "topic": "Ethics and gender-based violence",
+    "count": 3,
+    "weight": 1
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Ethics",
+    "topic": "Criminal abortion and infanticide",
+    "count": 10,
+    "weight": 1
+  },
+  {
+    "subject": "Gynaecology",
+    "section": "Other",
+    "topic": "Other",
+    "count": 29,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Fundamentals of paediatrics",
+    "topic": "Growth",
+    "count": 114,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Fundamentals of paediatrics",
+    "topic": "Development",
+    "count": 180,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Fundamentals of paediatrics",
+    "topic": "Immunization",
+    "count": 163,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Nutrition and nutritional disorders",
+    "topic": "Breastfeeding and weaning",
+    "count": 72,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Nutrition and nutritional disorders",
+    "topic": "IMNCI",
+    "count": 19,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Nutrition and nutritional disorders",
+    "topic": "Obesity",
+    "count": 9,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Nutrition and nutritional disorders",
+    "topic": "Rickets",
+    "count": 50,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Nutrition and nutritional disorders",
+    "topic": "Marasmus and severe wasting",
+    "count": 56,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Nutrition and nutritional disorders",
+    "topic": "Kwashiorkor and oedematous malnutrition",
+    "count": 21,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Pyogenic meningitis",
+    "count": 53,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Tuberculous meningitis",
+    "count": 5,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Encephalitis",
+    "count": 12,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Cerebral malaria",
+    "count": 1,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Febrile seizures",
+    "count": 24,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Epilepsy",
+    "count": 44,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Status epilepticus",
+    "count": 5,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Cerebral palsy",
+    "count": 16,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Hydrocephalus",
+    "count": 38,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Brain abscess",
+    "count": 5,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Microcephaly",
+    "count": 15,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Coma in children",
+    "count": 10,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neurologic disorders",
+    "topic": "Cerebellar ataxia",
+    "count": 13,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neuromuscular disorders",
+    "topic": "Duchenne muscular dystrophy",
+    "count": 22,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neuromuscular disorders",
+    "topic": "Myasthenia gravis",
+    "count": 2,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neuromuscular disorders",
+    "topic": "Floppy infants",
+    "count": 11,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neuromuscular disorders",
+    "topic": "Guillain-Barré syndrome",
+    "count": 7,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Cardiovascular disorders",
+    "topic": "Cyanotic heart disease",
+    "count": 82,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Cardiovascular disorders",
+    "topic": "Acyanotic congenital heart disease",
+    "count": 79,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Cardiovascular disorders",
+    "topic": "Congestive cardiac failure",
+    "count": 23,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Cardiovascular disorders",
+    "topic": "Rheumatic fever",
+    "count": 60,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Cardiovascular disorders",
+    "topic": "Infective endocarditis",
+    "count": 7,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Cardiovascular disorders",
+    "topic": "Myocarditis",
+    "count": 2,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Cardiovascular disorders",
+    "topic": "Supraventricular tachycardia",
+    "count": 5,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Pneumonia",
+    "count": 38,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Asthma",
+    "count": 31,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Croup",
+    "count": 20,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Acute epiglottitis",
+    "count": 12,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Acute pharyngitis and tonsillitis",
+    "count": 31,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Bronchiolitis",
+    "count": 15,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Pleural effusion",
+    "count": 2,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Cystic fibrosis",
+    "count": 51,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Respiratory disorders",
+    "topic": "Pneumothorax",
+    "count": 3,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Congenital hypothyroidism",
+    "count": 34,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Juvenile (acquired) hypothyroidism",
+    "count": 5,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Hyperthyroidism",
+    "count": 5,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Diabetes mellitus",
+    "count": 14,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Diabetic ketoacidosis",
+    "count": 4,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Short stature",
+    "count": 23,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Cushing's disease and syndrome",
+    "count": 7,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Endocrine system",
+    "topic": "Congenital adrenal hyperplasia",
+    "count": 34,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Acute diarrhoea",
+    "count": 112,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Chronic diarrhoea",
+    "count": 14,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Coeliac disease",
+    "count": 24,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Inflammatory bowel disease",
+    "count": 3,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Approach to vomiting in children",
+    "count": 41,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Approach to hepatosplenomegaly",
+    "count": 19,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Acute hepatitis",
+    "count": 15,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Hepatic encephalopathy in children",
+    "count": 11,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Paediatric constipation",
+    "count": 18,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Gastrointestinal and liver disorders",
+    "topic": "Wilson disease",
+    "count": 18,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Anaemia",
+    "count": 21,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Microcytic and hereditary anaemias",
+    "count": 124,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Megaloblastic anaemia",
+    "count": 7,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Aplastic anaemia",
+    "count": 5,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Red cell enzyme defects",
+    "count": 6,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Haemophilia A and B",
+    "count": 45,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Vitamin K deficiency",
+    "count": 18,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Approach to a child with pancytopenia",
+    "count": 4,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Leukaemia and lymphoma",
+    "count": 103,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Haematologic disorders",
+    "topic": "Idiopathic thrombocytopenic purpura",
+    "count": 19,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Renal disorders",
+    "topic": "Nephrotic syndrome",
+    "count": 46,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Renal disorders",
+    "topic": "Acute renal failure",
+    "count": 17,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Renal disorders",
+    "topic": "Chronic renal failure",
+    "count": 20,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Renal disorders",
+    "topic": "Urinary tract infection",
+    "count": 30,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Renal disorders",
+    "topic": "Approach to a child with haematuria",
+    "count": 18,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Renal disorders",
+    "topic": "Acute post-streptococcal glomerulonephritis",
+    "count": 27,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neonatology",
+    "topic": "Neonatal sepsis",
+    "count": 23,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neonatology",
+    "topic": "Neonatal jaundice",
+    "count": 93,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neonatology",
+    "topic": "Newborn examination and essential care",
+    "count": 123,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neonatology",
+    "topic": "Common neonatal problems",
+    "count": 296,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Neonatology",
+    "topic": "Newborn resuscitation",
+    "count": 43,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Fever of unknown origin",
+    "count": 13,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Cholera",
+    "count": 4,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Bacillary dysentery",
+    "count": 7,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Giardiasis",
+    "count": 18,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Amoebiasis",
+    "count": 2,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Worm infestation",
+    "count": 37,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Poliomyelitis",
+    "count": 45,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Diphtheria",
+    "count": 39,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Tetanus",
+    "count": 12,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Measles, mumps and rubella",
+    "count": 112,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Pertussis",
+    "count": 20,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Chickenpox",
+    "count": 45,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Malaria",
+    "count": 7,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Typhoid",
+    "count": 14,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Tuberculosis",
+    "count": 23,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Infectious diseases",
+    "topic": "Dengue fever",
+    "count": 4,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Galactosaemia",
+    "count": 21,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Glycogen storage diseases",
+    "count": 45,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Septic arthritis and osteomyelitis",
+    "count": 17,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Juvenile idiopathic arthritis",
+    "count": 13,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Systemic lupus erythematosus",
+    "count": 8,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Henoch-Schönlein purpura",
+    "count": 23,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Chromosomal abnormalities",
+    "count": 142,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Down syndrome",
+    "count": 48,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Turner syndrome",
+    "count": 24,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Metabolic, bone and joint, and genetic disorders",
+    "topic": "Child abuse and paediatric trauma",
+    "count": 38,
+    "weight": null
+  },
+  {
+    "subject": "Paediatrics",
+    "section": "Other",
+    "topic": "Other",
+    "count": 717,
+    "weight": null
+  }
+]

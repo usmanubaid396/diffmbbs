@@ -1,27 +1,19 @@
 # DIFF. MBBS
 
-A single-page introduction to topic-based MCQ practice for MBBS students in Punjab, Pakistan. Each professional year expands in place. Final-year subject links open the relevant section of the official [UHS Year 5 curriculum](https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-051.pdf).
+Final Professional practice for UHS students. Open /#final-year for the animated subject shelf, topic search and mixed quizzes. Earlier years have individual coming-soon pages.
 
-The MCQ bank is in preparation. This repo contains no questions, student records, authentication or backend services.
+## Run and deploy
 
-## Deployment
+Use Node 22.12+ or 24. Run npm ci, npm run dev, npm run build, npm test and npm run preview. The Vite development and preview servers mount the same practice handler used on Vercel. Deploy the repository root with Vercel's Vite settings and Node functions. Static hosting alone cannot serve /api/practice. No environment variables or student accounts are required.
 
-Import this repo into Vercel, choose the main branch and use the repository root. The included Vercel configuration builds with `npm run build` and serves `dist/`. No environment variables are required.
+## Bank
 
-## Local development
+The repository is public. The bank directory contains the source IDs and keys. The practice endpoint sends only quiz fields, including answers for local grading, and omits IDs. Timed mode is a self-study timer, not a secure examination. No student answers are stored remotely.
 
-Use Node.js 22.12+ or 24 and npm.
+The supplied 2026 bank follows the [UHS Year 5 curriculum](https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-051.pdf) subject and topic structure. The sampler prioritises sections using supplied weights where available and rotates through all topics. It does not replicate an official examination blueprint. Local storage retains a random seed and topic position per selection. Clearing storage resets the cycle. Questions are shuffled independently on each attempt and may recur between attempts.
 
-```sh
-npm ci
-npm run dev
-```
+The import retained 17,375 of 17,382 questions. Seven had neither a checked book reference nor an explanation. No records had a populated doubtful field. The supplied material has not been physician-reviewed. Topic-only citations are labelled as further reading. See [credits.txt](credits.txt) for attribution and licence conditions, including the noncommercial share-alike terms for adapted AfriMed-QA material. Keep this practice free and ad-free.
 
-Run `npm run build` to type-check, bundle and prerender the landing page. Run `npm test` against this build, then `npm run preview` to view the result.
+## Refresh
 
-## Content and styling
-
-- Edit the year summaries and official resource URLs in `src/programme.ts`. Use the [UHS curriculum index](https://uhs.edu.pk/curriculam.php) and [date sheets](https://datesheets.uhs.edu.pk/category/mbbs) to verify updates. The year summaries are brief navigation aids.
-- The original DIFF styles are in `src/styles.css`, `src/components/` and `src/routes/`. Only the global, landing, frame and MBBS styles are bundled for the landing page. The other DIFF modules are available for later work.
-- The logo, developer credit and navigation live in `src/components/LandingFrame.tsx`. The responsive Lahore to New York illustration is in `src/components/Skyline.tsx`.
-- Inter and Caveat font licences are in `public/fonts/`.
+Run node scripts/import.mjs /path/to/uhs-final-prof-mcqs from the project root with the extracted index and topic folders. Review the generated bank and src/topics.json together. Update credits.txt and public/credits.txt, landing totals and test expectations as needed. Build and test before publishing. Do not commit the raw archive.

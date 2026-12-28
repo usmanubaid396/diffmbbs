@@ -1,0 +1,63 @@
+.practice {
+  --course-ink:var(--ink);
+  --course-blue:var(--primary);
+  --course-soft:var(--ink-soft);
+  min-height:100vh;
+}
+.soon {max-width:1120px;margin:auto;padding:10vh 24px;min-height:65vh}
+.soon h1 {font-size:clamp(36px,6vw,72px);font-weight:680;letter-spacing:-.055em}
+.soon p {font:italic 40px Georgia;color:var(--primary)}
+.practice button {cursor:pointer}
+.practice button:disabled {cursor:default}
+.desk {border-top:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:1.45fr 1fr;gap:6%;align-items:start}
+.desk h2 {font-size:clamp(25px,3vw,38px);font-weight:650;line-height:1.2;letter-spacing:-.05em}
+.desk p,.notice {color:var(--ink-soft);margin-top:8px}
+.desk .description {max-width:46ch;margin-top:24px;line-height:1.7}
+.desk .settings {padding:clamp(18px,3vw,32px);min-width:0}
+.settings h2 {font-size:23px}
+.modes {display:flex;padding:4px;background:var(--deep-paper);border-radius:10px;margin:20px 0 12px}
+.modes button {flex:1;padding:9px;border-radius:7px;font-weight:600}
+.modes [aria-pressed=true] {background:var(--surface);color:var(--primary);box-shadow:0 2px 6px #00163514}
+.settings label,.spread,.topics button {display:flex;justify-content:space-between;align-items:center;gap:8px}
+.settings label {margin:22px 0 10px;font-weight:600}
+.settings b {color:var(--primary);font-size:22px}
+.settings input {width:100%;accent-color:var(--primary);cursor:pointer}
+.practice .primary {background:var(--primary);color:var(--primary-fg);border-radius:9px;padding:13px 20px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600}
+.settings .primary {width:100%;margin-top:20px}
+.find {display:block;width:100%;padding:12px 15px;border:1px solid var(--line);border-radius:9px;margin:18px 0}
+.topics {max-height:390px;overflow:auto;padding:2px 6px 2px 2px}
+.topics h3,.eyebrow,.feedback small {font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--primary);font-weight:650;margin:18px 0 8px}
+.topics button {width:100%;text-align:left;border-bottom:1px solid var(--line);padding:11px 12px;font-size:15px}
+.topics button:hover,.topics button[aria-pressed=true] {background:var(--accent-soft);color:var(--primary);border-radius:7px}
+.topics button[aria-pressed=true] {font-weight:650}
+.notice {font-size:13px;padding-top:18px;border-top:1px solid var(--line)}
+.notice a,.results button {text-decoration:underline}
+.study-quiz {max-width:840px;margin:auto;padding:24px 20px 72px}
+.session header,.session nav {font-size:14px;color:var(--primary);font-weight:600}
+.session header>*,.session nav button {display:flex;align-items:center;gap:6px;min-height:42px}
+.session nav button:disabled {opacity:.42}
+.session progress {width:100%;height:6px;accent-color:var(--primary);margin:8px 0 18px}
+.session article,.session section,.results {margin-bottom:16px;overflow-wrap:anywhere}
+.eyebrow {margin-top:0}
+.session h1 {font-size:clamp(17px,2vw,21px);white-space:pre-line;margin:14px 0 22px}
+.session .option {width:100%;text-align:left;display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:13px 16px;margin:10px 0;line-height:1.55}
+.option b {display:grid;place-items:center;min-width:30px;height:30px;border-radius:50%;background:var(--deep-paper);font-size:14px}
+.option strong {margin-left:auto}
+.session .picked,.session .option:enabled:hover {border-color:var(--primary);background:var(--accent-soft)}
+.session .correct {border-color:#219874;background:#21bb811c}
+.session .wrong {border-color:#cf5858;background:#eb535315}
+.session .feedback {margin:24px 0 0;border-top:1px dashed var(--line);padding-top:18px}
+.feedback h3 {font-weight:700}
+.feedback p {margin:8px 0;line-height:1.65;white-space:pre-line}
+.feedback p:last-child {font-size:14px;color:var(--ink-soft)}
+.results button {margin-top:10px;font-size:14px}
+.session [aria-current=true] {outline:2px solid var(--primary)}
+.session [data-state=Answered] {background:var(--accent-soft)}
+@media(max-width:760px){
+  .desk {grid-template-columns:100%;gap:24px;padding-top:20px}
+  .topics {max-height:250px}
+  .study-quiz {padding:10px 12px 44px}
+  .session header,.session nav {font-size:13px}
+  .session .option {padding:11px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){.practice button{transition:none!important}}

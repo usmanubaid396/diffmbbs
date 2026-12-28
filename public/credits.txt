@@ -1,0 +1,24 @@
+CREDITS AND LICENCES
+
+1. MedMCQA, 15,780 questions. Ankit Pal, Logesh Kumar Umapathi, Malaikannan Sankarasubbu. "MedMCQA: A Large-scale Multi-Subject Multi-Choice Dataset for Medical domain Question Answering", 2022.
+MIT License. Copyright (c) 2022 MedMCQA authors
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+2. AfriMed-QA v2, 1,602 questions (ids that start with A). Tobi Olatunji and others, 2024.
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0): https://creativecommons.org/licenses/by-nc-sa/4.0/
+Give this credit wherever the questions show, say that they were changed, don't use them for anything paid or with ads, and share changed versions under the same licence.
+
+WHAT WAS CHANGED
+Claude added a fifth option where the source had four, put the options in a new order, sorted the questions by the UHS curriculum, mended spelling and wording, corrected some answers, and wrote the explanations and references. The field "changed" and the change list show it for each question.
+
+The textbooks in "reference" were used to check answers. No text was copied from them.
+
+No doctor has reviewed these questions. They are for exam practice, not for treating patients.
+
+REFERENCE LEVELS (added 2026-12-29)
+6,256 references were checked in a UHS-list book (chapter, usually page). The other 11,126
+references are topic-level pointers to a UHS final-year reference book, added 2026-12-29 without
+page-checking the answer in that book; they carry the mark "Topic reference added — page check
+pending" in the sourceCheck field. No text was copied from any textbook.
