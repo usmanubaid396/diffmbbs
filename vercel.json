@@ -6,5 +6,16 @@
     "api/practice.mjs": {
       "includeFiles": "{bank/*.json,src/topics.json}"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/practice-data/q-:hash.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
 }

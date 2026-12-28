@@ -4,7 +4,7 @@ Final Professional practice for UHS students. Open /#final-year for the animated
 
 ## Run and deploy
 
-Use Node 22.12+ or 24. Run npm ci, npm run dev, npm run build, npm test and npm run preview. The Vite development and preview servers mount the same practice handler used on Vercel. Deploy the repository root with Vercel's Vite settings and Node functions. The build emits ID-free, versioned subject bundles so quizzes work on static hosts. The API is a fallback. No environment variables or student accounts are required.
+Use Node 22.12+ or 24. Run npm ci, npm run dev, npm run build, npm test and npm run preview. The Vite development and preview servers mount the same practice handler used on Vercel. Deploy the repository root with Vercel's Vite settings and Node functions. The build emits ID-free, versioned chunks of up to 12 questions. The browser plans the quiz locally, loads the first chunk, and fetches up to three questions ahead. The API remains available for older clients. No environment variables or student accounts are required.
 
 ## Bank
 

@@ -1,43 +1,54 @@
 import topics from "./topics.json";
-import bundles from "./bundles.json";
-import {sample} from "../server/sample.mjs";
+import { chunks, size } from "./bundles.json";
+import { plan } from "../server/sample.mjs";
+import type { Question } from "./components/Quiz";
 
-type Request = Parameters<typeof sample>[2];
-type Bank = Parameters<typeof sample>[1];
-const cache = new Map<string, Promise<Bank>>();
+type Row = Omit<Question,"topic"|"subject">;
+const cache = new Map<string, Promise<Row[]>>();
 
-async function read(url:string){
+async function download(hash:string){
   const controller = new AbortController();
-  const timeout = window.setTimeout(()=>controller.abort(),15000);
+  const timeout = window.setTimeout(()=>controller.abort(),8000);
   try {
-    const response = await fetch(url,{signal:controller.signal});
+    const response = await fetch("/practice-data/q-"+hash+".json",{signal:controller.signal});
     if(!response.ok) throw Error(String(response.status));
-    return await response.json();
-  } finally {clearTimeout(timeout)}
+    const data:Row[] = await response.json();
+    if(!Array.isArray(data) || !data.length || data.some(q=>q.options?.length!==5))
+      throw Error("Invalid question data");
+    return data;
+  } finally { clearTimeout(timeout) }
 }
 
-function getSubject(name:string,url:string){
-  if(!cache.has(url)){
-    cache.set(url, read(url).then(rows=>{
-      if(topics.some((t,i)=>t.subject===name && rows[i]?.length!==t.count)) throw Error("Incomplete subject");
-      return rows;
-    }).catch(error=>{cache.delete(url);throw error}));
-  }
-  return cache.get(url)!;
+function read(hash:string){
+  const existing=cache.get(hash);
+  if(existing) return existing;
+  // Coalesce prefetch and navigation requests. Never retain failed requests.
+  const pending=download(hash).catch(error=>{
+    if(cache.get(hash)===pending) cache.delete(hash);
+    throw error;
+  });
+  cache.set(hash,pending);
+  if(cache.size>128) cache.delete(cache.keys().next().value!);
+  return pending;
 }
 
-export async function loadQuiz(args:Request){
-  try {
-    const packs=await Promise.all(Object.entries(bundles)
-      .filter(([name])=>!args.subject || name===args.subject)
-      .map(([name,url])=>getSubject(name,url)));
-    const bank:Bank=Object.assign([], ...packs);
-    return sample(topics,bank,args);
-  } catch {
-    // An older open tab may still reference a bundle from a previous deployment.
-    const params=new URLSearchParams(Object.entries(args).map(([k,v])=>[k,String(v)]));
-    const result=await read("/api/practice?"+params);
-    if(result.questions?.length!==args.count) throw Error("Incomplete quiz");
-    return result;
+export async function loadQuiz(args:Parameters<typeof plan>[1]){
+  const {questions,offset}=plan(topics,args);
+  const loaded=new Map<number,Question>();
+  async function get(index:number){
+    const previous=loaded.get(index);
+    if(previous) return previous;
+    const {group,row}=questions[index];
+    const rows=await read(chunks[group][Math.floor(row/size)]);
+    const entry=rows[row%size];
+    if(!entry) throw Error("Incomplete question data");
+    const {subject,topic}=topics[group];
+    const item={...entry,subject,topic};
+    loaded.set(index,item);
+    return item;
   }
+  const first=await get(0);
+  return {first,offset,get,total:questions.length};
 }
+
+export type Session = Awaited<ReturnType<typeof loadQuiz>>;

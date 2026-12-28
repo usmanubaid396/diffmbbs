@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Stethoscope, Scissors, Baby, HeartPulse, Flower2, Shuffle } from "lucide-react";
-import { loadQuiz } from "../loadQuiz";
+import { loadQuiz, type Session } from "../loadQuiz";
 import { TopicPicker } from "./TopicPicker";
 import topics from "../topics.json";
 import { Header, Footer } from "./LandingFrame";
-import { Quiz, type Question } from "./Quiz";
+import { Quiz } from "./Quiz";
 import styles from "./ImatLibrary.module.css";
 import medical from "./MdcatShelf.module.css";
 import paper from "./MdcatPaper.module.css";
@@ -22,7 +22,7 @@ export function Practice(){
   const [timed,time] = useState(false);
   const [busy,loading] = useState(false);
   const [error,fail] = useState(false);
-  const [questions,start] = useState<Question[]>([]);
+  const [session,start] = useState<Session | null>(null);
   const list = topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
   const total = list.reduce((n,t)=>n+t.count,0);
   const selected = list.filter(t=>choices.includes(t.i));
@@ -50,11 +50,11 @@ export function Practice(){
     try {
       const data = await loadQuiz({subject,choices,count:size,seed,offset});
       try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset}));} catch {}
-      start(data.questions); window.scrollTo({top:0,behavior:"instant"});
+      start(data); window.scrollTo({top:0,behavior:"instant"});
     } catch {fail(true)} finally {loading(false)}
   }
 
-  if(questions.length) return <Quiz questions={questions} timed={timed} exit={()=>{start([]);window.scrollTo({top:0,behavior:"instant"})}}/>;
+  if(session) return <Quiz session={session} timed={timed} exit={()=>{start(null);window.scrollTo({top:0,behavior:"instant"})}}/>;
   return <div className={paper.paper+" practice"}>
     <Header/>
     <main id="main" className={styles.library}>

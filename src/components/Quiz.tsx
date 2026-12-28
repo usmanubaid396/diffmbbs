@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, Clock, Grid3X3, X } from "lucide-react";
+import type { Session } from "../loadQuiz";
 import paper from "./MdcatPaper.module.css";
 
 export type Question = {
@@ -7,8 +8,12 @@ export type Question = {
   explanation:string; reference:string; note:string; pending:boolean;
 };
 
-export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;exit:()=>void}){
-  const total=questions.length;
+export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()=>void}){
+  const {total}=session;
+  const [questions,update]=useState(()=>
+    Array.from({length:total},(_,i)=>i===0 ? session.first : null));
+  const [failed,setFailed]=useState<number|null>(null);
+  const [attempt,retry]=useState(0);
   const [index,move]=useState(0);
   const [answers,set]=useState<Record<number,string>>({});
   const [done,finish]=useState(false);
@@ -20,27 +25,51 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
     select("All");
     dialog.current?.showModal();
   }
-  const [deadline]=useState(()=>Date.now()+total*60000);
+  const deadline=useRef(Date.now()+total*60000);
   const [left,tick]=useState(total*60);
   const q=questions[index];
+  // Fetch ahead only after the current question is available. Keep visited
+  // questions for instant back navigation, scoring and review.
+  useEffect(()=>{
+    let active=true;
+    function fetchAt(i:number){
+      session.get(i).then(item=>{
+        if(active) update(previous=>{
+          if(previous[i]) return previous;
+          const next=[...previous];
+          next[i]=item;
+          return next;
+        });
+      }).catch(()=>{
+        if(active && i===index) setFailed(i);
+      });
+    }
+    if(!q) fetchAt(index);
+    else for(let i=index+1;i<Math.min(index+4,total);i++) fetchAt(i);
+    return ()=>{active=false};
+  },[session,index,q,total,attempt]);
   const chosen=answers[index];
   const reveal=done || (!timed && !!chosen);
   const answered=Object.keys(answers).length;
-  const score=questions.filter((item,i)=>answers[i]===item.answer).length;
+  const score=questions.filter((item,i)=>item && answers[i]===item.answer).length;
   const clock=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,"0")).join(":");
 
   function jump(i:number){
-    dialog.current?.close();move(i);window.scrollTo({top:0,behavior:"instant"});
+    dialog.current?.close();setFailed(null);move(i);window.scrollTo({top:0,behavior:"instant"});
   }
   useEffect(()=>{
     if(done || !timed) return;
+    if(!q){
+      const waitingSince=Date.now();
+      return ()=>{deadline.current+=Date.now()-waitingSince};
+    }
     const id=setInterval(()=>{
-      const seconds=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+      const seconds=Math.max(0,Math.ceil((deadline.current-Date.now())/1000));
       tick(seconds);
       if(!seconds){finish(true);jump(0)}
     },250);
     return ()=>clearInterval(id);
-  },[done,timed,deadline]);
+  },[done,timed,q]);
   useEffect(()=>{
     if(done) return;
     const warn=(event:BeforeUnloadEvent)=>event.preventDefault();
@@ -54,7 +83,7 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
   }
   const graded=done || !timed;
   const states=questions.map((item,i)=>!answers[i] ? "Unanswered" :
-    !graded ? "Answered" : answers[i]===item.answer ? "Correct" : "Incorrect");
+    !graded ? "Answered" : answers[i]===item?.answer ? "Correct" : "Incorrect");
   const categories=graded ? ["Correct","Incorrect","Unanswered"] : ["Answered","Unanswered"];
 
   return <main className={paper.paper+" practice session"} id="main">
@@ -102,6 +131,13 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
       </dialog>
       <article className="study-question" data-answer-number={index+1}>
         <div className="eyebrow">Question {index+1} of {total} · {answered} answered</div>
+        {!q ? <div role="status" className="question-load">
+          {failed===index ? <>
+            <p>Couldn’t load this question. Check your connection and try again.</p>
+            <button className="primary" onClick={()=>{setFailed(null);retry(n=>n+1)}}>Retry</button>
+          </> : <p>Loading question…</p>}
+          {timed && !done && <small>Timer paused while loading</small>}
+        </div> : <>
         <div className="quiz-topic">{q.subject} · {q.topic}</div>
         <h1 className="study-stem">{q.question}</h1>
         {q.options.map((option,i)=>{
@@ -109,7 +145,7 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
           const state=reveal && letter===q.answer?"correct":chosen===letter?reveal?"wrong":"picked":"";
           return <button key={letter} className={"option "+state} disabled={reveal} aria-pressed={chosen===letter}
             onClick={()=>{
-              if(timed && Date.now()>=deadline) return;
+              if(timed && Date.now()>=deadline.current) return;
               set({...answers,[index]:letter});
             }}><b>{letter}</b><span>{option}</span>{state==="correct" && <strong>✓</strong>}{state==="wrong" && <strong>×</strong>}</button>
         })}
@@ -119,6 +155,7 @@ export function Quiz({questions,timed,exit}:{questions:Question[];timed:boolean;
           <small>{q.pending?"Further reading · Page unverified":"Reference"}</small>
           <p>{q.reference} {q.note}</p>
         </section>}
+        </>}
       </article>
       <nav className="spread" aria-label="Quiz navigation">
         <button disabled={!index} onClick={()=>jump(index-1)}><ArrowLeft size={16}/> Previous</button>

@@ -69,11 +69,27 @@ test("multi-select draws only from chosen topics in each subject",()=>{
     assert.ok(result.questions.every(q=>q.subject===subject));
   }
 });
-test("static bundles cover every topic without internal IDs",()=>{
-  const bundles=JSON.parse(readFileSync('src/bundles.json'));
-  const rows=Object.assign({},...Object.values(bundles).map(url=>JSON.parse(readFileSync('dist'+url))));
+test("static chunks reconstruct every topic in order without internal IDs",()=>{
+  const {size,chunks}=JSON.parse(readFileSync("src/bundles.json"));
+  assert.ok(size>0 && size<=12);
+  assert.equal(chunks.length,topics.length);
   for(const [i,t] of topics.entries()){
-    assert.equal(rows[i].length,t.count);
-    assert.ok(rows[i].every(q=>!('id' in q) && q.options.length===5));
+    assert.equal(chunks[i].length,Math.ceil(t.count/size));
+    const rows=chunks[i].flatMap((hash,j)=>{
+      const pack=JSON.parse(readFileSync("dist/practice-data/q-"+hash+".json"));
+      assert.equal(pack.length,Math.min(size,t.count-j*size));
+      return pack;
+    });
+    assert.deepEqual(rows,bank[i].map(({id,topic,...fields})=>fields));
+  }
+});
+
+test("single-topic sampling cannot repeat a row across chunk boundaries",async()=>{
+  const {plan}=await import("../server/sample.mjs");
+  for(const [topic,t] of topics.entries()){
+    const count=Math.min(t.count,100);
+    const {questions}=plan(topics,{...input,count,topic});
+    assert.equal(new Set(questions.map(q=>q.row)).size,count);
+    assert.ok(questions.every(q=>q.group===topic && q.row>=0 && q.row<t.count));
   }
 });

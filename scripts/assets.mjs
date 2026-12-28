@@ -1,5 +1,5 @@
 // Generate static, ID-free question bundles for hosts without Node functions.
-import {readFileSync, readdirSync, mkdirSync, writeFileSync} from 'node:fs';
+import {readFileSync, readdirSync, mkdirSync, writeFileSync, unlinkSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 const topics=JSON.parse(readFileSync('src/topics.json','utf8'));
 const groups=topics.map(()=>[]);
@@ -8,18 +8,22 @@ for(const file of readdirSync('bank').filter(f=>f.endsWith('.json')).sort()){
     groups[topic].push({question,options,answer,explanation,reference,note,pending});
   }
 }
-const files={};
-mkdirSync('public/practice-data',{recursive:true});
-for(const subject of new Set(topics.map(t=>t.subject))){
-  const pack={};
-  topics.forEach((t,i)=>{
-    if(t.subject!==subject) return;
-    if(t.count!==groups[i].length) throw Error('Bank mismatch at '+t.topic);
-    pack[i]=groups[i];
-  });
-  const json=JSON.stringify(pack);
-  const version=createHash('sha256').update(json).digest('hex').slice(0,16);
-  files[subject]='/practice-data/'+subject+'-'+version+'.json';
-  writeFileSync('public'+files[subject],json);
+const directory = 'public/practice-data';
+mkdirSync(directory,{recursive:true});
+// Clear only files produced by this generator, including legacy subject bundles.
+for(const file of readdirSync(directory)){
+  if(/^(?:[a-zA-Z]+-|q-)[a-f0-9]{16}\.json$/.test(file)) unlinkSync(directory+'/'+file);
 }
-writeFileSync('src/bundles.json',JSON.stringify(files,null,2));
+const size = 12;
+const chunks = groups.map((rows,i)=>{
+  if(rows.length!==topics[i].count) throw Error('Bank mismatch at '+topics[i].topic);
+  const hashes=[];
+  for(let start=0;start<rows.length;start+=size){
+    const json=JSON.stringify(rows.slice(start,start+size));
+    const hash=createHash('sha256').update(json).digest('hex').slice(0,16);
+    hashes.push(hash);
+    writeFileSync(directory+'/q-'+hash+'.json',json);
+  }
+  return hashes;
+});
+writeFileSync('src/bundles.json',JSON.stringify({size,chunks}));

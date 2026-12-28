@@ -35,10 +35,10 @@ function shuffle(items) {
   return items;
 }
 
-export function sample(topics,bank,{subject,topic=null,choices=[],count,seed,offset}) {
+export function plan(topics,{subject,topic=null,choices=[],count,seed,offset}) {
   const selected = topics.flatMap((t,i)=>
     (!subject || t.subject===subject) && (topic===null || topic===i) && (!choices.length || choices.includes(i)) ? [i] : []);
-  const max = Math.min(100,selected.reduce((n,i)=>n+bank[i].length,0));
+  const max = Math.min(100,selected.reduce((n,i)=>n+topics[i].count,0));
   if(![count,seed,offset].every(Number.isSafeInteger) || offset<0 || count<1 || count>max)
     throw Error('Invalid selection');
   const order = deck(topics,selected,seed);
@@ -47,12 +47,18 @@ export function sample(topics,bank,{subject,topic=null,choices=[],count,seed,off
   while(questions.length<count) {
     const i = order[cursor];
     cursor = (cursor+1)%order.length;
-    if(!pools.has(i)) pools.set(i,shuffle([...bank[i]]));
+    if(!pools.has(i)) pools.set(i,shuffle(Array.from({length:topics[i].count},(_,j)=>j)));
     const row = pools.get(i).pop();
-    if(!row) continue;
-    const {question,options,answer,explanation,reference,note,pending} = row;
-    questions.push({subject:topics[i].subject,topic:topics[i].topic,
-      question,options,answer,explanation,reference,note,pending});
+    if(row!==undefined) questions.push({group:i,row});
   }
   return {questions:shuffle(questions),offset:cursor};
+}
+
+export function sample(topics,bank,args){
+  const {questions,offset}=plan(topics,args);
+  return {offset,questions:questions.map(({group,row})=>{
+    const {subject,topic}=topics[group];
+    const {question,options,answer,explanation,reference,note,pending}=bank[group][row];
+    return {subject,topic,question,options,answer,explanation,reference,note,pending};
+  })};
 }
