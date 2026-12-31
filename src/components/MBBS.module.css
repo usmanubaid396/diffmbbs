@@ -31,18 +31,6 @@
 .key a:hover {text-decoration:underline;text-underline-offset:4px}
 .year.year {grid-template-columns:9% 1fr auto;gap:4px;padding-inline:8px}
 .year.year span {color:var(--dim);font-size:12px;white-space:nowrap}
-.year.year:is(:first-child,:last-child) {
-  grid-template-columns:9% 1fr auto auto;
-  background:#123f89;color:#fff;padding:10px 16px;
-  border:0;border-radius:12px;margin-top:14px;
-  box-shadow:0 6px 16px #113c811a;
-}
-.year.year:first-child {margin:0 0 12px;background:#164eb7}
-.year.year:is(:first-child,:last-child) h2,.year.year:is(:first-child,:last-child) span {color:white}
-.year.year:is(:first-child,:last-child) small,.year.year:is(:first-child,:last-child) svg {color:#ffd484}
-.year.year:is(:first-child,:last-child) span {font-size:14px;font-weight:600;margin-right:5px}
-.year.year:is(:first-child,:last-child):hover {background:#164eb7}
-.year.year:is(:first-child,:last-child):is(:hover,:focus-visible) svg {transform:translateX(3px)}
 @media(max-width:800px){
   .panorama > svg:nth-child(2) {display:none}
   .panorama > svg:last-child {display:block}
@@ -51,13 +39,11 @@
   .key {margin-top:clamp(36px,12vw,84px);font-size:12px}
   .year.year {padding-inline:3px}
   .year.year h2 {font-size:clamp(16px,4.9vw,22px)}
-  .year.year:is(:first-child,:last-child) {padding:8px 10px}
   .year.year span {font-size:11px}
 }
 @media(max-width:380px){
   :global(#years) {font-size:8vw;max-width:63%}
   .key {font-size:11px}
-  .year.year:is(:first-child,:last-child) span {display:none}
 }
 @media(prefers-reduced-motion:reduce){
   .trail {animation:none}

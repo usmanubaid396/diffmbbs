@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { curriculum, years } from "../programme";
 import styles from "./Landing.module.css";
 import local from "./MBBS.module.css";
@@ -27,7 +27,6 @@ export function Home() {
                 <small>0{year.number}</small>
                 <h2>{year.ordinal} Professional</h2>
                 <span>{(year.number===1 || year.number===5)?"Practise":"Coming soon"}</span>
-                {(year.number===1 || year.number===5) && <ArrowRight size={19} aria-hidden/>}
               </a>
             ))}
           </nav>
