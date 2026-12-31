@@ -34,4 +34,5 @@ test("local assets and fragment targets exist, and external links use HTTPS", ()
   const pages=[...practice.matchAll(/\.pdf#page=(\d+)/g)].map(m=>Number(m[1]));
   assert.deepEqual(pages.sort((a,b)=>a-b),[19,71,122,163,215]);
   assert.match(practice,/How questions are chosen/);
+  assert.match(practice,/33–34 questions each from Medicine and Surgery/);
 });
