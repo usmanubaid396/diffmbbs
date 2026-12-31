@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ArrowLeft, ArrowRight, Stethoscope, Scissors, Baby, HeartPulse, Flower2, Shuffle, BookOpen, Droplets, Bone, Wind } from "lucide-react";
+import type { Seen } from "../../server/sample.mjs";
 import { loadQuiz, type Session } from "../loadQuiz";
 import { TopicPicker } from "./TopicPicker";
 import { FirstFilters } from "./FirstFilters";
@@ -54,17 +55,19 @@ export function Practice({first=false}:{first?:boolean}={}){
   async function begin(){
     if (!size || busy) return;
     loading(true); fail(false);
-    const key = (first ? "diff.first.v1/" : "diff.practice.v2/"+subject+"/")+pool.join(",");
+    const key = (first ? "diff.first.v2/" : "diff.practice.v2/"+subject+"/")+pool.join(",");
+    let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
-      if(saved && Number.isSafeInteger(saved.seed) && Number.isSafeInteger(saved.offset)){
+      if(saved && Number.isSafeInteger(saved.seed) && Number.isSafeInteger(saved.offset) && saved.offset>=0){
         seed = saved.seed; offset = saved.offset;
+        if(first) seen=saved.seen;
       }
     } catch { /* Private browsing can disable storage. */ }
     try {
-      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset},first);
-      try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset}));} catch {}
+      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset,seen},first);
+      try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset,seen:data.seen}));} catch {}
       start(data); window.scrollTo({top:0,behavior:"instant"});
     } catch {fail(true)} finally {loading(false)}
   }
@@ -170,6 +173,11 @@ export function Practice({first=false}:{first?:boolean}={}){
           </details>}
           <div className="modes">{["Tutor","Timed"].map((label,i)=><button key={label} aria-pressed={timed===!!i} onClick={()=>time(!!i)}>{label}</button>)}</div>
           <p>{timed ? "One minute per question. Review answers after submission." : "Check each answer and its reference as you go."}</p>
+          {first && available>1 && <details className="mix-info">
+            <summary>How questions are chosen</summary>
+            <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p>
+            <p>Repeat the same selection on this device to get fresh questions until the pool runs out.</p>
+          </details>}
           <label htmlFor="size">Questions <b>{size}</b></label>
           <input type="range" id="size" min="1" max={maximum||1} disabled={maximum<=1} value={size||1} onChange={e=>resize(+e.target.value)}/>
           <div className="spread"><small>{size?1:0}</small><small>{maximum} max</small></div>

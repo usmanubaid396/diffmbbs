@@ -196,3 +196,6 @@ html:has(.quiz-page) {scroll-behavior:auto;scroll-padding-block:76px}
   .first-prof .system-title button {gap:6px}
   .first-prof .system-title small {font-size:12px}
 }
+.mix-info {margin-top:14px;font-size:13px;line-height:1.55}
+.mix-info summary,.mix-info a {color:var(--primary);font-weight:600;cursor:pointer}
+.mix-info a:hover {text-decoration:underline}

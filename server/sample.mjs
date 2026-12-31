@@ -1,4 +1,6 @@
-// Each cycle visits every eligible topic once. Interleave subjects in rounds
+import {firstPlan} from "./first.mjs";
+
+// Each Final Professional cycle visits every eligible topic once. Interleave subjects in rounds
 // and use section weights for the order within each subject.
 function deck(topics, selected, seed) {
   const random = () => {
@@ -35,12 +37,16 @@ function shuffle(items) {
   return items;
 }
 
-export function plan(topics,{subject,topic=null,choices=[],count,seed,offset}) {
+export function plan(topics,{subject,topic=null,choices=[],count,seed,offset,seen}) {
   const selected = topics.flatMap((t,i)=>
     (!subject || t.subject===subject) && (topic===null || topic===i) && (!choices.length || choices.includes(i)) ? [i] : []);
   const max = Math.min(100,selected.reduce((n,i)=>n+topics[i].count,0));
   if(![count,seed,offset].every(Number.isSafeInteger) || offset<0 || count<1 || count>max)
     throw Error('Invalid selection');
+  if(topics[0]?.block){
+    const result=firstPlan(topics,selected,{count,seed,offset,seen});
+    return {...result,questions:shuffle(result.questions)};
+  }
   const order = deck(topics,selected,seed);
   const pools = new Map(), questions = [];
   let cursor = offset % order.length;

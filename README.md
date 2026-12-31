@@ -8,6 +8,10 @@ The [Year 1 curriculum](https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k2
 
 Tutor mode shows explanations and printed references on answering. Timed mode reveals them after submission. These are independent study questions. A curriculum page links to the relevant learning outcome, separate from the textbook edition, chapter and printed page supplied with each answer.
 
+The [UHS written exam tables, pp. 170–172](https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-011.pdf#page=170) give 140 MCQs per block and subject weights within each block. A fresh 100-question all-module quiz takes 33, 33 and 34, rotating the extra place. The bank has no Behavioural Sciences questions tagged to Blocks 2 and 3 and only two Community Medicine questions tagged to Block 2. Missing or exhausted subject allocations go to other available subjects in that block. If a whole block runs out, the other selected blocks fill the remaining places.
+
+Within a subject, the sampler favours outcomes that have yet to appear. It uses available question counts for finer module and topic weights. Those are practice choices, not official topic quotas. The quiz order is shuffled. After a quiz starts, local storage tracks the rows scheduled for that exact selection, including skipped questions. Changing filters to a different selection, using a different browser, disabling storage or clearing site data can bring up questions already seen.
+
 To reproduce the import, run `python3 scripts/import-first.py /path/to/reviewed.csv` from the project root, then build and test. The importer checks keys against the supplied correct answer text. It uses the learning outcome codes MS-A-004 and MS-A-059 to group 37 rows lacking topic names alongside related items. Spacing and spelling repairs affect navigation labels only. Keep raw source and QC files outside the repository.
 
 ## Run and deploy

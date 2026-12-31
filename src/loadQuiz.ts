@@ -37,7 +37,7 @@ function read(hash:string){
 export async function loadQuiz(args:Parameters<typeof plan>[1],firstYear=false){
   const topics=firstYear ? firstTopics : finalTopics;
   const {chunks,size}=firstYear ? firstBundles : finalBundles;
-  const {questions,offset}=plan(topics,args);
+  const {questions,offset,seen}=plan(topics,args);
   const loaded=new Map<number,Question>();
   async function get(index:number){
     const previous=loaded.get(index);
@@ -52,7 +52,7 @@ export async function loadQuiz(args:Parameters<typeof plan>[1],firstYear=false){
     return item;
   }
   const first=await get(0);
-  return {first,offset,get,total:questions.length};
+  return {first,offset,seen,get,total:questions.length};
 }
 
 export type Session = Awaited<ReturnType<typeof loadQuiz>>;
