@@ -1,12 +1,20 @@
 # DIFF. MBBS
 
-Final Professional practice for UHS students. Open /#final-year for the animated subject shelf, topic search and mixed quizzes. Earlier years have individual coming-soon pages.
+Practice for UHS students is available at [First Professional](/first-year/) and [Final Professional](/final-year/). Years 2–4 have individual coming-soon pages.
+
+## First Professional
+
+The [Year 1 curriculum](https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-011.pdf) organises five modules into three blocks. The supplied bank contains 12,072 five-option MCQs across seven subjects, 340 topic groups and 349 distinct UHS codes. Select a module, filter by block or subject, search by topic or learning outcome code, and combine topics. With no topics ticked, quizzes draw from the current search results. Explicitly selected topics take priority over search text. Changing the block, module or subject starts a new selection.
+
+Tutor mode shows explanations and printed references on answering. Timed mode reveals them after submission. These are independent study questions. A curriculum page links to the relevant learning outcome, separate from the textbook edition, chapter and printed page supplied with each answer.
+
+To reproduce the import, run `python3 scripts/import-first.py /path/to/reviewed.csv` from the project root, then build and test. The importer checks keys against the supplied correct answer text. It uses the learning outcome codes MS-A-004 and MS-A-059 to group 37 rows lacking topic names alongside related items. Spacing and spelling repairs affect navigation labels only. Keep raw source and QC files outside the repository.
 
 ## Run and deploy
 
-Use Node 22.12+ or 24. Run npm ci, npm run dev, npm run build, npm test and npm run preview. The Vite development and preview servers mount the same practice handler used on Vercel. Deploy the repository root with Vercel's Vite settings and Node functions. The build emits ID-free, versioned chunks of up to 12 questions. The browser plans the quiz locally, loads the first chunk, and fetches up to three questions ahead. The API remains available for older clients. No environment variables or student accounts are required.
+Use Node 22.12+ or 24. Run npm ci, npm run dev, npm run build, npm test and npm run preview. The Vite development and preview servers mount the same practice handler used on Vercel. Netlify builds the repository root with `npm run build` and publishes `dist` using the included netlify.toml. Both years run on static hosting. Vercel also supports the legacy Final Professional API. The build emits ID-free, versioned chunks of up to 12 questions. The browser plans the quiz locally, loads the first chunk, and fetches up to three questions ahead. The API remains available for older clients. No environment variables or student accounts are required.
 
-## Bank
+## Final Professional bank
 
 The repository is public. The bank directory contains the source IDs and keys. The practice endpoint sends only quiz fields, including answers for local grading, and omits IDs. Timed mode is a self-study timer, not a secure examination. No student answers are stored remotely.
 
@@ -14,6 +22,6 @@ The supplied 2026 bank follows the [UHS Year 5 curriculum](https://uhs.edu.pk/do
 
 The import retained 16,446 of 17,382 questions. The accompanying flagged-keys.json excluded 936 items. Topic-only citations are labelled as further reading. See [credits.txt](credits.txt) for attribution and licence conditions, including the noncommercial share-alike terms for adapted AfriMed-QA material. Keep this practice free and ad-free.
 
-## Refresh
+## Refresh Final Professional
 
 Run node scripts/import.mjs /path/to/uhs-final-prof-mcqs from the project root with the extracted index and topic folders and the companion flagged-keys.json in their parent directory. Review the generated bank and src/topics.json together. Update credits.txt and public/credits.txt, landing totals and test expectations as needed. Build and test before publishing. Do not commit the raw archive.

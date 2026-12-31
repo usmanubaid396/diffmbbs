@@ -1,5 +1,7 @@
-import topics from "./topics.json";
-import { chunks, size } from "./bundles.json";
+import finalTopics from "./topics.json";
+import firstTopics from "./firstTopics.json";
+import finalBundles from "./bundles.json";
+import firstBundles from "./firstBundles.json";
 import { plan } from "../server/sample.mjs";
 import type { Question } from "./components/Quiz";
 
@@ -32,7 +34,9 @@ function read(hash:string){
   return pending;
 }
 
-export async function loadQuiz(args:Parameters<typeof plan>[1]){
+export async function loadQuiz(args:Parameters<typeof plan>[1],firstYear=false){
+  const topics=firstYear ? firstTopics : finalTopics;
+  const {chunks,size}=firstYear ? firstBundles : finalBundles;
   const {questions,offset}=plan(topics,args);
   const loaded=new Map<number,Question>();
   async function get(index:number){
@@ -43,7 +47,7 @@ export async function loadQuiz(args:Parameters<typeof plan>[1]){
     const entry=rows[row%size];
     if(!entry) throw Error("Incomplete question data");
     const {subject,topic}=topics[group];
-    const item={...entry,subject,topic};
+    const item={...entry,subject,topic,code:firstYear ? firstTopics[group].code : undefined};
     loaded.set(index,item);
     return item;
   }

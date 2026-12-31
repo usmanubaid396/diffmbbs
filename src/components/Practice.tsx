@@ -1,8 +1,10 @@
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Stethoscope, Scissors, Baby, HeartPulse, Flower2, Shuffle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Stethoscope, Scissors, Baby, HeartPulse, Flower2, Shuffle, BookOpen, Droplets, Bone, Wind } from "lucide-react";
 import { loadQuiz, type Session } from "../loadQuiz";
 import { TopicPicker } from "./TopicPicker";
-import {clerkships,finalYear} from "../programme";
+import { FirstFilters } from "./FirstFilters";
+import { modules, modulePages, all, firstList, groupTopics, type Filters } from "../firstYear";
+import {clerkships,firstYear,finalYear} from "../programme";
 import topics from "../topics.json";
 import { Header, Footer } from "./LandingFrame";
 import { Quiz } from "./Quiz";
@@ -12,10 +14,17 @@ import paper from "./MdcatPaper.module.css";
 import "./practice.css";
 
 const subjects = [...new Set(topics.map(t=>t.subject)), ""];
+const firstIcons = [BookOpen, Droplets, Bone, HeartPulse, Wind, Shuffle];
+const spines = ["Foundation", "Blood & lymph", "Musculoskeletal", "Cardiovascular", "Respiratory", "All modules"];
 const icons = [Stethoscope, Scissors, Baby, Flower2, HeartPulse, Shuffle];
 const number = (n:number)=>n.toLocaleString("en-US");
 
-export function Practice(){
+export function Practice({first=false}:{first?:boolean}={}){
+  const [filters,filter]=useState(all);
+  const {block,module,query}=filters;
+  function change(next:Filters){
+    filter(next); pick([]); fail(false);
+  }
   const [subject,choose] = useState("");
   const [choices,pick] = useState<number[]>([]);
 
@@ -24,12 +33,16 @@ export function Practice(){
   const [busy,loading] = useState(false);
   const [error,fail] = useState(false);
   const [session,start] = useState<Session | null>(null);
-  const list = topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
+  const list = first ? firstList(filters) : topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
   const total = list.reduce((n,t)=>n+t.count,0);
-  const selected = list.filter(t=>choices.includes(t.i));
+  const selected = first ? groupTopics(firstList(all).filter(t=>choices.includes(t.i))) :
+    list.filter(t=>choices.includes(t.i)).map(t=>({...t,indices:[t.i],code:""}));
   const available = selected.length ? selected.reduce((n,t)=>n+t.count,0) : total;
   const maximum = Math.min(100,available);
   const size = Math.min(count,maximum);
+  const pool = first && !choices.length ? list.map(t=>t.i) : choices;
+  const scope = first ? query.trim() ? "Search results" : [filters.subject,module || block].filter(Boolean).join(" · ") || "All topics" :
+    subject ? "All "+subject+" topics" : "All five subjects";
   function toggle(indices:number[]){
     const next = new Set(choices);
     const remove = indices.every(i=>next.has(i));
@@ -39,8 +52,9 @@ export function Practice(){
   }
 
   async function begin(){
+    if (!size || busy) return;
     loading(true); fail(false);
-    const key = "diff.practice.v2/"+subject+"/"+choices.join(",");
+    const key = (first ? "diff.first.v1/" : "diff.practice.v2/"+subject+"/")+pool.join(",");
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
@@ -49,24 +63,29 @@ export function Practice(){
       }
     } catch { /* Private browsing can disable storage. */ }
     try {
-      const data = await loadQuiz({subject,choices,count:size,seed,offset});
+      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset},first);
       try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset}));} catch {}
       start(data); window.scrollTo({top:0,behavior:"instant"});
     } catch {fail(true)} finally {loading(false)}
   }
 
   if(session) return <Quiz session={session} timed={timed} exit={()=>{start(null);window.scrollTo({top:0,behavior:"instant"})}}/>;
-  return <div className={paper.paper+" practice"}>
+  return <div className={paper.paper+" practice"+(first?" first-prof":"")}>
     <Header/>
     <main id="main" className={styles.library}>
       <section className={styles.intro}>
         <div className={styles.copy}>
           <a href="/#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
-          <h1>Final year<br/><em>MCQ practice</em></h1>
-          <p>UHS · Final Professional · 2026</p>
-          <p>16,000+ MCQs across five subjects. Choose a book to practise by topic, or select Mixed to combine subjects.</p>
+          <h1>{first?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
+          {first ? <>
+            <p>UHS · First Professional · 12,072 MCQs</p>
+            <p>Choose a module on the shelf or browse by topic below. Every answer includes a printed textbook reference.</p>
+          </> : <>
+            <p>UHS · Final Professional · 2026</p>
+            <p>16,000+ MCQs across five subjects. Choose a book to practise by topic, or select Mixed to combine subjects.</p>
+          </>}
         </div>
-        <div className={styles.shelf+" "+medical.shelf} role="group" aria-label="Choose a subject">
+        <div className={styles.shelf+" "+medical.shelf} role="group" aria-label={first?"Choose a module":"Choose a subject"}>
           <svg
               className={styles.sky}
               viewBox="0 0 500 270"
@@ -115,44 +134,61 @@ export function Practice(){
               </g>
             </svg>
           <div className={styles.volumes}>
-            {subjects.map((name,i)=>{
-              const Icon=icons[i];
-              return <button key={name} disabled={busy} className={styles.book} aria-pressed={name===subject}
-                onClick={()=>{if(subject!==name){choose(name);pick([]);fail(false)}}}>
-                <Icon/><span>{name||"Mixed"}</span><small aria-hidden="true">0{i+1}</small>
+            {(first ? [...modules,""] : subjects).map((name,i)=>{
+              const Icon=first ? firstIcons[i] : icons[i];
+              const active=first ? (name ? module===name : !module && !block) : name===subject;
+              return <button key={name} disabled={busy} className={styles.book} aria-pressed={active}
+                aria-label={first ? name || "All modules" : undefined}
+                onClick={()=>{
+                  if(first) change({...all,module:name});
+                  else if(!active){choose(name);pick([]);fail(false)}
+                }}>
+                <Icon/><span>{first ? spines[i] : name||"Mixed"}</span><small aria-hidden="true">0{i+1}</small>
               </button>
             })}
           </div>
         </div>
       </section>
       <div className="desk">
-        <section key={subject} className={medical.pages}>
+        {first ? <section className={medical.pages}>
+          <h2>UHS topics</h2>
+          <FirstFilters filters={filters} change={change} busy={busy}/>
+          <TopicPicker key={block+module+filters.subject} list={groupTopics(firstList(filters))}
+            choices={choices} toggle={toggle} busy={busy} clear={()=>change(all)}
+            searchUhs={{query,setQuery:value=>{filter({...filters,query:value});fail(false)}}}/>
+        </section> : <section key={subject} className={medical.pages}>
           <h2>{subject || "Mixed practice"}</h2>
           <p>{subject ? number(total)+" questions" : "16,000+ MCQs"} · {list.length} topics</p>
           {!subject ? <p className="description">Each session mixes questions from different topics. On this device, the next mixed session continues through the remaining topics.</p> :
           <TopicPicker list={list} choices={choices} toggle={toggle} busy={busy} clear={()=>pick([])}/>}
-        </section>
+        </section>}
         <fieldset disabled={busy} className={paper.sheet+" settings"}>
-          <h2>{selected.length===1 ? selected[0].topic : selected.length ? selected.length+" topics selected" : subject ? "All "+subject+" topics" : "All five subjects"}</h2>
-          {selected.length>0 && <p aria-live="polite">{number(available)} questions available</p>}
-          {selected.length>1 && <details className="selection"><summary>Review selection</summary>
-            {selected.map(t=><button key={t.i} onClick={()=>toggle([t.i])} aria-label={"Remove "+t.topic}>{t.topic} ×</button>)}
+          <h2>{selected.length===1 ? selected[0].topic : selected.length ? selected.length+" topics selected" : scope}</h2>
+          {(first || selected.length>0) && <p aria-live="polite">{number(available)} {available===1?"question":"questions"} available</p>}
+          {(selected.length>1 || (first && selected.length>0)) && <details className="selection"><summary>Review selection</summary>
+            {selected.map(t=><button key={t.i} onClick={()=>toggle(t.indices)} aria-label={"Remove "+t.topic}>{t.topic}{t.code && " · "+t.code} ×</button>)}
           </details>}
           <div className="modes">{["Tutor","Timed"].map((label,i)=><button key={label} aria-pressed={timed===!!i} onClick={()=>time(!!i)}>{label}</button>)}</div>
           <p>{timed ? "One minute per question. Review answers after submission." : "Check each answer and its reference as you go."}</p>
           <label htmlFor="size">Questions <b>{size}</b></label>
-          <input type="range" id="size" min="1" max={maximum} disabled={maximum===1} value={size} onChange={e=>resize(+e.target.value)}/>
-          <div className="spread"><small>1</small><small>{maximum} max</small></div>
-          <button className="primary" onClick={begin}>{busy?"Preparing…":"Start quiz"} <ArrowRight size={17}/></button>
+          <input type="range" id="size" min="1" max={maximum||1} disabled={maximum<=1} value={size||1} onChange={e=>resize(+e.target.value)}/>
+          <div className="spread"><small>{size?1:0}</small><small>{maximum} max</small></div>
+          <button className="primary" onClick={begin} disabled={!size}>{busy?"Preparing…":"Start quiz"} <ArrowRight size={17}/></button>
           {error && <p role="alert">Questions could not be downloaded. Check your connection and retry, or refresh this page.</p>}
         </fieldset>
       </div>
-      <details className="syllabus">
+      {first ? <details className="syllabus">
+        <summary>UHS First Professional curriculum</summary>
+        <nav aria-label="Year 1 curriculum by module">{modules.map((label,i)=>
+          <a key={label} href={firstYear+"#page="+modulePages[i]} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
+        </nav>
+        <p>Independent practice material adapted from MedMCQA. <a href="/credits.txt">Credits and licences</a></p>
+      </details> : <details className="syllabus">
         <summary>UHS final-year curriculum</summary>
         <nav aria-label="Clerkship PDFs">{clerkships.map(({label,page})=>
           <a key={label} href={finalYear+"#page="+page} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
         </nav>
-      </details>
+      </details>}
     </main>
     <Footer/>
   </div>

@@ -1,11 +1,13 @@
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, Clock, Grid3X3, X } from "lucide-react";
+import { firstYear } from "../programme";
 import type { Session } from "../loadQuiz";
 import paper from "./MdcatPaper.module.css";
 
 export type Question = {
   subject:string; topic:string; question:string; options:string[]; answer:string;
-  explanation:string; reference:string; note:string; pending:boolean;
+  explanation:string; reference:string; note?:string; pending?:boolean;
+  code?:string; pages?:string; subtopic?:string;
 };
 
 export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()=>void}){
@@ -152,8 +154,14 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
         {reveal && <section className="feedback" aria-live="polite">
           <h3>{!chosen?"Unanswered":chosen===q.answer?"Correct":"Incorrect"} · Answer {q.answer}</h3>
           {q.explanation && <p>{q.explanation}</p>}
-          <small>{q.pending?"Further reading · Page unverified":"Reference"}</small>
+          <small>{q.code?"Printed textbook reference":q.pending?"Further reading · Page unverified":"Reference"}</small>
           <p>{q.reference} {q.note}</p>
+          {q.code && q.pages && <div className="outcome">
+            <a target="_blank" rel="noopener noreferrer" href={firstYear+"#page="+parseInt(q.pages,10)}>
+              UHS {q.code} · Curriculum p. {q.pages} ↗
+            </a>
+            <span>{q.subtopic}</span>
+          </div>}
         </section>}
         </>}
       </article>

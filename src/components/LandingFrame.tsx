@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { ArrowUp, ArrowUpRight, Menu, X } from "lucide-react";
-import { curriculum, finalYear, dateSheets } from "../programme";
+import { curriculum, firstYear, finalYear, dateSheets } from "../programme";
 import { ThemeToggle } from "./theme-toggle";
 import { Skyline } from "./Skyline";
 import frame from "./LandingFrame.module.css";
@@ -98,6 +98,7 @@ function HeaderMenu() {
         aria-label="Main"
       >
         <a href="/#years">MBBS years</a>
+        <a href="/first-year/">First year</a>
         <a href="/final-year/">Final year</a>
         <a href={curriculum} target="_blank" rel="noopener noreferrer">UHS curriculum</a>
         <a className={frame.join} href="https://difflms.com/" target="_blank" rel="noopener noreferrer">
@@ -120,11 +121,13 @@ export function Footer() {
           <nav aria-label="On this page">
             <h2>DIFF MBBS</h2>
             <a href="/#years">MBBS years</a>
+            <a href="/first-year/">First year</a>
             <a href="/final-year/">Final year</a>
           </nav>
           <nav aria-label="UHS resources">
             <h2>UHS Lahore</h2>
             <a href={curriculum} target="_blank" rel="noopener noreferrer">Curriculum <ArrowUpRight size={14} aria-hidden /></a>
+            <a href={firstYear} target="_blank" rel="noopener noreferrer">Year 1 PDF <ArrowUpRight size={14} aria-hidden /></a>
             <a href={finalYear} target="_blank" rel="noopener noreferrer">Year 5 PDF <ArrowUpRight size={14} aria-hidden /></a>
             <a href={dateSheets} target="_blank" rel="noopener noreferrer">Date sheets <ArrowUpRight size={14} aria-hidden /></a>
           </nav>

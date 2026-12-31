@@ -10,7 +10,11 @@ writeFileSync("dist/index.html", template.replace(root, () =>
   '<div id="root">' + renderToString(<App />) + "</div>"
 ));
 
-mkdirSync("dist/final-year",{recursive:true});
-writeFileSync("dist/final-year/index.html",template
-  .replace(/<title>.*?<\/title>/,"<title>Final Professional MCQ practice | DIFF. MBBS</title>")
-  .replace(root,()=>'<div id="root">'+renderToString(<App final />)+'</div>'));
+for (const year of ["first","final"]) {
+  const name = year === "first" ? "First" : "Final";
+  const page = template.replace(/<title>.*?<\/title>/, "<title>"+name+" Professional MCQ practice | DIFF. MBBS</title>")
+    .replace(root,()=>'<div id="root">'+renderToString(<App first={year==="first"} final={year==="final"} />)+'</div>');
+  const directory = "dist/"+year+"-year";
+  mkdirSync(directory,{recursive:true});
+  writeFileSync(directory+"/index.html", page);
+}

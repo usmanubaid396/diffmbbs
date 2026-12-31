@@ -1,5 +1,6 @@
 export const curriculum = "https://uhs.edu.pk/curriculam.php";
 
+export const firstYear = "https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-011.pdf";
 export const finalYear = "https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-051.pdf";
 export const dateSheets = "https://datesheets.uhs.edu.pk/category/mbbs";
 

@@ -160,3 +160,39 @@ html:has(.quiz-page) {scroll-behavior:auto;scroll-padding-block:76px}
 .syllabus summary {color:var(--primary);font-weight:600;cursor:pointer}
 .syllabus nav {display:flex;gap:16px 26px;flex-wrap:wrap;padding-top:16px}
 .syllabus a:hover {text-decoration:underline}
+
+/* Year 1 follows the UHS block, module and subject hierarchy. */
+.first-filters {margin-top:18px;min-width:0}
+.first-filters [role=group] {display:flex;gap:6px}
+.first-filters button {
+  padding:10px 4px;flex:1;white-space:nowrap;min-height:42px;
+  color:var(--ink-soft);border:1px solid var(--line);border-radius:9px;font-size:14px;font-weight:600
+}
+.first-filters [aria-pressed=true] {background:var(--primary);color:var(--primary-fg);border-color:var(--primary)}
+.first-selects {display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:15px}
+.first-selects label {min-width:0;color:var(--ink-soft);font-size:13px;font-weight:600}
+.first-selects select {
+  display:block;width:100%;margin-top:5px;min-height:44px;border:1px solid var(--line);border-radius:9px;
+  background:var(--surface);color:var(--ink);font-size:15px;font-weight:500;padding:8px 10px;text-overflow:ellipsis
+}
+.first-prof .lookup {margin-top:12px}
+.first-prof .system-title button:disabled {opacity:1;color:inherit;cursor:default}
+.first-prof .subtopics button {min-height:56px}
+.first-prof .lo-code {display:block;font-size:12px;font-weight:500;margin-top:3px;color:var(--ink-soft)}
+.first-prof .no-matches {padding:12px;margin:0}
+.first-prof .settings h2 {overflow-wrap:anywhere}
+.first-prof .syllabus p {color:var(--ink-soft);margin-top:14px}
+.first-prof .syllabus p a,.outcome a {color:var(--primary);font-weight:600}
+.outcome {display:grid;gap:4px;padding-top:10px;margin-top:12px;border-top:1px solid var(--line);font-size:13px}
+.outcome a:hover {text-decoration:underline}
+@media(min-width:761px) {
+  .first-prof .settings {position:sticky;top:100px}
+}
+@media(max-width:520px) {
+  .first-filters button,.first-prof .picker-summary {font-size:13px}
+  .first-selects {grid-template-columns:1fr;gap:8px}
+  .first-selects select {font-size:16px}
+  .first-prof .system-title {padding:0 10px;gap:8px}
+  .first-prof .system-title button {gap:6px}
+  .first-prof .system-title small {font-size:12px}
+}
