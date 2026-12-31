@@ -31,5 +31,7 @@ test("local assets and fragment targets exist, and external links use HTTPS", ()
     else if (value.startsWith("/")) assert.ok(existsSync("dist" + value.split("#")[0]), value);
     else assert.equal(new URL(value).protocol, "https:");
   }
-  assert.equal(practice.match(/\.pdf#page=/g)?.length, 4);
+  const pages=[...practice.matchAll(/\.pdf#page=(\d+)/g)].map(m=>Number(m[1]));
+  assert.deepEqual(pages.sort((a,b)=>a-b),[19,71,122,163,215]);
+  assert.match(practice,/How questions are chosen/);
 });

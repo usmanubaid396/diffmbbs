@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync,readdirSync} from "node:fs";
-import {sample} from "../server/sample.mjs";
+import {plan,sample} from "../server/sample.mjs";
 import practice from "../api/practice.mjs";
 
 const topics=JSON.parse(readFileSync("src/topics.json"));
@@ -29,23 +29,92 @@ test("every topic supports its exact slider maximum and rejects overflow",()=>{
   }
 });
 
-test("rotation covers every topic across sessions and mixes all subjects",()=>{
-  const numbered=topics.map((t,i)=>({...t,topic:i}));
+const identity=q=>q.group+"/"+q.row;
+function series(args,attempts){
+  const batches=[];
+  let state={...input,...args};
+  for(let n=0;n<attempts;n++){
+    const {questions,seen,offset}=plan(topics,state);
+    assert.equal(questions.length,state.count);
+    assert.equal(new Set(questions.map(identity)).size,state.count);
+    assert.ok(questions.every(({group,row})=>bank[group][row]));
+    state={...state,offset,seen:JSON.parse(JSON.stringify(seen))};
+    batches.push(questions);
+  }
+  return batches;
+}
+
+function tally(questions,field){
+  const counts={};
+  for(const {group} of questions){
+    const label=topics[group][field];
+    counts[label]=(counts[label]??0)+1;
+  }
+  return counts;
+}
+
+test("six fresh mixed quizzes match the UHS Final Professional written totals",()=>{
+  const batches=series({},6);
+  for(const batch of batches){
+    const c=tally(batch,"subject");
+    assert.ok([33,34].includes(c.Medicine) && [33,34].includes(c.Surgery));
+    assert.ok([13,14].includes(c.Paediatrics));
+    assert.equal(c.Obstetrics,10);
+    assert.equal(c.Gynaecology,10);
+  }
+  for(const start of [0,3]){
+    assert.deepEqual(tally(batches.slice(start,start+3).flat(),"subject"),
+      {Medicine:100,Surgery:100,Obstetrics:30,Gynaecology:30,Paediatrics:40});
+  }
+  assert.equal(new Set(batches.flat().map(identity)).size,600);
+});
+
+test("rotation covers every Final Professional topic with no duplicate rows across sessions",()=>{
   for(const subject of new Set(["",...topics.map(t=>t.subject)])){
-    let offset=0;
-    const seen=new Set();
-    let remaining=topics.filter(t=>!subject||t.subject===subject).length;
-    while(remaining){
-      const count=Math.min(remaining,100);
-      const result=sample(numbered,bank,{...input,subject,count,offset});
-      if(!subject && count===100) assert.equal(new Set(result.questions.map(q=>q.subject)).size,5);
-      result.questions.forEach(q=>{assert.ok(!seen.has(q.topic));seen.add(q.topic)});
-      offset=result.offset;
-      remaining-=count;
-    }
-    assert.equal(offset,0);
+    const expected=topics.flatMap((t,i)=>!subject||t.subject===subject ? [i] : []);
+    const questions=series({subject},subject ? 4 : 15).flat();
+    assert.deepEqual(new Set(questions.map(q=>q.group)),new Set(expected));
+    assert.equal(new Set(questions.map(identity)).size,questions.length);
   }
 });
+
+test("section weights are counted once, with an available-question share for unweighted topics",()=>{
+  for(const subject of ["Medicine","Surgery","Obstetrics","Gynaecology"]){
+    const rows=topics.filter(t=>t.subject===subject);
+    const weights=new Map(rows.map(t=>[t.section,t.weight]));
+    const size=rows.reduce((n,t)=>n+t.count,0);
+    const other=rows.filter(t=>!t.weight).reduce((n,t)=>n+t.count,0);
+    const total=[...weights.values()].reduce((n,w)=>n+(w??0),0);
+    const actual=tally(series({subject,count:30},1)[0],"section");
+    for(const [section,weight] of weights){
+      const target=30*(weight ? (1-other/size)*weight/total : other/size);
+      assert.ok(Math.abs((actual[section]??0)-target)<1,subject+" / "+section);
+    }
+  }
+});
+
+test("selected sections retain their relative weights and single topics do not repeat prematurely",()=>{
+  const choices=topics.flatMap((t,i)=>t.subject==="Medicine" &&
+    ["Hepatobiliary diseases","Poisoning"].includes(t.section) ? [i] : []);
+  const selected=series({subject:"Medicine",choices,count:32},2);
+  for(const batch of selected) assert.deepEqual(tally(batch,"section"),{"Hepatobiliary diseases":23,Poisoning:9});
+  const i=topics.findIndex(t=>t.subject==="Paediatrics" && t.count===41);
+  const index=i>=0 ? i : topics.findIndex(t=>t.subject==="Paediatrics" && t.count>=20 && t.count<100);
+  const count=Math.ceil(topics[index].count*0.7);
+  const both=series({choices:[index],count},2).flat();
+  assert.ok(both.every(q=>q.group===index));
+  assert.equal(new Set(both.map(identity)).size,topics[index].count);
+});
+
+test("a cycle boundary reaches all 16,446 rows and redistributes exhausted quotas",()=>{
+  const used=new Set();
+  const batches=series({},165);
+  for(const [i,batch] of batches.entries()){
+    for(const q of batch) used.add(identity(q));
+    assert.equal(used.size,Math.min(16446,(i+1)*100));
+  }
+});
+
 test("API enforces limits and omits backend fields",()=>{
   for(const count of [0,1,100,101]){
     const res={statusCode:200,setHeader(){},end(data){this.data=JSON.parse(data)}};
@@ -85,7 +154,6 @@ test("static chunks reconstruct every topic in order without internal IDs",()=>{
 });
 
 test("single-topic sampling cannot repeat a row across chunk boundaries",async()=>{
-  const {plan}=await import("../server/sample.mjs");
   for(const [topic,t] of topics.entries()){
     const count=Math.min(t.count,100);
     const {questions}=plan(topics,{...input,count,topic});

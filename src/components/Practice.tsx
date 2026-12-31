@@ -55,14 +55,16 @@ export function Practice({first=false}:{first?:boolean}={}){
   async function begin(){
     if (!size || busy) return;
     loading(true); fail(false);
-    const key = (first ? "diff.first.v2/" : "diff.practice.v2/"+subject+"/")+pool.join(",");
+    // Ticking every topic is equivalent to practising the whole subject.
+    const key = first ? "diff.first.v2/"+pool.join(",") :
+      "diff.final.v3/"+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
     try {
       const saved = JSON.parse(localStorage.getItem(key) || "null");
       if(saved && Number.isSafeInteger(saved.seed) && Number.isSafeInteger(saved.offset) && saved.offset>=0){
         seed = saved.seed; offset = saved.offset;
-        if(first) seen=saved.seen;
+        seen=saved.seen;
       }
     } catch { /* Private browsing can disable storage. */ }
     try {
@@ -162,7 +164,7 @@ export function Practice({first=false}:{first?:boolean}={}){
         </section> : <section key={subject} className={medical.pages}>
           <h2>{subject || "Mixed practice"}</h2>
           <p>{subject ? number(total)+" questions" : "16,000+ MCQs"} · {list.length} topics</p>
-          {!subject ? <p className="description">Each session mixes questions from different topics. On this device, the next mixed session continues through the remaining topics.</p> :
+          {!subject ? <p className="description">Mixed quizzes follow the UHS written exam weights. Each new quiz gives priority to topics you haven’t practised yet.</p> :
           <TopicPicker list={list} choices={choices} toggle={toggle} busy={busy} clear={()=>pick([])}/>}
         </section>}
         <fieldset disabled={busy} className={paper.sheet+" settings"}>
@@ -173,10 +175,11 @@ export function Practice({first=false}:{first?:boolean}={}){
           </details>}
           <div className="modes">{["Tutor","Timed"].map((label,i)=><button key={label} aria-pressed={timed===!!i} onClick={()=>time(!!i)}>{label}</button>)}</div>
           <p>{timed ? "One minute per question. Review answers after submission." : "Check each answer and its reference as you go."}</p>
-          {first && available>1 && <details className="mix-info">
+          {available>1 && <details className="mix-info">
             <summary>How questions are chosen</summary>
-            <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p>
-            <p>Repeat the same selection on this device to get fresh questions until the pool runs out.</p>
+            {first ? <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p> :
+              <p>The <a href={finalYear+"#page=215"} target="_blank" rel="noopener noreferrer">UHS written exam tables ↗</a> set the subject mix. Within each subject, we use the question bank’s section weights and available question counts. If a section runs out, other selected sections fill its places.</p>}
+            <p>Use the same selection in this browser for fresh questions until the pool runs out. Starting a quiz counts all its questions, including any you skip.</p>
           </details>}
           <label htmlFor="size">Questions <b>{size}</b></label>
           <input type="range" id="size" min="1" max={maximum||1} disabled={maximum<=1} value={size||1} onChange={e=>resize(+e.target.value)}/>
