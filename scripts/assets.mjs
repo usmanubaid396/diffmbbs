@@ -1,4 +1,4 @@
-// Generate static, ID-free question bundles for both professional years.
+// Generate static, ID-free question bundles for all professional years.
 import {readFileSync, readdirSync, mkdirSync, writeFileSync, unlinkSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
@@ -35,3 +35,4 @@ function bundle(bank, topicFile, manifest, first=false){
 }
 bundle('bank','src/topics.json','src/bundles.json');
 bundle('first-bank','src/firstTopics.json','src/firstBundles.json',true);
+bundle('third-bank','src/thirdTopics.json','src/thirdBundles.json');

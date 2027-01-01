@@ -5,7 +5,7 @@ type Topic = {i:number;topic:string;section:string;count:number;indices?:number[
 type Props = {
   list:Topic[]; choices:number[]; toggle:(indices:number[])=>void;
   clear:()=>void; busy:boolean;
-  searchUhs?:{query:string;setQuery:(value:string)=>void};
+  searchUhs?:{third?:boolean;query:string;setQuery:(value:string)=>void};
 };
 
 export function TopicPicker({list,choices,toggle,clear,busy,searchUhs}:Props){
@@ -16,7 +16,7 @@ export function TopicPicker({list,choices,toggle,clear,busy,searchUhs}:Props){
   const matches=searchUhs ? list : list.filter(t=>(t.section+" "+t.topic).toLowerCase().includes(term));
   return <fieldset disabled={busy} className="picker">
     <label className="lookup"><Search size={18}/>
-      <input type="search" placeholder={searchUhs?"Search topics or UHS codes":"Search sections and topics"} aria-label="Search topics"
+      <input type="search" placeholder={searchUhs?.third?"Search topics, modules or subjects":searchUhs?"Search topics or UHS codes":"Search sections and topics"} aria-label="Search topics"
         value={searchUhs?.query ?? query} onChange={e=>(searchUhs?.setQuery ?? search)(e.target.value)}/>
     </label>
     <div className="spread picker-summary">

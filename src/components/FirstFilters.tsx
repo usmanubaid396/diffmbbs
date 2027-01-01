@@ -1,11 +1,12 @@
-import { all, blocks, modules, matching, type Filters } from "../firstYear";
+import { all, catalogue, matching, type Filters } from "../firstYear";
 
-export function FirstFilters({filters,change,busy}:{
-  filters:Filters; change:(filters:Filters)=>void; busy:boolean
+export function FirstFilters({filters,change,busy,third}:{
+  third:boolean; filters:Filters; change:(filters:Filters)=>void; busy:boolean
 }) {
   const {block,module,subject}=filters;
-  const options = matching(block,"");
-  const subjects = new Set(matching(block,module).map(t=>t.subject));
+  const {blocks,modules}=catalogue(third);
+  const options = matching(block,"",third);
+  const subjects = new Set(matching(block,module,third).map(t=>t.subject));
   return <fieldset className="first-filters" disabled={busy}>
     <legend className="sr-only">Filter UHS topics</legend>
     <div role="group" aria-label="Block">
@@ -16,13 +17,13 @@ export function FirstFilters({filters,change,busy}:{
     </div>
     <div className="first-selects">
       <label>Module
-        <select value={module} onChange={e=>change({...all, block, module:e.target.value})}>
+        <select aria-label="Module" value={module} onChange={e=>change({...all, block, module:e.target.value})}>
           <option value="">All modules</option>
           {modules.filter(m=>options.some(t=>t.section===m)).map(m=><option key={m}>{m}</option>)}
         </select>
       </label>
       <label>Subject
-        <select value={subject} onChange={e=>change({...filters,subject:e.target.value,query:""})}>
+        <select aria-label="Subject" value={subject} onChange={e=>change({...filters,subject:e.target.value,query:""})}>
           <option value="">All subjects</option>
           {[...subjects].map(s=><option key={s}>{s}</option>)}
         </select>

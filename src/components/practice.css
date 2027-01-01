@@ -199,3 +199,6 @@ html:has(.quiz-page) {scroll-behavior:auto;scroll-padding-block:76px}
 .mix-info {margin-top:14px;font-size:13px;line-height:1.55}
 .mix-info summary,.mix-info a {color:var(--primary);font-weight:600;cursor:pointer}
 .mix-info a:hover {text-decoration:underline}
+.third-prof [aria-label="Choose a block"] button:nth-child(n) {width: 15cqw}
+.third-prof [aria-label="Choose a block"] button:last-child {rotate:7deg;transform-origin:bottom right;--cloth:#19468a}
+.third-prof .first-selects select {text-overflow:ellipsis}

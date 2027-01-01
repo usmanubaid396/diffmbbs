@@ -54,3 +54,4 @@ export const years = [
     groups: clerkships.map(({ label, block }) => ({ label, topics: "Block " + block })),
   },
 ];
+export const thirdYear = "https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-031.pdf";

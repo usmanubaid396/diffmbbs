@@ -4,8 +4,8 @@ import type { Seen } from "../../server/sample.mjs";
 import { loadQuiz, type Session } from "../loadQuiz";
 import { TopicPicker } from "./TopicPicker";
 import { FirstFilters } from "./FirstFilters";
-import { modules, modulePages, all, firstList, groupTopics, type Filters } from "../firstYear";
-import {clerkships,firstYear,finalYear} from "../programme";
+import { catalogue, modulePages, all, firstList, groupTopics, type Filters } from "../firstYear";
+import {clerkships,thirdYear,firstYear,finalYear} from "../programme";
 import topics from "../topics.json";
 import { Header, Footer } from "./LandingFrame";
 import { Quiz } from "./Quiz";
@@ -20,7 +20,9 @@ const spines = ["Foundation", "Blood & lymph", "Musculoskeletal", "Cardiovascula
 const icons = [Stethoscope, Scissors, Baby, Flower2, HeartPulse, Shuffle];
 const number = (n:number)=>n.toLocaleString("en-US");
 
-export function Practice({first=false}:{first?:boolean}={}){
+export function Practice({first:yearOne=false,third=false}:{first?:boolean;third?:boolean}={}){
+  const modular=yearOne || third;
+  const {modules,blocks}=catalogue(third);
   const [filters,filter]=useState(all);
   const {block,module,query}=filters;
   function change(next:Filters){
@@ -34,15 +36,15 @@ export function Practice({first=false}:{first?:boolean}={}){
   const [busy,loading] = useState(false);
   const [error,fail] = useState(false);
   const [session,start] = useState<Session | null>(null);
-  const list = first ? firstList(filters) : topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
+  const list = modular ? firstList(filters,third) : topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
   const total = list.reduce((n,t)=>n+t.count,0);
-  const selected = first ? groupTopics(firstList(all).filter(t=>choices.includes(t.i))) :
+  const selected = modular ? groupTopics(firstList(all,third).filter(t=>choices.includes(t.i))) :
     list.filter(t=>choices.includes(t.i)).map(t=>({...t,indices:[t.i],code:""}));
   const available = selected.length ? selected.reduce((n,t)=>n+t.count,0) : total;
   const maximum = Math.min(100,available);
   const size = Math.min(count,maximum);
-  const pool = first && !choices.length ? list.map(t=>t.i) : choices;
-  const scope = first ? query.trim() ? "Search results" : [filters.subject,module || block].filter(Boolean).join(" · ") || "All topics" :
+  const pool = modular && !choices.length ? list.map(t=>t.i) : choices;
+  const scope = modular ? query.trim() ? "Search results" : [filters.subject,module || block].filter(Boolean).join(" · ") || "All topics" :
     subject ? "All "+subject+" topics" : "All five subjects";
   function toggle(indices:number[]){
     const next = new Set(choices);
@@ -56,7 +58,7 @@ export function Practice({first=false}:{first?:boolean}={}){
     if (!size || busy) return;
     loading(true); fail(false);
     // Ticking every topic is equivalent to practising the whole subject.
-    const key = first ? "diff.first.v2/"+pool.join(",") :
+    const key = third ? "diff.third.v1/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
       "diff.final.v3/"+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
@@ -68,21 +70,24 @@ export function Practice({first=false}:{first?:boolean}={}){
       }
     } catch { /* Private browsing can disable storage. */ }
     try {
-      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset,seen},first);
+      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset,seen},yearOne,third);
       try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset,seen:data.seen}));} catch {}
       start(data); window.scrollTo({top:0,behavior:"instant"});
     } catch {fail(true)} finally {loading(false)}
   }
 
   if(session) return <Quiz session={session} timed={timed} exit={()=>{start(null);window.scrollTo({top:0,behavior:"instant"})}}/>;
-  return <div className={paper.paper+" practice"+(first?" first-prof":"")}>
+  return <div className={paper.paper+" practice"+(modular?" first-prof":"")+(third?" third-prof":"")}>
     <Header/>
     <main id="main" className={styles.library}>
       <section className={styles.intro}>
         <div className={styles.copy}>
           <a href="/#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
-          <h1>{first?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
-          {first ? <>
+          <h1>{third?"Third year":modular?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
+          {third ? <>
+            <p>UHS · Third Professional · 6,197 MCQs</p>
+            <p>Choose a block, then narrow your quiz by module, subject or topic. Each answer includes an explanation and a printed textbook reference.</p>
+          </> : modular ? <>
             <p>UHS · First Professional · 12,072 MCQs</p>
             <p>Choose a module on the shelf or browse by topic below. Every answer includes a printed textbook reference.</p>
           </> : <>
@@ -90,7 +95,7 @@ export function Practice({first=false}:{first?:boolean}={}){
             <p>16,000+ MCQs across five subjects. Choose a book to practise by topic, or select Mixed to combine subjects.</p>
           </>}
         </div>
-        <div className={styles.shelf+" "+medical.shelf} role="group" aria-label={first?"Choose a module":"Choose a subject"}>
+        <div className={styles.shelf+" "+medical.shelf} role="group" aria-label={third?"Choose a block":modular?"Choose a module":"Choose a subject"}>
           <svg
               className={styles.sky}
               viewBox="0 0 500 270"
@@ -139,28 +144,29 @@ export function Practice({first=false}:{first?:boolean}={}){
               </g>
             </svg>
           <div className={styles.volumes}>
-            {(first ? [...modules,""] : subjects).map((name,i)=>{
-              const Icon=first ? firstIcons[i] : icons[i];
-              const active=first ? (name ? module===name : !module && !block) : name===subject;
+            {(third ? [...blocks,""] : modular ? [...modules,""] : subjects).map((name,i)=>{
+              const Icon=third ? [BookOpen,Bone,HeartPulse,Shuffle][i] : modular ? firstIcons[i] : icons[i];
+              const active=third ? block===name : modular ? (name ? module===name : !module && !block) : name===subject;
               return <button key={name} disabled={busy} className={styles.book} aria-pressed={active}
-                aria-label={first ? name || "All modules" : undefined}
+                aria-label={third ? (name || "All blocks") : modular ? name || "All modules" : undefined}
                 onClick={()=>{
-                  if(first) change({...all,module:name});
+                  if(third) change({...all,block:name});
+                  else if(modular) change({...all,module:name});
                   else if(!active){choose(name);pick([]);fail(false)}
                 }}>
-                <Icon/><span>{first ? spines[i] : name||"Mixed"}</span><small aria-hidden="true">0{i+1}</small>
+                <Icon/><span>{third ? name || "All blocks" : modular ? spines[i] : name||"Mixed"}</span><small aria-hidden="true">{third ? name ? "0"+(i+7) : "VII–IX" : "0"+(i+1)}</small>
               </button>
             })}
           </div>
         </div>
       </section>
       <div className="desk">
-        {first ? <section className={medical.pages}>
+        {modular ? <section className={medical.pages}>
           <h2>UHS topics</h2>
-          <FirstFilters filters={filters} change={change} busy={busy}/>
-          <TopicPicker key={block+module+filters.subject} list={groupTopics(firstList(filters))}
+          <FirstFilters third={third} filters={filters} change={change} busy={busy}/>
+          <TopicPicker key={block+module+filters.subject} list={groupTopics(firstList(filters,third))}
             choices={choices} toggle={toggle} busy={busy} clear={()=>change(all)}
-            searchUhs={{query,setQuery:value=>{filter({...filters,query:value});fail(false)}}}/>
+            searchUhs={{third,query,setQuery:value=>{filter({...filters,query:value});fail(false)}}}/>
         </section> : <section key={subject} className={medical.pages}>
           <h2>{subject || "Mixed practice"}</h2>
           <p>{subject ? number(total)+" questions" : "16,000+ MCQs"} · {list.length} topics</p>
@@ -169,17 +175,17 @@ export function Practice({first=false}:{first?:boolean}={}){
         </section>}
         <fieldset disabled={busy} className={paper.sheet+" settings"}>
           <h2>{selected.length===1 ? selected[0].topic : selected.length ? selected.length+" topics selected" : scope}</h2>
-          {(first || selected.length>0) && <p aria-live="polite">{number(available)} {available===1?"question":"questions"} available</p>}
-          {(selected.length>1 || (first && selected.length>0)) && <details className="selection"><summary>Review selection</summary>
+          {(modular || selected.length>0) && <p aria-live="polite">{number(available)} {available===1?"question":"questions"} available</p>}
+          {(selected.length>1 || (modular && selected.length>0)) && <details className="selection"><summary>Review selection</summary>
             {selected.map(t=><button key={t.i} onClick={()=>toggle(t.indices)} aria-label={"Remove "+t.topic}>{t.topic}{t.code && " · "+t.code} ×</button>)}
           </details>}
           <div className="modes">{["Tutor","Timed"].map((label,i)=><button key={label} aria-pressed={timed===!!i} onClick={()=>time(!!i)}>{label}</button>)}</div>
           <p>{timed ? "One minute per question. Review answers after submission." : "Check each answer and its reference as you go."}</p>
           {available>1 && <details className="mix-info">
             <summary>How questions are chosen</summary>
-            {first ? <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p> :
+            {third ? <p>Mixed quizzes use the <a href={thirdYear+"#page=222"} target="_blank" rel="noopener noreferrer">UHS written exam weights ↗</a> for Blocks 7–9. Microbiology shares the Pathology allocation. Available subjects fill any gaps. New topics come first, with more chances for larger question pools.</p> : modular ? <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p> :
               <p>The <a href={finalYear+"#page=215"} target="_blank" rel="noopener noreferrer">UHS written exam tables ↗</a> set the subject mix. Within each subject, we use the question bank’s section weights and available question counts. If a section runs out, other selected sections fill its places.</p>}
-            {!first && !subject && <p>A fresh 100-question quiz includes 33–34 questions each from Medicine and Surgery, 13–14 from Paediatrics and 10 each from Obstetrics and Gynaecology. The extra question rotates between quizzes.</p>}
+            {!modular && !subject && <p>A fresh 100-question quiz includes 33–34 questions each from Medicine and Surgery, 13–14 from Paediatrics and 10 each from Obstetrics and Gynaecology. The extra question rotates between quizzes.</p>}
             <p>Use the same selection in this browser for fresh questions until the pool runs out. Starting a quiz counts all its questions, including any you skip.</p>
           </details>}
           <label htmlFor="size">Questions <b>{size}</b></label>
@@ -189,7 +195,13 @@ export function Practice({first=false}:{first?:boolean}={}){
           {error && <p role="alert">Questions could not be downloaded. Check your connection and retry, or refresh this page.</p>}
         </fieldset>
       </div>
-      {first ? <details className="syllabus">
+      {third ? <details className="syllabus">
+        <summary>UHS Third Professional curriculum</summary>
+        <nav aria-label="Year 3 written exam tables">{blocks.map((label,i)=>
+          <a key={label} href={thirdYear+"#page="+(222+i)} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
+        </nav>
+        <p>Independent practice questions. Medical reviewer approval is pending.</p>
+      </details> : modular ? <details className="syllabus">
         <summary>UHS First Professional curriculum</summary>
         <nav aria-label="Year 1 curriculum by module">{modules.map((label,i)=>
           <a key={label} href={firstYear+"#page="+modulePages[i]} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}

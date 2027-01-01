@@ -14,7 +14,7 @@ export const written = {
 
 // Weights depend on the selection, not on which small pools ran out earlier.
 // A full block keeps all 140 places even if the bank lacks one of its subjects.
-function blockWeights(topics,selected){
+function blockWeights(topics,selected,written){
   const weights=new Map();
   for(const [block,spec] of Object.entries(written)){
     const offered=new Set(topics.filter(t=>t.block===block).map(t=>t.subject));
@@ -26,7 +26,11 @@ function blockWeights(topics,selected){
 }
 
 export function drawFirst(items,count,questions,seen,rotation,topics){
-  const weights=blockWeights(topics,items);
+  drawBlocks(items,count,questions,seen,rotation,topics,written);
+}
+
+export function drawBlocks(items,count,questions,seen,rotation,topics,written){
+  const weights=blockWeights(topics,items,written);
   const blocks=groupBy(items.filter(t=>t.rows.length),"block");
   const weight=b=>weights.get(b.name);
   const even=blocks.every(b=>weight(b)===weight(blocks[0]));

@@ -20,13 +20,13 @@ export function Home() {
           </div>
           <nav aria-label="Professional years" className={styles.rows}>
             {years.map((year,index)=>(
-              <a key={year.id} href={year.number===1?"/first-year/":year.number===5?"/final-year/":"#year-"+year.number}
+              <a key={year.id} href={year.number===1?"/first-year/":year.number===3?"/third-year/":year.number===5?"/final-year/":"#year-"+year.number}
                 className={styles.exam+" "+local.year}
                 onMouseEnter={()=>setActive(index)} onMouseLeave={()=>setActive(null)}
                 onFocus={()=>setActive(index)} onBlur={()=>setActive(null)}>
                 <small>0{year.number}</small>
                 <h2>{year.ordinal} Professional</h2>
-                <span>{(year.number===1 || year.number===5)?"Practise":"Coming soon"}</span>
+                <span>{(year.number===1 || year.number===3 || year.number===5)?"Practise":"Coming soon"}</span>
               </a>
             ))}
           </nav>
