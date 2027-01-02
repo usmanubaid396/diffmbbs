@@ -20,6 +20,15 @@ function bundle(bank, topicFile, manifest, first=false, mapped=null){
       groups[topic].push({question,options,answer,explanation,reference,...extra});
     }
   }
+  if(bank==='bank'){
+    // Store row positions only. Mixed sessions still use the complete bank.
+    const matches = groups.map((rows,i)=>{
+      const title = topics[i].topic.split(' · ').at(-1).trim().toLowerCase();
+      return rows.flatMap(({options,answer},row)=>
+        options['ABCDE'.indexOf(answer)].trim().toLowerCase()===title ? [row] : []);
+    });
+    writeFileSync('src/finalTitleMatches.json',JSON.stringify(matches));
+  }
   const size = 12;
   const chunks = groups.map((rows,i)=>{
     if(rows.length!==topics[i].count) throw Error('Bank mismatch at '+topics[i].topic);

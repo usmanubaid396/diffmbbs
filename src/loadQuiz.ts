@@ -36,15 +36,23 @@ function read(hash:string){
   return pending;
 }
 
-export async function loadQuiz(args:Parameters<typeof plan>[1],firstYear=false,third=false){
+export async function loadQuiz(args:Parameters<typeof plan>[1],firstYear=false,third=false,excluded:number[]=[]){
   const topics=third ? thirdTopics : firstYear ? firstTopics : finalTopics;
   const {chunks,size}=third ? thirdBundles : firstYear ? firstBundles : finalBundles;
-  const {questions,offset,seen}=plan(topics,args);
+  // Rotate through a compact list so excluded rows never consume a quiz slot.
+  const groupIndex = args.choices[0];
+  const filtered = !firstYear && !third && args.choices.length===1 && excluded.length>0;
+  const eligible = filtered
+    ? Array.from({length:finalTopics[groupIndex].count},(_,i)=>i).filter(i=>!excluded.includes(i))
+    : null;
+  const pool = eligible ? topics.map((t,i)=>i===groupIndex ? {...t,count:eligible.length} : t) : topics;
+  const {questions,offset,seen}=plan(pool,args);
   const loaded=new Map<number,Question>();
   async function get(index:number){
     const previous=loaded.get(index);
     if(previous) return previous;
-    const {group,row}=questions[index];
+    const {group,row:position}=questions[index];
+    const row=eligible ? eligible[position] : position;
     const rows=await read(chunks[group][Math.floor(row/size)]);
     const entry=rows[row%size];
     if(!entry) throw Error("Incomplete question data");

@@ -6,6 +6,7 @@ import { TopicPicker } from "./TopicPicker";
 import { FirstFilters } from "./FirstFilters";
 import { catalogue, modulePages, all, firstList, groupTopics, type Filters } from "../firstYear";
 import {clerkships,thirdYear,firstYear,finalYear} from "../programme";
+import titleMatches from "../finalTitleMatches.json";
 import topics from "../topics.json";
 import { Header, Footer } from "./LandingFrame";
 import { Quiz } from "./Quiz";
@@ -43,7 +44,11 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
   const related = !modular && selected.length===1
     ? topics.map((t,i)=>({...t,i})).filter(t=>t.subject===selected[0].subject && t.section===selected[0].section)
     : [];
-  const available = selected.length ? selected.reduce((n,t)=>n+t.count,0) : total;
+  const [hideMatches,setHideMatches] = useState(true);
+  const matches = !modular && choices.length===1 ? titleMatches[choices[0]] : [];
+  const canFilter = matches.length > 0 && matches.length < selected[0].count;
+  const excluded = hideMatches && canFilter ? matches : [];
+  const available = selected.length ? selected.reduce((n,t)=>n+t.count,0) - excluded.length : total;
   const maximum = Math.min(100,available);
   const size = Math.min(count,maximum);
   const pool = modular && !choices.length ? list.map(t=>t.i) : choices;
@@ -62,7 +67,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
     loading(true); fail(false);
     // Ticking every topic is equivalent to practising the whole subject.
     const key = third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
-      "diff.final.cp186/"+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
+      (excluded.length ? "diff.final.filtered1/" : "diff.final.cp186/")+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
     try {
@@ -73,7 +78,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
       }
     } catch { /* Private browsing can disable storage. */ }
     try {
-      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset,seen},yearOne,third);
+      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset,seen},yearOne,third,excluded);
       try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset,seen:data.seen}));} catch {}
       start(data); window.scrollTo({top:0,behavior:"instant"});
     } catch {fail(true)} finally {loading(false)}
@@ -178,6 +183,11 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
         </section>}
         <fieldset disabled={busy} className={paper.sheet+" settings"}>
           <h2>{selected.length===1 ? selected[0].topic : selected.length ? selected.length+" topics selected" : scope}</h2>
+          {canFilter && <label className="block my-3">
+            <input type="checkbox" checked={hideMatches} disabled={busy}
+              onChange={event=>setHideMatches(event.target.checked)}/> Reserve {matches.length}
+            {matches.length===1 ? " question" : " questions"} whose answer matches the topic title for mixed practice
+          </label>}
           {related.length>1 && <div className="my-3">
             <p>Practising one topic can give away the diagnosis. Try all {related.length} topics in {related[0].section}.</p>
             <button type="button" className="underline font-semibold py-2" disabled={busy}
