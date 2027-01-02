@@ -42,12 +42,15 @@ function outcome(q:ReviewQuestion){
   if(q.choice===undefined)return "Unanswered";
   return q.choice===q.correct?"Correct":"Incorrect";
 }
+function referenceLabel(q:ReviewQuestion){
+  if(q.code)return q.pending?"Printed page · Reported by source":"Printed textbook reference";
+  return q.pending?"Further reading · Page unverified":"Reference";
+}
 const filters=["All","Correct","Incorrect","Unanswered"] as const;
 type Filter=(typeof filters)[number];
 
 function QuizReview({title, questions, restart, exit}:Props & {questions:ReviewQuestion[]}) {
   const exam="MBBS";
-  const reviewRef = useRef<HTMLDivElement>(null);
   const [downloadError, setDownloadError] = useState("");
   const [savingPdf, setSavingPdf] = useState(false);
   const [pdfUrl, setPdfUrl] = useState("");
@@ -65,7 +68,7 @@ function QuizReview({title, questions, restart, exit}:Props & {questions:ReviewQ
     setDownloadError("");
   }, [questions, title]);
   const savePdf = async () => {
-    if (!reviewRef.current || savingPdf) return;
+    if (savingPdf) return;
     if (pdfUrl) {
       const link = document.createElement("a");
       link.href = pdfUrl;
@@ -80,8 +83,12 @@ function QuizReview({title, questions, restart, exit}:Props & {questions:ReviewQ
     setPdfProgress({ completed: 0, total: questions.length });
     try {
       const blob = await downloadReviewPdf(
-        reviewRef.current,
-        title,
+        questions.map((q, index) => ({
+          number: index + 1, result: outcome(q),
+          question: q.question, options: q.options, correct: q.correct, choice: q.choice,
+          explanation: q.explanation,
+        })),
+        { title, correct: counts.Correct, answered: questions.length - counts.Unanswered },
         (completed, total) => setPdfProgress({ completed, total }),
         exam,
       );
@@ -177,7 +184,7 @@ function QuizReview({title, questions, restart, exit}:Props & {questions:ReviewQ
       className={styles.review}
       onScroll={trackQuestion}
     >
-      <div ref={reviewRef} className={styles.inner+" results"}>
+      <div className={styles.inner+" results"}>
         <header>
           <nav
             data-review-controls
@@ -357,7 +364,7 @@ function QuizReview({title, questions, restart, exit}:Props & {questions:ReviewQ
                 Explanation
               </h3>
               <p>{q.explanation || "No explanation available."}</p>
-              <h3 className="mt-3 font-semibold">{q.code ? q.pending ? "Printed page · Reported by source" : "Printed textbook reference" : q.pending ? "Further reading · Page unverified" : "Reference"}</h3>
+              <h3 className="mt-3 font-semibold">{referenceLabel(q)}</h3>
               <p>{q.reference} {!q.code && q.note}</p>
               {q.code && q.pages && <a className="underline" href={firstYear+"#page="+parseInt(q.pages,10)} target="_blank" rel="noopener noreferrer">UHS {q.code} · Curriculum p. {q.pages} · {q.subtopic}</a>}
             </div>

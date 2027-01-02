@@ -1,0 +1,4 @@
+diff-pdf-regular.ttf and diff-pdf-bold.ttf are renamed subsets of Liberation Sans with added symbols from DejaVu Sans, used for quiz review PDFs.
+
+Liberation Fonts: Digitized data copyright (c) 2010 Google Corporation. Copyright (c) 2012 Red Hat, Inc. Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+DejaVu Fonts: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. Bitstream Vera is a trademark of Bitstream, Inc. DejaVu changes are in public domain. Licence: https://dejavu-fonts.github.io/License.html
