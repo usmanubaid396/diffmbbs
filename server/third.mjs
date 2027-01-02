@@ -13,5 +13,7 @@ const written = {
 
 
 export function drawThird(items,count,questions,seen,rotation,topics){
-  drawBlocks(items,count,questions,seen,rotation,topics,written);
+  const extra=topics.filter(t=>t.block==="Additional practice");
+  const weights=Object.fromEntries(extra.map(t=>[t.subject,1]));
+  drawBlocks(items,count,questions,seen,rotation,topics,{...written,"Additional practice":weights});
 }

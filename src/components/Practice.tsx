@@ -22,7 +22,7 @@ const number = (n:number)=>n.toLocaleString("en-US");
 
 export function Practice({first:yearOne=false,third=false}:{first?:boolean;third?:boolean}={}){
   const modular=yearOne || third;
-  const {modules,blocks}=catalogue(third);
+  const {modules,blocks,topics:catalog}=catalogue(third);
   const [filters,filter]=useState(all);
   const {block,module,query}=filters;
   function change(next:Filters){
@@ -38,7 +38,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
   const [session,start] = useState<Session | null>(null);
   const list = modular ? firstList(filters,third) : topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
   const total = list.reduce((n,t)=>n+t.count,0);
-  const selected = modular ? groupTopics(firstList(all,third).filter(t=>choices.includes(t.i))) :
+  const selected = modular ? groupTopics(firstList({...all,module:module==="Additional practice"?module:""},third).filter(t=>choices.includes(t.i))) :
     list.filter(t=>choices.includes(t.i)).map(t=>({...t,indices:[t.i],code:""}));
   const available = selected.length ? selected.reduce((n,t)=>n+t.count,0) : total;
   const maximum = Math.min(100,available);
@@ -58,7 +58,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
     if (!size || busy) return;
     loading(true); fail(false);
     // Ticking every topic is equivalent to practising the whole subject.
-    const key = third ? "diff.third.v2/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
+    const key = third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
       "diff.final.v3/"+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
@@ -85,8 +85,8 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
           <a href="/#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
           <h1>{third?"Third year":modular?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
           {third ? <>
-            <p>UHS · Third Professional · 15,367 MCQs · 199 subtopics</p>
-            <p>Choose a block, then narrow your quiz by module, subject or topic. Each answer includes an explanation and a printed textbook reference.</p>
+            <p>UHS · Third Professional · {number(catalog.filter(t=>t.block!=="Additional practice").reduce((n,t)=>n+t.count,0))} MCQs · {catalog.filter(t=>t.block!=="Additional practice").length} subtopics</p>
+            <p>Choose a block, module and subject, or search by topic or UHS code. For questions outside the block selection, choose All blocks → Module → Additional practice.</p>
           </> : modular ? <>
             <p>UHS · First Professional · 12,072 MCQs</p>
             <p>Choose a module on the shelf or browse by topic below. Every answer includes a printed textbook reference.</p>
@@ -183,7 +183,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
           <p>{timed ? "One minute per question. Review answers after submission." : "Check each answer and its reference as you go."}</p>
           {available>1 && <details className="mix-info">
             <summary>How questions are chosen</summary>
-            {third ? <p>Mixed quizzes use the <a href={thirdYear+"#page=222"} target="_blank" rel="noopener noreferrer">UHS written exam weights ↗</a> for Blocks 7–9. Available subjects fill any gaps. New topics come first, with more chances for larger question pools.</p> : modular ? <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p> :
+            {third && module==="Additional practice" ? <p>These extra questions are kept separate from UHS block quizzes.</p> : third ? <p>Mixed quizzes use the <a href={thirdYear+"#page=222"} target="_blank" rel="noopener noreferrer">UHS written exam weights ↗</a> for Blocks 7–9. Available subjects fill any gaps. New topics come first, with more chances for larger question pools.</p> : modular ? <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p> :
               <p>The <a href={finalYear+"#page=215"} target="_blank" rel="noopener noreferrer">UHS written exam tables ↗</a> set the subject mix. Within each subject, we use the question bank’s section weights and available question counts. If a section runs out, other selected sections fill its places.</p>}
             {!modular && !subject && <p>A fresh 100-question quiz includes 33–34 questions each from Medicine and Surgery, 13–14 from Paediatrics and 10 each from Obstetrics and Gynaecology. The extra question rotates between quizzes.</p>}
             <p>Use the same selection in this browser for fresh questions until the pool runs out. Starting a quiz counts all its questions, including any you skip.</p>

@@ -13,7 +13,7 @@ function shuffle(items) {
 
 export function plan(topics,{subject,topic=null,choices=[],count,seed,offset,seen}) {
   const selected = topics.flatMap((t,i)=>
-    (!subject || t.subject===subject) && (topic===null || topic===i) && (!choices.length || choices.includes(i)) ? [i] : []);
+    (t.block!=="Additional practice" || choices.length || topic!==null) && (!subject || t.subject===subject) && (topic===null || topic===i) && (!choices.length || choices.includes(i)) ? [i] : []);
   const max = Math.min(100,selected.reduce((n,i)=>n+topics[i].count,0));
   if(![count,seed,offset].every(Number.isSafeInteger) || offset<0 || count<1 || count>max)
     throw Error('Invalid selection');

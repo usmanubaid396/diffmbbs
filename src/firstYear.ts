@@ -1,9 +1,9 @@
 import firstTopics from "./firstTopics.json";
-import thirdTopics from "./thirdTopics.json";
+import thirdTopics from "./thirdCurriculum.json";
 
 export function catalogue(third:boolean){
   const topics=third ? thirdTopics : firstTopics;
-  return {topics, modules:[...new Set(topics.map(t=>t.section))], blocks:[...new Set(topics.map(t=>t.block))]};
+  return {topics, modules:[...new Set(topics.map(t=>t.section))], blocks:[...new Set(topics.map(t=>t.block))].filter(b=>b!=="Additional practice")};
 }
 
 // Keep the UHS learning outcomes separate in the bank. A topic row can select
@@ -19,6 +19,7 @@ export function firstList({block,module,subject,query}: Filters,third=false) {
   const terms = query.trim().toLowerCase().split(/\s+/);
   return catalogue(third).topics.flatMap((t,i)=>{
     if ((block && block!==t.block) || (module && module!==t.section) || (subject && subject!==t.subject)) return [];
+    if(third && !module && t.block==="Additional practice")return [];
     const extra = third ? thirdTopics[i] : undefined;
     const text = [extra?.parent,extra?.discipline,t.code,t.topic,t.section,t.subject,t.block].join(" ").toLowerCase();
     if (!terms.every(term=>text.includes(term))) return [];
