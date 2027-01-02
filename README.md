@@ -1,6 +1,6 @@
 # DIFF. MBBS
 
-Practice for UHS students is available at [First Professional](/first-year/) and [Final Professional](/final-year/). Years 2–4 have individual coming-soon pages.
+Practice for UHS students is available at [First](/first-year/), [Third](/third-year/), [Fourth](/fourth-year/) and [Final Professional](/final-year/). Second Professional has a coming-soon page.
 
 ## First Professional
 
@@ -13,6 +13,12 @@ The [UHS written exam tables, pp. 170–172](https://uhs.edu.pk/downloads/mbbsin
 Within a subject, the sampler favours outcomes that have yet to appear. It uses available question counts for finer module and topic weights. Those are practice choices, not official topic quotas. The quiz order is shuffled. After a quiz starts, local storage tracks the rows scheduled for that exact selection, including skipped questions. Changing filters to a different selection, using a different browser, disabling storage or clearing site data can bring up questions already seen.
 
 To reproduce the import, run `python3 scripts/import-first.py /path/to/reviewed.csv` from the project root, then build and test. The importer checks keys against the supplied correct answer text. It uses the learning outcome codes MS-A-004 and MS-A-059 to group 37 rows lacking topic names alongside related items. Spacing and spelling repairs affect navigation labels only. Keep raw source and QC files outside the repository.
+
+## Fourth Professional
+
+The [Year 4 curriculum](https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-041.pdf) has Modules 24–33 in Blocks 10–12. The bank holds 12,677 five-option MCQs in 1,239 subtopics. Each row of src/fourthTopics.json gives the block, module, subject, UHS topic (`parent`), subtopic (`topic`) and learning outcome code. The subject follows the letters in the code. The curriculum prints some Eye3 titles one row away from their outcomes, so those groups are named from the outcomes under each code. Written weights are in server/fourth.mjs.
+
+Run `python3 scripts/import-fourth.py master.csv reviewed.json` to rebuild fourth-bank and src/fourthTopics.json, then build and test. Keep both inputs outside the repository. Rows with `pending: true` carry a topic-level page reference that has not been checked against the exact answer.
 
 ## Run and deploy
 

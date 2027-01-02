@@ -1,101 +1,72 @@
-"""Build the Fourth Professional student bank from the supplied audit CSV and UHS Year 4 PDF (pdftotext -layout)."""
-import collections, csv, json, re, sys, unicodedata
+"""Build the Fourth Professional bank from the supplied master CSV and the reviewed questions file.
+
+python3 scripts/import-fourth.py master.csv reviewed.json
+
+reviewed.json holds one object per kept question: id, question, options, answer, explanation, code,
+parent (UHS topic), topic (subtopic), module, and recheck (true when the answer or key was changed in review).
+Keep both inputs outside the repository.
+"""
+import collections, csv, json, re, sys
 from pathlib import Path
 
-src, curriculum, audit = map(Path, sys.argv[1:])
-modules = [
-    (12, "Community Medicine & Family Health-II"), (22, "GIT & Nutrition-II"),
-    (40, "Eye & ENT-I"), (56, "Neurosciences-II"),
-    (67, "Psychiatry & Behavioural Sciences"), (81, "Renal-II"),
-    (95, "Eye & ENT-II"), (111, "Endocrinology & Reproduction-II"),
-    (128, "Dermatology"), (139, "Eye & ENT-III"),
-]
+csv.field_size_limit(10**9)
+master, reviewed = map(Path, sys.argv[1:])
+modules = {24:"Community Medicine & Family Health-II", 25:"GIT & Nutrition-II", 26:"Eye & ENT-I", 27:"Neurosciences-II",
+    28:"Psychiatry & Behavioural Sciences", 29:"Renal-II", 30:"Eye & ENT-II", 31:"Endocrinology & Reproduction-II",
+    32:"Dermatology", 33:"Eye & ENT-III"}
+# The subject follows the letters in the UHS code, as it does for Third Professional.
+subjects = {"CM":"Community Medicine", "FM":"Family Medicine", "Pa":"Pathology", "Ph":"Pharmacology", "GE":"Medicine",
+    "Neu":"Medicine", "Neph":"Medicine", "En":"Medicine", "S":"Surgery", "PS":"Surgery", "Uro":"Surgery",
+    "Gyn":"Gynaecology", "Psy":"Psychiatry", "BhS":"Behavioural Sciences"}
+special = {"EnR-Ph-044":"Pathology", "EnR-Ph-049":"Gynaecology"}  # Printed with a Ph code, not pharmacology.
 
-def normalize(s):
-    return re.sub(r'[^a-z0-9]', '', unicodedata.normalize("NFKC",s).casefold())
-
-# The code column wraps across lines, sometimes with intervening outcome text.
-pages = {i:normalize(''.join(m[1] for m in re.finditer(r'^ {0,5}([A-Za-z0-9-]+)',page,re.M)))
-         for i,page in enumerate(curriculum.read_text().split('\f'),1) if 12<=i<=157}
+def subject(code):
+    if code in special: return special[code]
+    for prefix,name in (("Eye","Ophthalmology"),("ENT","ENT"),("Derm","Dermatology")):
+        if code.startswith(prefix): return name
+    return subjects[code.split("-")[1]]
 
 def reference(q):
-    title,edition,page=[q[k].split(' ; ')[-1].strip() for k in
-                        ('Textbook reference','Textbook edition','Printed textbook page(s)')]
-    page = re.split(r'printed p\(s\)\s*',page,flags=re.I)[-1]
-    edition = re.split(r';|, (?:user|supplied|alternate|provided)|\s*\(.*?(?:preview|ISBN|PDF)|\s+ISBN',edition,flags=re.I)[0].strip().rstrip(' (')
-    if '(' in edition and ')' not in edition: edition+=')'
-    if not title or not edition or not re.search(r'\d',page) or re.search('pending|https?://|not verified',title+edition+page,re.I):
-        return None
-    edition=re.sub(r'\s*\([^)]*(?:mirror|print file)[^)]*\)', '',edition)
-    page=re.sub(r'^Chapter printed p\.\s*','',page)
+    title,edition,page = [q[k].split(" ; ")[-1].split(" || ")[0].strip(" ,") for k in
+                          ("Textbook reference","Textbook edition","Printed textbook page(s)")]
+    if "ABC of Dermatology exact page pending" in title: title = "ABC of Dermatology"
+    title = re.sub(r"\s*\([^)]*alternate[^)]*\)","",title)
+    page = re.split(r"printed p\(s\)\s*",page,flags=re.I)[-1]
+    page = re.sub(r"^Chapter printed p\.\s*","",page).replace("xiii","13 (xiii)")
+    edition = re.sub(r"\s*\((?:alternate|older)[^)]*\)|, official university-hosted teaching copy","",edition)
+    edition = re.split(r";|,? (?:user|supplied|alternate|adjacent|provided|authorized|prescribed)\b|,? publisher sample|\s*\(.*?(?:preview|ISBN|PDF|mirror|print file)|\s+ISBN",edition,flags=re.I)[0].strip(" ,(")
+    if edition.count("(")>edition.count(")"): edition += ")"
+    assert title and edition and re.search(r"\d",page) and not re.search(r"https?://|pending|not verified",title+edition+page,re.I), (title,edition,page)
     return f"{title} · {edition} · Printed page {page}"
 
-seen=set()
-groups=collections.defaultdict(list)
-held=[]
-eligible=[]
-
-def classify(q):
-    if not q['Duplicate audit disposition'].startswith('Retained'): return 'Duplicate audit copy'
-    if q['Five populated options']!='Yes': return 'Missing option'
-    if not q['Publication status'].startswith(('Candidate','Source-checked')): return 'Draft or publication hold'
-    if not q['Verification status'].startswith(('Strict:','Supplementary')): return 'Unchecked'
-    if re.search('hold|related|near|repeat|contextual|secondary|duplicate|caution|not direct|outside|uncertain',q['Chapter review decision'],re.I) or q['Secondary/hold candidate'] or q['Chapter proposed representative']:
-        return 'Chapter or overlap review'
-    if re.search('preliminary|hold|not confirmed|related only',q['Mapping review status'],re.I): return 'Mapping review'
-    options=[q[k].strip() for k in 'ABCDE']
-    answer=q['Answer key']
-    if len(set(o.casefold() for o in options))!=5 or not all(options) or answer not in list('ABCDE') or q[answer]!=q['Answer text']: return 'Option check'
-    code=q['UHS outcome code'].strip()
-    topic=q['Official topic'].strip()
-    page=next((int(p) for p in re.findall(r'\d+',q['UHS official curriculum PDF page']) if code and normalize(code) in pages.get(int(p),'')),None)
-    if not page or not topic: return 'No matching printed UHS code on assigned pages'
-    ref=reference(q)
-    if not ref: return 'Book locator review'
-    explanation=q['Reviewed explanation'].strip()
-    stem=q['Question'].strip()
-    if not explanation or not stem or re.search(r'https?://|MedMCQA|AfriMed|Head-QA|source chunk|publication hold|audit only|distractor review',explanation+stem+ref,re.I): return 'Editorial review'
-    # Avoid displaying the review team's workflow or source IDs.
-    audit_terms = r"actual (?:source|page|folio|p\d)|physical p\d|reviewer|distractor|re-?audit|source (?:page|check|evidence)|reverse .*?versus|revised stem|duplicate|original (?:item|stem|included|option|question|key)|editorial|chunk [0-9]|independent actual|verified against|originally keyed|[0-9]{5}\b|five choices"
-    sentences = re.split(r"(?<=[.!?])\s+", explanation)
-    explanation = ' '.join(s for s in sentences if not re.search(audit_terms,s,re.I))
-    if not explanation:
-        explanation = f"Answer {answer} · {q[answer]}"
-    key=' '.join(re.findall(r'\w+',stem.casefold()))
-    if key in seen: return 'Duplicate normalized stem'
-    seen.add(key)
-    m=max(i for i,(start,_) in enumerate(modules,24) if page>=start)
-    block=10 if m<=26 else 11 if m<=30 else 12
-    quota=str(m)
-    if m in (26,30,33): quota+='-eye' if code.lower().startswith('eye') else '-ent'
-    if m==28: quota+='-bhs' if 'bhs-' in code.lower() else '-psy'
-    subject=q['Original subject']
-    groups[block,m,quota,subject,topic,code].append(dict(id=q['DIFF Question ID'],question=stem,
-        options=options,answer=answer,explanation=explanation,reference=ref,pending=False))
-    eligible.append([q['DIFF Question ID']])
-
-with src.open(encoding='utf-8-sig') as f:
-    for q in csv.DictReader(f):
-        reason=classify(q)
-        if reason:held.append([q['DIFF Question ID'],reason])
-assert len(eligible)+len(held)==18017
-print(len(eligible),collections.Counter(h[1] for h in held))
-audit.mkdir(parents=True,exist_ok=True)
-for name,rows,header in [('eligible',eligible,['DIFF Question ID']),('holds',held,['DIFF Question ID','Reason'])]:
-    with (audit/(name+'.csv')).open('w',newline='') as dst:
-        out=csv.writer(dst)
-        out.writerow(header)
-        out.writerows(rows)
-bank=collections.defaultdict(list)
-topics=[]
-for i,((b,m,quota,subject,topic,code),rows) in enumerate(sorted(groups.items())):
-    topics.append(dict(block=f'Block {b}',section=f'Module {m}: {modules[m-24][1]}',subject=subject,
-        topic=topic,code=code,count=len(rows),weight=None,parent='',discipline='',quota=quota))
-    bank[b].extend(dict(topic=i,**row) for row in rows)
-def write(path,rows):
-    Path(path).write_text('[\n'+',\n'.join(json.dumps(row,ensure_ascii=False) for row in rows)+'\n]\n')
-Path('fourth-bank').mkdir(exist_ok=True)
-for b,rows in bank.items():
-    write(f'fourth-bank/block-{b}.json',rows)
-    print(b,len(rows),collections.Counter(topics[t['topic']]['quota'] for t in rows))
-write('src/fourthTopics.json',topics)
+with master.open(encoding="utf-8-sig") as f:
+    source = {q["DIFF Question ID"]:q for q in csv.DictReader(f)}
+rows = json.loads(reviewed.read_text())
+assert len({r["id"] for r in rows}) == len(rows)
+groups = collections.defaultdict(list)
+for r in rows:
+    q = source[r["id"]]
+    options = [o.strip() for o in r["options"]]
+    assert len(options) == 5 == len(set(options)) and all(options), r["id"]
+    assert r["answer"] in list("ABCDE") and r["question"].strip() and r["explanation"].strip(), r["id"]
+    m, code = r["module"], r["code"]
+    quota = str(m)
+    if m in (26,30,33): quota += "-eye" if code.startswith("Eye") else "-ent"
+    if m == 28: quota += "-bhs" if "BhS-" in code else "-psy"
+    block = 10 if m<=26 else 11 if m<=30 else 12
+    groups[block,m,subject(code),r["parent"],r["topic"],code,quota].append(dict(id=r["id"],question=r["question"].strip(),
+        options=options,answer=r["answer"],explanation=r["explanation"].strip(),reference=reference(q),
+        pending=r["recheck"] or q["Verification status"].startswith("PENDING")
+            or "exact page pending" in q["Textbook reference"]))
+topics, bank = [], collections.defaultdict(list)
+for i,((b,m,s,parent,topic,code,quota),items) in enumerate(sorted(groups.items())):
+    topics.append(dict(block=f"Block {b}",section=f"Module {m}: {modules[m]}",subject=s,parent=parent,discipline="",
+        topic=topic,code=code,count=len(items),weight=None,quota=quota))
+    bank[b].extend(dict(topic=i,**q) for q in items)
+def write(path,data):
+    Path(path).write_text("[\n"+",\n".join(json.dumps(x,ensure_ascii=False) for x in data)+"\n]\n",encoding="utf8")
+write("src/fourthTopics.json",topics)
+for b,data in bank.items():
+    write(f"fourth-bank/block-{b}.json",data)
+    print("Block",b,len(data),collections.Counter(topics[q["topic"]]["subject"] for q in data))
+print(len(rows),"questions",len(topics),"subtopics")

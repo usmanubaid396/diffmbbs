@@ -65,14 +65,18 @@ test("Fourth Professional real bank has complete keyed rows, private IDs and exa
       stems.add(q.question.trim().toLowerCase());
     }
   }
-  assert.equal(ids.size,3775);
+  assert.equal(ids.size,pool.reduce((n,t)=>n+t.count,0));
+  assert.equal(ids.size,12677);
   assert.equal(stems.size,ids.size);
   pool.forEach((t,i)=>{
     const rows=chunks[i].flatMap(h=>read("public/practice-data/q-"+h+".json"));
     assert.equal(rows.length,t.count);
-    assert.ok(t.code && t.topic);
+    assert.ok(t.code && t.parent && t.topic && t.subject);
+    assert.match(t.section,/^Module (2[4-9]|3[0-3]): /);
     for(const q of rows){
       assert.ok(!q.id && !q.source && !q.note);
+      assert.ok(q.explanation.length>=40);
+      assert.ok(!q.options.some(o=>/^(all|none) of (the above|these)/i.test(o)));
       assert.equal(new Set(q.options).size,5);
       assert.match(q.answer,/^[A-E]$/);
       assert.match(q.reference,/Printed page .*\d/);

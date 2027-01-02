@@ -69,7 +69,7 @@ export function Practice({first:yearOne=false,fourth=false,third:yearThree=false
     if (!size || busy) return;
     loading(true); fail(false);
     // Ticking every topic is equivalent to practising the whole subject.
-    const key = fourth ? "diff.fourth.v1/"+pool.join(",") : third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
+    const key = fourth ? "diff.fourth.v2/"+pool.join(",") : third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
       (excluded.length ? "diff.final.filtered1/" : "diff.final.cp186/")+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
@@ -96,7 +96,7 @@ export function Practice({first:yearOne=false,fourth=false,third:yearThree=false
           <a href="/#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
           <h1>{fourth?"Fourth year":third?"Third year":modular?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
           {third ? <>
-            <p>UHS · {fourth?"Fourth":"Third"} Professional · {number(catalog.reduce((n,t)=>n+t.count,0))} MCQs · {catalog.length} {fourth?"curriculum groups":"subtopics"}</p>
+            <p>UHS · {fourth?"Fourth":"Third"} Professional · {number(catalog.reduce((n,t)=>n+t.count,0))} MCQs · {number(catalog.length)} subtopics</p>
             <p>Choose a block, module and subject, or search by topic or UHS code.</p>
           </> : modular ? <>
             <p>UHS · First Professional · 12,072 MCQs</p>
