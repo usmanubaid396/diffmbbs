@@ -40,6 +40,9 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
   const total = list.reduce((n,t)=>n+t.count,0);
   const selected = modular ? groupTopics(firstList(all,third).filter(t=>choices.includes(t.i))) :
     list.filter(t=>choices.includes(t.i)).map(t=>({...t,indices:[t.i],code:""}));
+  const related = !modular && selected.length===1
+    ? topics.map((t,i)=>({...t,i})).filter(t=>t.subject===selected[0].subject && t.section===selected[0].section)
+    : [];
   const available = selected.length ? selected.reduce((n,t)=>n+t.count,0) : total;
   const maximum = Math.min(100,available);
   const size = Math.min(count,maximum);
@@ -175,6 +178,11 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
         </section>}
         <fieldset disabled={busy} className={paper.sheet+" settings"}>
           <h2>{selected.length===1 ? selected[0].topic : selected.length ? selected.length+" topics selected" : scope}</h2>
+          {related.length>1 && <div className="my-3">
+            <p>Practising one topic can give away the diagnosis. Try all {related.length} topics in {related[0].section}.</p>
+            <button type="button" className="underline font-semibold py-2" disabled={busy}
+              onClick={()=>pick(related.map(t=>t.i))}>Mix related topics</button>
+          </div>}
           {(modular || selected.length>0) && <p aria-live="polite">{number(available)} {available===1?"question":"questions"} available</p>}
           {(selected.length>1 || (modular && selected.length>0)) && <details className="selection"><summary>Review selection</summary>
             {selected.map(t=><button key={t.i} onClick={()=>toggle(t.indices)} aria-label={"Remove "+t.topic}>{t.topic}{t.code && " · "+t.code} ×</button>)}

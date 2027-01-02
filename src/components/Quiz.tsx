@@ -190,7 +190,7 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
             <div className="flex items-center justify-between gap-2 border-b border-line/60 pb-3 text-xs text-muted">
               <div className="min-w-0 flex flex-wrap items-center gap-2 font-mono font-semibold text-accent">
                 <span className="hidden md:inline">Question {index+1} of {total}</span>
-                <span className="quiz-topic break-words rounded bg-accent/10 px-2 py-1">{q?.topic}</span>
+                {(year!=="Final" || reveal) && <span className="quiz-topic break-words rounded bg-accent/10 px-2 py-1">{q?.topic}</span>}
               </div>
               <div className="hidden md:block">{bookmark}</div>
             </div>
