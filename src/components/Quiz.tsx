@@ -139,7 +139,7 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
   function restart(){
     flag({});set({});jump(0);tick(total*60);deadline.current=Date.now()+total*60000;finish(false);
   }
-  const year=session.first.pages?"First":session.first.code?"Third":"Final";
+  const year=session.fourth?"Fourth":session.first.pages?"First":session.first.code?"Third":"Final";
   if(done){
     const title=year+" Professional · "+(timed?"Timed":"Tutor")+(timed && left===0?" · Time expired":"");
     return <Review session={session} answers={answers} title={title} exit={exit} restart={restart}/>;

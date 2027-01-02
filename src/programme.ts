@@ -55,3 +55,4 @@ export const years = [
   },
 ];
 export const thirdYear = "https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-031.pdf";
+export const fourthYear = "https://uhs.edu.pk/downloads/mbbsintegratedcurriculum2k23-041.pdf";

@@ -1,12 +1,12 @@
 import { all, catalogue, matching, type Filters } from "../firstYear";
 
-export function FirstFilters({filters,change,busy,third}:{
-  third:boolean; filters:Filters; change:(filters:Filters)=>void; busy:boolean
+export function FirstFilters({filters,change,busy,third,fourth}:{
+  third:boolean; fourth:boolean; filters:Filters; change:(filters:Filters)=>void; busy:boolean
 }) {
   const {block,module,subject}=filters;
-  const {blocks,modules}=catalogue(third);
-  const options = matching(block,"",third);
-  const subjects = new Set(matching(block,module,third).map(t=>t.subject));
+  const {blocks,modules}=catalogue(third,fourth);
+  const options = matching(block,"",third,fourth);
+  const subjects = new Set(matching(block,module,third,fourth).map(t=>t.subject));
   return <fieldset className="first-filters" disabled={busy}>
     <legend className="sr-only">Filter UHS topics</legend>
     <div role="group" aria-label="Block">

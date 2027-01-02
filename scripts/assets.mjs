@@ -48,3 +48,4 @@ bundle('first-bank','src/firstTopics.json','src/firstBundles.json',true);
 const third=thirdBank();
 writeFileSync('src/thirdCurriculum.json',JSON.stringify(third.topics));
 bundle('third-bank','src/thirdCurriculum.json','src/thirdBundles.json',false,third.rows);
+bundle('fourth-bank','src/fourthTopics.json','src/fourthBundles.json');

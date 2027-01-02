@@ -5,7 +5,7 @@ import { loadQuiz, type Session } from "../loadQuiz";
 import { TopicPicker } from "./TopicPicker";
 import { FirstFilters } from "./FirstFilters";
 import { catalogue, modulePages, all, firstList, groupTopics, type Filters } from "../firstYear";
-import {clerkships,thirdYear,firstYear,finalYear} from "../programme";
+import {clerkships,fourthYear,thirdYear,firstYear,finalYear} from "../programme";
 import titleMatches from "../finalTitleMatches.json";
 import topics from "../topics.json";
 import { Header, Footer } from "./LandingFrame";
@@ -21,9 +21,12 @@ const spines = ["Foundation", "Blood & lymph", "Musculoskeletal", "Cardiovascula
 const icons = [Stethoscope, Scissors, Baby, Flower2, HeartPulse, Shuffle];
 const number = (n:number)=>n.toLocaleString("en-US");
 
-export function Practice({first:yearOne=false,third=false}:{first?:boolean;third?:boolean}={}){
+export function Practice({first:yearOne=false,fourth=false,third:yearThree=false}:{fourth?:boolean;first?:boolean;third?:boolean}={}){
+  const third=yearThree || fourth;
+  const syllabus=fourth ? fourthYear : thirdYear;
+  const pageStart=fourth ? 159 : 222;
   const modular=yearOne || third;
-  const {modules,blocks,topics:catalog}=catalogue(third);
+  const {modules,blocks,topics:catalog}=catalogue(yearThree,fourth);
   const [filters,filter]=useState(all);
   const {block,module,query}=filters;
   function change(next:Filters){
@@ -37,9 +40,9 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
   const [busy,loading] = useState(false);
   const [error,fail] = useState(false);
   const [session,start] = useState<Session | null>(null);
-  const list = modular ? firstList(filters,third) : topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
+  const list = modular ? firstList(filters,yearThree,fourth) : topics.map((t,i)=>({...t,i})).filter(t=>!subject || t.subject===subject);
   const total = list.reduce((n,t)=>n+t.count,0);
-  const selected = modular ? groupTopics(firstList(all,third).filter(t=>choices.includes(t.i))) :
+  const selected = modular ? groupTopics(firstList(all,yearThree,fourth).filter(t=>choices.includes(t.i))) :
     list.filter(t=>choices.includes(t.i)).map(t=>({...t,indices:[t.i],code:""}));
   const related = !modular && selected.length===1
     ? topics.map((t,i)=>({...t,i})).filter(t=>t.subject===selected[0].subject && t.section===selected[0].section)
@@ -66,7 +69,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
     if (!size || busy) return;
     loading(true); fail(false);
     // Ticking every topic is equivalent to practising the whole subject.
-    const key = third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
+    const key = fourth ? "diff.fourth.v1/"+pool.join(",") : third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
       (excluded.length ? "diff.final.filtered1/" : "diff.final.cp186/")+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
@@ -78,7 +81,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
       }
     } catch { /* Private browsing can disable storage. */ }
     try {
-      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset,seen},yearOne,third,excluded);
+      const data = await loadQuiz({subject,choices:pool,count:size,seed,offset,seen},yearOne,yearThree,excluded,fourth);
       try {localStorage.setItem(key,JSON.stringify({seed,offset:data.offset,seen:data.seen}));} catch {}
       start(data); window.scrollTo({top:0,behavior:"instant"});
     } catch {fail(true)} finally {loading(false)}
@@ -91,9 +94,9 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
       <section className={styles.intro}>
         <div className={styles.copy}>
           <a href="/#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
-          <h1>{third?"Third year":modular?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
+          <h1>{fourth?"Fourth year":third?"Third year":modular?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
           {third ? <>
-            <p>UHS · Third Professional · {number(catalog.reduce((n,t)=>n+t.count,0))} MCQs · {catalog.length} subtopics</p>
+            <p>UHS · {fourth?"Fourth":"Third"} Professional · {number(catalog.reduce((n,t)=>n+t.count,0))} MCQs · {catalog.length} {fourth?"curriculum groups":"subtopics"}</p>
             <p>Choose a block, module and subject, or search by topic or UHS code.</p>
           </> : modular ? <>
             <p>UHS · First Professional · 12,072 MCQs</p>
@@ -162,7 +165,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
                   else if(modular) change({...all,module:name});
                   else if(!active){choose(name);pick([]);fail(false)}
                 }}>
-                <Icon/><span>{third ? name || "All blocks" : modular ? spines[i] : name||"Mixed"}</span><small aria-hidden="true">{third ? name ? "0"+(i+7) : "VII–IX" : "0"+(i+1)}</small>
+                <Icon/><span>{third ? name || "All blocks" : modular ? spines[i] : name||"Mixed"}</span><small aria-hidden="true">{fourth ? name ? i+10 : "X–XII" : third ? name ? "0"+(i+7) : "VII–IX" : "0"+(i+1)}</small>
               </button>
             })}
           </div>
@@ -171,8 +174,8 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
       <div className="desk">
         {modular ? <section className={medical.pages}>
           <h2>UHS topics</h2>
-          <FirstFilters third={third} filters={filters} change={change} busy={busy}/>
-          <TopicPicker key={block+module+filters.subject} list={groupTopics(firstList(filters,third))}
+          <FirstFilters third={yearThree} fourth={fourth} filters={filters} change={change} busy={busy}/>
+          <TopicPicker key={block+module+filters.subject} list={groupTopics(firstList(filters,yearThree,fourth))}
             choices={choices} toggle={toggle} busy={busy} clear={()=>change(all)}
             searchUhs={{third,query,setQuery:value=>{filter({...filters,query:value});fail(false)}}}/>
         </section> : <section key={subject} className={medical.pages}>
@@ -201,7 +204,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
           <p>{timed ? "One minute per question. Review answers after submission." : "Check each answer and its reference as you go."}</p>
           {available>1 && <details className="mix-info">
             <summary>How questions are chosen</summary>
-            {third ? <p>Mixed quizzes use the <a href={thirdYear+"#page=222"} target="_blank" rel="noopener noreferrer">UHS written exam weights ↗</a> for Blocks 7–9. Available subjects fill any gaps. New topics come first, with more chances for larger question pools.</p> : modular ? <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p> :
+            {third ? <p>Mixed quizzes use the <a href={syllabus+"#page="+pageStart} target="_blank" rel="noopener noreferrer">UHS written exam weights ↗</a> for Blocks {fourth?"10–12":"7–9"}. Available subjects fill any gaps. New topics come first, with more chances for larger question pools.</p> : modular ? <p>Mixed quizzes follow the <a href={firstYear+"#page=170"} target="_blank" rel="noopener noreferrer">UHS block and subject weights ↗</a> where questions are available. Larger topic banks get more chances, and new topics take priority.</p> :
               <p>The <a href={finalYear+"#page=215"} target="_blank" rel="noopener noreferrer">UHS written exam tables ↗</a> set the subject mix. Within each subject, we use the question bank’s section weights and available question counts. If a section runs out, other selected sections fill its places.</p>}
             {!modular && !subject && <p>A fresh 100-question quiz includes 33–34 questions each from Medicine and Surgery, 13–14 from Paediatrics and 10 each from Obstetrics and Gynaecology. The extra question rotates between quizzes.</p>}
             <p>Use the same selection in this browser for fresh questions until the pool runs out. Starting a quiz counts all its questions, including any you skip.</p>
@@ -214,9 +217,9 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
         </fieldset>
       </div>
       {third ? <details className="syllabus">
-        <summary>UHS Third Professional curriculum</summary>
-        <nav aria-label="Year 3 written exam tables">{blocks.map((label,i)=>
-          <a key={label} href={thirdYear+"#page="+(222+i)} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
+        <summary>UHS {fourth?"Fourth":"Third"} Professional curriculum</summary>
+        <nav aria-label="Written exam tables">{blocks.map((label,i)=>
+          <a key={label} href={syllabus+"#page="+(pageStart+i)} target="_blank" rel="noopener noreferrer">{label} ↗</a>)}
         </nav>
         <p>Independent practice material. Page numbers refer to the editions shown. <a href="/credits.txt">Credits and licences</a></p>
       </details> : modular ? <details className="syllabus">
