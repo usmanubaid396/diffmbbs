@@ -1,5 +1,8 @@
 CREDITS AND LICENCES
 
+THIRD PROFESSIONAL
+15,367 questions adapted and organised by UHS topic and subtopic. Sources include MedMCQA (MIT), HEAD-QA English (Vilares and Gómez-Rodríguez, MIT) and AfriMed-QA v2 (Olatunji et al., 2024). Adapted AfriMed-QA items retain CC BY-NC-SA 4.0. See licence details below. Source labels appear in answer review.
+
 FIRST PROFESSIONAL
 The reviewed DIFF First Professional bank includes 12,072 adapted MedMCQA questions with five options, explanations, and printed textbook references. See the MedMCQA authors and MIT licence below. Topic labels are organised by UHS Year 1 module and learning outcome. This independent study aid is not an official UHS question paper.
 

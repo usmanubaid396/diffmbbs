@@ -11,12 +11,7 @@ const written = {
     Medicine:15, "Forensic Medicine":20, Behavioral:2, "Family Medicine":5},
 };
 
-// The bank exposes Microbiology separately. Share Pathology's quota for
-// sampling only, preserving the original subject in filters and feedback.
-function bucket(t){
-  return t.subject==="Microbiology" ? {...t,subject:"Pathology"} : t;
-}
 
 export function drawThird(items,count,questions,seen,rotation,topics){
-  drawBlocks(items.map(bucket),count,questions,seen,rotation,topics.map(bucket),written);
+  drawBlocks(items,count,questions,seen,rotation,topics,written);
 }

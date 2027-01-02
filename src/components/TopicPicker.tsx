@@ -20,7 +20,7 @@ export function TopicPicker({list,choices,toggle,clear,busy,searchUhs}:Props){
         value={searchUhs?.query ?? query} onChange={e=>(searchUhs?.setQuery ?? search)(e.target.value)}/>
     </label>
     <div className="spread picker-summary">
-      <span aria-live="polite">{searchUhs ? matches.length+(matches.length===1?" topic":" topics")+" · "+matches.reduce((sum,t)=>sum+t.count,0).toLocaleString("en-US")+" MCQs" :
+      <span aria-live="polite">{searchUhs ? matches.length+(searchUhs.third?(matches.length===1?" subtopic":" subtopics"):(matches.length===1?" topic":" topics"))+" · "+matches.reduce((sum,t)=>sum+t.count,0).toLocaleString("en-US")+" MCQs" :
         (choices.length ? choices.length+" selected" : "All topics")+" · "+sections.length+" sections"}</span>
       <button disabled={!searchUhs && !choices.length} onClick={clear}>Reset to all</button>
     </div>
@@ -46,7 +46,7 @@ export function TopicPicker({list,choices,toggle,clear,busy,searchUhs}:Props){
                 });
               }}>
               <span>{section}</span>
-              <small>{searchUhs ? items.length+(items.length===1?" topic":" topics") : (n ? n+" / " : "")+items.length}</small>
+              <small>{searchUhs ? items.length+(searchUhs.third?(items.length===1?" subtopic":" subtopics"):(items.length===1?" topic":" topics")) : (n ? n+" / " : "")+items.length}</small>
               {!term && <ChevronDown size={17}/>}
             </button>
           </div>

@@ -19,9 +19,10 @@ export function firstList({block,module,subject,query}: Filters,third=false) {
   const terms = query.trim().toLowerCase().split(/\s+/);
   return catalogue(third).topics.flatMap((t,i)=>{
     if ((block && block!==t.block) || (module && module!==t.section) || (subject && subject!==t.subject)) return [];
-    const text = [t.code,t.topic,t.section,t.subject,t.block].join(" ").toLowerCase();
+    const extra = third ? thirdTopics[i] : undefined;
+    const text = [extra?.parent,extra?.discipline,t.code,t.topic,t.section,t.subject,t.block].join(" ").toLowerCase();
     if (!terms.every(term=>text.includes(term))) return [];
-    return [{...t,i,section:t.subject+" · "+t.section}];
+    return [{...t,i,section:t.subject+" · "+t.section+(extra ? " · "+extra.parent : "")}];
   });
 }
 
