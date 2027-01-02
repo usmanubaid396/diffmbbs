@@ -92,7 +92,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
             <p>Choose a module on the shelf or browse by topic below. Every answer includes a printed textbook reference.</p>
           </> : <>
             <p>UHS · Final Professional · 2026</p>
-            <p>16,000+ MCQs across five subjects. Choose a book to practise by topic, or select Mixed to combine subjects.</p>
+            <p>{number(topics.reduce((sum,t)=>sum+t.count,0))} MCQs across five subjects. Choose a book to practise by topic, or select Mixed to combine subjects.</p>
           </>}
         </div>
         <div className={styles.shelf+" "+medical.shelf} role="group" aria-label={third?"Choose a block":modular?"Choose a module":"Choose a subject"}>
@@ -169,7 +169,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
             searchUhs={{third,query,setQuery:value=>{filter({...filters,query:value});fail(false)}}}/>
         </section> : <section key={subject} className={medical.pages}>
           <h2>{subject || "Mixed practice"}</h2>
-          <p>{subject ? number(total)+" questions" : "16,000+ MCQs"} · {list.length} topics</p>
+          <p>{number(total)+(subject ? " questions" : " MCQs")} · {list.length} topics</p>
           {!subject ? <p className="description">Mixed quizzes follow the UHS written exam weights. Each new quiz gives priority to topics you haven’t practised yet.</p> :
           <TopicPicker list={list} choices={choices} toggle={toggle} busy={busy} clear={()=>pick([])}/>}
         </section>}
