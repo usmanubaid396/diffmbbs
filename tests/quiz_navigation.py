@@ -22,23 +22,23 @@ with sync_playwright() as pw:
         p.locator('#size').press('End')
         click('Start quiz')
         p.locator('.option').first.wait_for()
-        p.evaluate("""()=>{document.querySelector('h1').textContent+=' A long clinical vignette.'.repeat(40);
-                document.querySelectorAll('.option span').forEach(o=>o.textContent+=' A long option.'.repeat(8))}""")
+        p.evaluate("""()=>{document.querySelector('.study-stem').textContent+=' A long clinical vignette.'.repeat(40);
+                document.querySelectorAll('.option span:nth-child(2)').forEach(o=>o.textContent+=' A long option.'.repeat(8))}""")
         def nav():
             assert p.evaluate("""()=>[...document.querySelectorAll('.session nav button')].every(b=>{
-            let r=b.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight+1 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})"""),p.locator('nav').bounding_box()
+            let r=b.getBoundingClientRect(); if(!r.width)return true; return r.top>=0 && r.bottom<=innerHeight+1 && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))})"""),p.locator('nav').bounding_box()
             assert p.evaluate('document.documentElement.scrollWidth')<=w
         nav()
         p.mouse.move(w//2,h//2)
         p.mouse.wheel(0,3600)
-        p.wait_for_function("scrollY>0")
-        assert p.evaluate('scrollY')>0
+        p.wait_for_function("document.querySelector('.study-reading').scrollTop>0")
+        assert p.locator('.study-reading').evaluate('el=>el.scrollTop')>0
         nav()
         p.locator('.option').last.tap()
         if not timed:p.locator('.feedback').first.wait_for()
         nav()
         click('Next')
-        p.locator('.eyebrow').filter(has_text='Question 2 of').wait_for()
+        p.get_by_text('Question 2 of 100',exact=True).first.wait_for(state='attached')
         nav()
         click('Previous')
         assert p.locator('.option').last.get_attribute('aria-pressed')=='true'
