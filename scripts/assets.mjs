@@ -1,5 +1,6 @@
 // Generate static, ID-free question bundles for all professional years.
 import {readFileSync, readdirSync, mkdirSync, writeFileSync, unlinkSync} from 'node:fs';
+import {thirdBank} from './third-curriculum.mjs';
 import {createHash} from 'node:crypto';
 
 const directory = 'public/practice-data';
@@ -9,11 +10,11 @@ for(const file of readdirSync(directory)){
   if(/^(?:[a-zA-Z]+-|q-)[a-f0-9]{16}\.json$/.test(file)) unlinkSync(directory+'/'+file);
 }
 
-function bundle(bank, topicFile, manifest, first=false){
+function bundle(bank, topicFile, manifest, first=false, mapped=null){
   const topics=JSON.parse(readFileSync(topicFile,'utf8'));
   const groups=topics.map(()=>[]);
-  for(const file of readdirSync(bank).filter(f=>f.endsWith('.json')).sort()){
-    for(const row of JSON.parse(readFileSync(bank+'/'+file,'utf8'))){
+  for(const file of mapped ? [null] : readdirSync(bank).filter(f=>f.endsWith('.json')).sort()){
+    for(const row of mapped ?? JSON.parse(readFileSync(bank+'/'+file,'utf8'))){
       const {topic,question,options,answer,explanation,reference,note,pending,subtopic,pages}=row;
       const extra = first ? {subtopic,pages} : {note,pending};
       groups[topic].push({question,options,answer,explanation,reference,...extra});
@@ -35,4 +36,6 @@ function bundle(bank, topicFile, manifest, first=false){
 }
 bundle('bank','src/topics.json','src/bundles.json');
 bundle('first-bank','src/firstTopics.json','src/firstBundles.json',true);
-bundle('third-bank','src/thirdTopics.json','src/thirdBundles.json');
+const third=thirdBank();
+writeFileSync('src/thirdCurriculum.json',JSON.stringify(third.topics));
+bundle('third-bank','src/thirdCurriculum.json','src/thirdBundles.json',false,third.rows);

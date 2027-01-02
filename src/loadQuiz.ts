@@ -1,4 +1,4 @@
-import thirdTopics from "./thirdTopics.json";
+import thirdTopics from "./thirdCurriculum.json";
 import thirdBundles from "./thirdBundles.json";
 import finalTopics from "./topics.json";
 import firstTopics from "./firstTopics.json";

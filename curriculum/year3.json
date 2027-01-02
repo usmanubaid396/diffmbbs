@@ -1,0 +1,1229 @@
+{
+  "modules": {
+    "12": "Foundation-II & EBM",
+    "13": "General & Clinical Pharmacology",
+    "14": "Hematopoietic, Immunity & Transplant",
+    "15": "Forensic Medicine & Toxicology-I",
+    "16": "Neoplasia",
+    "17": "Infectious Diseases",
+    "18": "Musculoskeletal & Locomotion-II",
+    "19": "Forensic Medicine & Toxicology-II",
+    "20": "Cardiovascular-II",
+    "21": "Respiratory-II",
+    "22": "Community Medicine & Family Health-I",
+    "23": "Forensic Medicine & Toxicology-III"
+  },
+  "outcomes": {
+    "CMFH1-CM-001": [
+      22,
+      29,
+      "Health Systems in Pakistan"
+    ],
+    "CMFH1-CM-002": [
+      22,
+      29,
+      "General epidemiology, research methodology and screening"
+    ],
+    "CMFH1-CM-003": [
+      22,
+      30,
+      "Environmental Health Sciences"
+    ],
+    "CMFH1-CM-004": [
+      22,
+      31,
+      "Prevention and control of Infectious diseases"
+    ],
+    "CMFH1-CM-005": [
+      22,
+      31,
+      "Communication, information and health education"
+    ],
+    "CMFH1-FM-003": [
+      22,
+      32,
+      "Abdominal Pain"
+    ],
+    "CMFH1-FM-004": [
+      22,
+      33,
+      "Joint Pain"
+    ],
+    "CV2-M-001": [
+      20,
+      4,
+      "Rheumatic fever"
+    ],
+    "CV2-M-003": [
+      20,
+      5,
+      "Infective endocarditis"
+    ],
+    "CV2-M-004": [
+      20,
+      5,
+      "Pericarditis"
+    ],
+    "CV2-M-005": [
+      20,
+      7,
+      "Coronary Artery Disease (CAD)/ Ischemic heart disease"
+    ],
+    "CV2-M-006": [
+      20,
+      7,
+      "Congestive Cardiac Failure (CCF)"
+    ],
+    "CV2-M-007": [
+      20,
+      7,
+      "Hypertension"
+    ],
+    "CV2-M-008": [
+      20,
+      7,
+      "Arrhythmias"
+    ],
+    "CV2-M-009": [
+      20,
+      8,
+      "Valvular Heart Disease"
+    ],
+    "CV2-M-010": [
+      20,
+      8,
+      "Cardiomyopathies"
+    ],
+    "CV2-M-012": [
+      20,
+      8,
+      "Congenital Heart Disease"
+    ],
+    "CV2-M-013": [
+      20,
+      9,
+      "ECG"
+    ],
+    "CV2-Pa-001": [
+      20,
+      9,
+      "Aneurysms"
+    ],
+    "CV2-Pa-002": [
+      20,
+      10,
+      "Myocardial Infarction"
+    ],
+    "CV2-Pa-003": [
+      20,
+      10,
+      "Vascular tumors"
+    ],
+    "CV2-Pa-004": [
+      20,
+      10,
+      "Cardiac tumors"
+    ],
+    "CV2-Ph-001": [
+      20,
+      5,
+      "Antihypertensives"
+    ],
+    "CV2-Ph-002": [
+      20,
+      6,
+      "Ischemic Heart Diseases"
+    ],
+    "CV2-Ph-003": [
+      20,
+      6,
+      "Cardiac Arrhythmias"
+    ],
+    "CV2-Ph-004": [
+      20,
+      6,
+      "Cardiac Failure"
+    ],
+    "CV2-Ph-005": [
+      20,
+      6,
+      "Antihyperlipidaemic drugs"
+    ],
+    "CV2-S-002": [
+      20,
+      11,
+      "Gangrene"
+    ],
+    "CV2-S-003": [
+      20,
+      11,
+      "Varicose Veins"
+    ],
+    "CV2-S-004": [
+      20,
+      11,
+      "Deep Vein Thrombosis (DVT)"
+    ],
+    "F2-CM-001": [
+      12,
+      8,
+      "Health dimensions & indicators"
+    ],
+    "F2-Pa-001": [
+      12,
+      7,
+      "Genetics"
+    ],
+    "F2-Pa-002": [
+      12,
+      7,
+      "Genetic syndromes"
+    ],
+    "F2-Pa-003": [
+      12,
+      7,
+      "Bacterial cell wall structure"
+    ],
+    "F2-Pa-004": [
+      12,
+      7,
+      "Microbiology"
+    ],
+    "F2-Pa-005": [
+      12,
+      12,
+      "Use of Microscope & Gram staining"
+    ],
+    "F2-Ph-004": [
+      12,
+      4,
+      "Routes of Administration"
+    ],
+    "F2-Ph-006": [
+      12,
+      4,
+      "Absorption"
+    ],
+    "F2-Ph-007": [
+      12,
+      5,
+      "Bioavailability and first pass effect"
+    ],
+    "F2-Ph-008": [
+      12,
+      5,
+      "Distribution"
+    ],
+    "F2-Ph-009": [
+      12,
+      5,
+      "Metabolism and biotransformation"
+    ],
+    "F2-Ph-010": [
+      12,
+      6,
+      "Elimination"
+    ],
+    "F2-Ph-011": [
+      12,
+      6,
+      "Excretion"
+    ],
+    "F2-Ph-012": [
+      12,
+      12,
+      "Drug dosing"
+    ],
+    "F2-S-001": [
+      12,
+      9,
+      "Wound Healing"
+    ],
+    "F2-S-002": [
+      12,
+      9,
+      "Burns"
+    ],
+    "F2-S-003": [
+      12,
+      9,
+      "Shock & hemorrhage"
+    ],
+    "For-Th-002": [
+      15,
+      34,
+      "Post-mortem changes - (Immediate early and late)"
+    ],
+    "For1-Au-001": [
+      15,
+      36,
+      "Autopsy, Its types and objectives."
+    ],
+    "For1-Au-010": [
+      15,
+      37,
+      "Exhumation"
+    ],
+    "For1-PI-001": [
+      15,
+      38,
+      "Personal Identity"
+    ],
+    "For1-PI-002": [
+      15,
+      38,
+      "Age determination"
+    ],
+    "For1-PI-003": [
+      15,
+      38,
+      "Sex determination"
+    ],
+    "For1-PI-004": [
+      15,
+      39,
+      "Forensic Odontology"
+    ],
+    "For1-PI-008": [
+      15,
+      39,
+      "Dactylography"
+    ],
+    "For1-PI-009": [
+      15,
+      39,
+      "DNA Profiling"
+    ],
+    "For1-Th-001": [
+      15,
+      34,
+      "Life & Death"
+    ],
+    "For1-Th-004": [
+      15,
+      36,
+      "Estimation of Post-mortem interval"
+    ],
+    "For1-Th-005": [
+      15,
+      36,
+      "Sudden death"
+    ],
+    "For1-Th-006": [
+      15,
+      36,
+      "Mechanism, manner, cause, modes of death,"
+    ],
+    "For2-Se-002": [
+      19,
+      54,
+      "Virginity and defloration"
+    ],
+    "For2-Se-003": [
+      19,
+      54,
+      "Pregnancy"
+    ],
+    "For2-Se-005": [
+      19,
+      54,
+      "Abortion/Miscarriage"
+    ],
+    "For2-Se-006": [
+      19,
+      55,
+      "Sexual Offences"
+    ],
+    "For2-Se-007": [
+      19,
+      55,
+      "Infanticide"
+    ],
+    "For2-Tr-003": [
+      19,
+      50,
+      "Abrasion"
+    ],
+    "For2-Tr-004": [
+      19,
+      50,
+      "Bruise"
+    ],
+    "For2-Tr-005": [
+      19,
+      50,
+      "Laceration"
+    ],
+    "For2-Tr-007": [
+      19,
+      51,
+      "Strangulation / Hanging"
+    ],
+    "For2-Tr-008": [
+      19,
+      51,
+      "Throttling"
+    ],
+    "For2-Tr-019": [
+      19,
+      52,
+      "Gun powders"
+    ],
+    "For2-Tr-023": [
+      19,
+      53,
+      "Thermal Injuries / Burn"
+    ],
+    "For2-Tr-024": [
+      19,
+      53,
+      "Electrocution Lightning"
+    ],
+    "For2-Tr-026": [
+      19,
+      54,
+      "Chemical Burns"
+    ],
+    "For2-Tr-027": [
+      19,
+      54,
+      "Drowning"
+    ],
+    "For2-Tr-031": [
+      19,
+      57,
+      "Wound"
+    ],
+    "For2-Tr-035": [
+      19,
+      57,
+      "Firearm"
+    ],
+    "For3-L-002": [
+      23,
+      43,
+      "Hierarchy of courts and their judicial powers"
+    ],
+    "For3-L-004": [
+      23,
+      43,
+      "Evidence"
+    ],
+    "For3-L-006": [
+      23,
+      44,
+      "Consent"
+    ],
+    "For3-L-008": [
+      23,
+      45,
+      "Professional misconduct"
+    ],
+    "For3-L-009": [
+      23,
+      45,
+      "Professional Negligence"
+    ],
+    "For3-L-023": [
+      23,
+      59,
+      "Dying deposition and declaration"
+    ],
+    "For3-Tox-002": [
+      23,
+      48,
+      "Classification of Poisons"
+    ],
+    "For3-Tox-005": [
+      23,
+      49,
+      "Diagnosis of a Poisoning case"
+    ],
+    "For3-Tox-006": [
+      23,
+      49,
+      "Treatment of a poisoned patient"
+    ],
+    "For3-Tox-009": [
+      23,
+      50,
+      "Corrosives"
+    ],
+    "For3-Tox-010": [
+      23,
+      50,
+      "Organic acid – Oxalic acid, Carbolic acid, Hydrocyanic acid"
+    ],
+    "For3-Tox-011": [
+      23,
+      51,
+      "Snake poisons"
+    ],
+    "For3-Tox-012": [
+      23,
+      51,
+      "Irritant poisons"
+    ],
+    "For3-Tox-013": [
+      23,
+      51,
+      "Agricultural poisons"
+    ],
+    "For3-Tox-014": [
+      23,
+      52,
+      "Deliriant poisons"
+    ],
+    "For3-Tox-015": [
+      23,
+      52,
+      "Sedatives and hypnotics"
+    ],
+    "For3-Tox-016": [
+      23,
+      52,
+      "Narcotics and drugs of dependence"
+    ],
+    "For3-Tox-017": [
+      23,
+      53,
+      "Inebriants"
+    ],
+    "For3-Tox-018": [
+      23,
+      53,
+      "Asphyxiant gases"
+    ],
+    "For3-Tox-019": [
+      23,
+      54,
+      "CNS stimulants and hallucinogens"
+    ],
+    "For3-Tox-020": [
+      23,
+      54,
+      "Hydrocarbons"
+    ],
+    "GCPh-PS-002": [
+      13,
+      18,
+      "Medication safety"
+    ],
+    "GCPh-Ph-001": [
+      13,
+      15,
+      "Pharmacodynamics"
+    ],
+    "GCPh-Ph-002": [
+      13,
+      15,
+      "Autonomic Pharmacology Cholinergic System"
+    ],
+    "GCPh-Ph-003": [
+      13,
+      16,
+      "Autonomic Pharmacology (Adrenergic System)"
+    ],
+    "HIT-H-001": [
+      14,
+      23,
+      "Hematopoietic system"
+    ],
+    "HIT-H-002": [
+      14,
+      25,
+      "Lymphoid system"
+    ],
+    "HIT-H-003": [
+      14,
+      25,
+      "Haemopoietic system"
+    ],
+    "HIT-H-004": [
+      14,
+      27,
+      "Blood Transfusion"
+    ],
+    "HIT-Pa-001": [
+      14,
+      28,
+      "Immunology"
+    ],
+    "HIT-Pa-002": [
+      14,
+      28,
+      "Hematopoietic system"
+    ],
+    "HIT-Pa-003": [
+      14,
+      28,
+      "Immunology"
+    ],
+    "HIT-Pa-004": [
+      14,
+      29,
+      "Transplantation"
+    ],
+    "ID-CM-001": [
+      17,
+      20,
+      "Tuberculosis"
+    ],
+    "ID-CM-002": [
+      17,
+      20,
+      "Hepatitis"
+    ],
+    "ID-CM-003": [
+      17,
+      20,
+      "Polio"
+    ],
+    "ID-CM-004": [
+      17,
+      21,
+      "Measles, Mumps, Rubella"
+    ],
+    "ID-CM-005": [
+      17,
+      21,
+      "EPI"
+    ],
+    "ID-CM-006": [
+      17,
+      21,
+      "Diphtheria"
+    ],
+    "ID-CM-007": [
+      17,
+      22,
+      "Tetanus"
+    ],
+    "ID-IC-001": [
+      17,
+      25,
+      "Cleaning, disinfection and sterilization"
+    ],
+    "ID-M-001": [
+      17,
+      22,
+      "Pyrexia of unknown origin"
+    ],
+    "ID-M-002": [
+      17,
+      22,
+      "Sepsis"
+    ],
+    "ID-M-003": [
+      17,
+      22,
+      "Meningitis"
+    ],
+    "ID-M-004": [
+      17,
+      23,
+      "Respiratory tract infections"
+    ],
+    "ID-Pa-001": [
+      17,
+      13,
+      "Bacterial infectious agents"
+    ],
+    "ID-Pa-002": [
+      17,
+      13,
+      "Parasitic infectious agents"
+    ],
+    "ID-Pa-003": [
+      17,
+      13,
+      "Fungal infections"
+    ],
+    "ID-Pa-004": [
+      17,
+      13,
+      "Viral infectious agents"
+    ],
+    "ID-Pa-005": [
+      17,
+      14,
+      "Microorganisms causing CNS infections"
+    ],
+    "ID-Pa-006": [
+      17,
+      14,
+      "Microorganisms causing GIT infections"
+    ],
+    "ID-Pa-007": [
+      17,
+      15,
+      "Sexually transmitted infections"
+    ],
+    "ID-Pa-008": [
+      17,
+      15,
+      "Zoonotic infections"
+    ],
+    "ID-Ph-001": [
+      17,
+      16,
+      "Cell Wall Inhibitors"
+    ],
+    "ID-Ph-002": [
+      17,
+      17,
+      "Protein Synthesis Inhibitors"
+    ],
+    "ID-Ph-003": [
+      17,
+      18,
+      "Antituberculosis Therapy (ATT)"
+    ],
+    "ID-Ph-004": [
+      17,
+      18,
+      "Drugs used in Leprosy"
+    ],
+    "ID-Ph-005": [
+      17,
+      18,
+      "Antiprotozoal Drugs"
+    ],
+    "ID-Ph-006": [
+      17,
+      19,
+      "Anti-Helminthic Drugs"
+    ],
+    "ID-Ph-007": [
+      17,
+      19,
+      "Antifungal Drugs Classification"
+    ],
+    "ID-Ph-008": [
+      17,
+      19,
+      "Antiviral Agents"
+    ],
+    "ID-S-001": [
+      17,
+      24,
+      "Surgical site infections"
+    ],
+    "ID-S-002": [
+      17,
+      24,
+      "Antibiotic prophylaxis"
+    ],
+    "MS2-Orth-001": [
+      18,
+      37,
+      "Fracture Classification and Healing"
+    ],
+    "MS2-Orth-002": [
+      18,
+      37,
+      "Pediatric Fractures"
+    ],
+    "MS2-Orth-003": [
+      18,
+      37,
+      "Osteoporotic Fractures"
+    ],
+    "MS2-Orth-004": [
+      18,
+      37,
+      "Pathological Fractures"
+    ],
+    "MS2-Orth-005": [
+      18,
+      38,
+      "Sports Injuries"
+    ],
+    "MS2-Orth-006": [
+      18,
+      38,
+      "Achondroplasia"
+    ],
+    "MS2-Orth-008": [
+      18,
+      39,
+      "Osteogenesis Imperfecta"
+    ],
+    "MS2-Orth-009": [
+      18,
+      39,
+      "Marfan syndrome"
+    ],
+    "MS2-Orth-010": [
+      18,
+      39,
+      "Septic Arthritis"
+    ],
+    "MS2-Orth-012": [
+      18,
+      40,
+      "Osteomyelitis"
+    ],
+    "MS2-Orth-013": [
+      18,
+      40,
+      "Early Assessment and Management of Severe Trauma"
+    ],
+    "MS2-Orth-014": [
+      18,
+      41,
+      "Traumatic Brain Injury"
+    ],
+    "MS2-Orth-015": [
+      18,
+      41,
+      "Neck and spine trauma"
+    ],
+    "MS2-Orth-017": [
+      18,
+      42,
+      "Thoracic trauma"
+    ],
+    "MS2-Orth-018": [
+      18,
+      42,
+      "Abdominal trauma"
+    ],
+    "MS2-Orth-019": [
+      18,
+      42,
+      "Extremity trauma"
+    ],
+    "MS2-Pa-001": [
+      18,
+      43,
+      "MSK Diseases & Tumors"
+    ],
+    "MS2-Ph-001": [
+      18,
+      43,
+      "Anti-gout drugs"
+    ],
+    "MS2-Ph-002": [
+      18,
+      44,
+      "Drugs for Rheumatoid arthritis"
+    ],
+    "MS2-Rh-001": [
+      18,
+      33,
+      "Rheumatoid Arthritis"
+    ],
+    "MS2-Rh-002": [
+      18,
+      33,
+      "Osteoarthritis (OA)"
+    ],
+    "MS2-Rh-003": [
+      18,
+      34,
+      "Crystal Arthritis (Gout/Pseudo gout)"
+    ],
+    "MS2-Rh-004": [
+      18,
+      34,
+      "Systemic Inflammatory Vasculitis"
+    ],
+    "MS2-Rh-005": [
+      18,
+      35,
+      "Ankylosing spondylitis."
+    ],
+    "MS2-Rh-006": [
+      18,
+      35,
+      "Systemic Lupus Erythematosus (SLE)"
+    ],
+    "MS2-Rh-007": [
+      18,
+      35,
+      "Systemic sclerosis"
+    ],
+    "MS2-Rh-008": [
+      18,
+      36,
+      "Polymyositis and dermatomyositis"
+    ],
+    "MS2-Rh-009": [
+      18,
+      36,
+      "Sjögren’s syndrome"
+    ],
+    "N-Pa-002": [
+      16,
+      4,
+      "Neoplasia"
+    ],
+    "N-Pa-003": [
+      16,
+      4,
+      "Carcinogenic agents"
+    ],
+    "N-Pa-004": [
+      16,
+      4,
+      "Tumor markers"
+    ],
+    "N-Pa-005": [
+      16,
+      5,
+      "Grading and Staging Invasion and metastasis"
+    ],
+    "N-Pa-006": [
+      16,
+      5,
+      "Molecular basis of cancer"
+    ],
+    "N-Pa-007": [
+      16,
+      5,
+      "Paraneoplastic syndrome"
+    ],
+    "N-Ph-002": [
+      16,
+      7,
+      "Cell Cycle specific and non-specific anti-tumour agent"
+    ],
+    "Re2-M-001": [
+      21,
+      22,
+      "Bronchial asthma"
+    ],
+    "Re2-M-002": [
+      21,
+      22,
+      "COPD, Chronic bronchitis, Emphysema"
+    ],
+    "Re2-M-003": [
+      21,
+      22,
+      "Bronchiectasis"
+    ],
+    "Re2-M-006": [
+      21,
+      23,
+      "Pleural Effusion"
+    ],
+    "Re2-M-007": [
+      21,
+      23,
+      "Respiratory Failure"
+    ],
+    "Re2-M-008": [
+      21,
+      23,
+      "Obstructive Sleep Apnea"
+    ],
+    "Re2-M-009": [
+      21,
+      23,
+      "COVID-19"
+    ],
+    "Re2-Pa-005": [
+      21,
+      16,
+      "Restrictive Lung Diseases"
+    ],
+    "Re2-Pa-006": [
+      21,
+      16,
+      "Pneumonia"
+    ],
+    "Re2-Pa-008": [
+      21,
+      17,
+      "Type IV hypersensitivity"
+    ],
+    "Re2-Pa-009": [
+      21,
+      17,
+      "Pleural Tumors"
+    ],
+    "Re2-Pa-010": [
+      21,
+      17,
+      "Lung Tumors"
+    ],
+    "Re2-Pa-011": [
+      21,
+      17,
+      "Pulmonary Edema & Acute Respiratory Distress Syndrome (ARDS)"
+    ],
+    "Re2-Pa-012": [
+      21,
+      17,
+      "Mycobacterium Tuberculosis"
+    ],
+    "Re2-Pa-013": [
+      21,
+      17,
+      "COVID-19"
+    ],
+    "Re2-Pa-015": [
+      21,
+      18,
+      "Bordetella Pertussis"
+    ],
+    "Re2-Pa-016": [
+      21,
+      19,
+      "Streptococcus Pneumoniae"
+    ],
+    "Re2-Pa-017": [
+      21,
+      19,
+      "Haemophilus influenzae"
+    ],
+    "Re2-Pa-018": [
+      21,
+      19,
+      "Mycoplasma Pneumoniae"
+    ],
+    "Re2-Pa-019": [
+      21,
+      19,
+      "Legionella"
+    ],
+    "Re2-Pa-020": [
+      21,
+      19,
+      "Chlamydiae and Coxiella burnetii"
+    ],
+    "Re2-Pa-021": [
+      21,
+      20,
+      "Bacillus Anthracis"
+    ],
+    "Re2-Pa-022": [
+      21,
+      20,
+      "Yersinia Pestis"
+    ],
+    "Re2-Ph-001": [
+      21,
+      20,
+      "Anti-asthmatic drugs"
+    ],
+    "Re2-Ph-003": [
+      21,
+      20,
+      "Autacoids"
+    ],
+    "Re2-S-001": [
+      21,
+      21,
+      "Tension Pneumothorax"
+    ],
+    "Re2-S-002": [
+      21,
+      21,
+      "Open Pneumothorax"
+    ]
+  },
+  "sourceLabels": [
+    "Intracellular accumulations",
+    "Necrosis and apoptosis",
+    "Reversible and irreversible injury",
+    "Bacterial structure and growth",
+    "Culture media",
+    "Staining",
+    "Chromosomal disorders",
+    "Mendelian disorders",
+    "Molecular diagnosis",
+    "Multifactorial inheritance",
+    "Oedema and congestion",
+    "Shock",
+    "Acute inflammation",
+    "Chronic and granulomatous inflammation",
+    "Wound healing and fibrosis",
+    "Burns",
+    "Shock and fluids",
+    "Local and general anaesthetics",
+    "Psychotropic and antiparkinsonian drugs",
+    "Sedatives and antiepileptics",
+    "Adrenergic agonists",
+    "Adrenergic blockers",
+    "Anticholinergics",
+    "Cholinomimetics and anticholinesterases",
+    "Antiulcer and antiemetic drugs",
+    "Insulin and oral hypoglycaemics",
+    "Thyroid and steroid drugs",
+    "Adverse effects",
+    "Agonists and antagonists",
+    "Drug interactions and pharmacovigilance",
+    "Receptors and dose-response",
+    "Absorption and bioavailability",
+    "Distribution and protein binding",
+    "Excretion, half-life and clearance",
+    "Metabolism",
+    "Anaemia of chronic disease",
+    "Aplastic anaemia",
+    "Haemolytic anaemias",
+    "Iron deficiency and megaloblastic anaemia",
+    "Amyloidosis",
+    "Systemic lupus and rheumatoid arthritis",
+    "Systemic sclerosis and sjogren",
+    "Blood transfusion and reactions",
+    "Coagulation disorders",
+    "Platelet disorders",
+    "Von willebrand disease",
+    "Men syndromes",
+    "Antibodies and complement",
+    "Hypersensitivity types",
+    "Immunodeficiency",
+    "Innate and adaptive immunity",
+    "Acute and chronic leukaemias",
+    "Hodgkin and non-hodgkin lymphoma",
+    "Multiple myeloma",
+    "Myeloproliferative neoplasms",
+    "Anticoagulants and antiplatelets",
+    "Thrombolytics",
+    "Immunosuppressants and antibodies",
+    "Autopsy procedure",
+    "Decomposition",
+    "Rigor, livor and algor mortis",
+    "Signs of death",
+    "Consent and negligence",
+    "Courts and evidence",
+    "Identification and age estimation",
+    "Medical ethics and conduct",
+    "Benign and malignant tumours",
+    "Carcinogenesis",
+    "Tumour markers and paraneoplastic syndromes",
+    "Tumour spread and staging",
+    "Breast diseases",
+    "Cardiac tumours",
+    "Lung tumours",
+    "Pleural tumours",
+    "Anti-tumour drugs",
+    "Fever and sepsis",
+    "Malaria and dengue",
+    "Meningitis and encephalitis",
+    "Tuberculosis and hiv care",
+    "Gram-negative cocci and bacilli",
+    "Gram-positive cocci",
+    "Mycobacteria",
+    "Spirochaetes and anaerobes",
+    "Intestine and appendix",
+    "Sterilisation and disinfection",
+    "Bacterial and viral infections",
+    "Opportunistic infections",
+    "Sepsis",
+    "Tuberculosis pathology",
+    "Gallbladder and bile duct",
+    "Hepatitis and cirrhosis",
+    "Fungi and candida",
+    "Helminths",
+    "Malaria and amoebiasis",
+    "Protozoa",
+    "Arboviruses and respiratory viruses",
+    "Dna and rna viruses",
+    "Hepatitis viruses",
+    "Hiv and retroviruses",
+    "Aminoglycosides and tetracyclines",
+    "Beta-lactams",
+    "Macrolides and fluoroquinolones",
+    "Sulfonamides and others",
+    "Antifungals",
+    "Antimalarials and anthelmintics",
+    "Antitubercular drugs",
+    "Antivirals and antiretrovirals",
+    "Connective tissue diseases",
+    "Crystal arthritis",
+    "Arthritis and gout",
+    "Muscle disorders",
+    "Osteomyelitis and bone tumours",
+    "Cns infections and tumours",
+    "Inflammatory skin diseases",
+    "Opioids and nsaids",
+    "Anti-gout drugs",
+    "Drugs for rheumatoid arthritis",
+    "Bone and joint infections",
+    "Dislocations",
+    "Fracture types and healing",
+    "Spinal and pelvic injuries",
+    "Hernias and abdominal emergencies",
+    "Wound healing and infections",
+    "Abortion and infanticide",
+    "Drowning",
+    "Hanging and strangulation",
+    "Sexual offences and pregnancy",
+    "Abrasions, bruises and lacerations",
+    "Burns and scalds",
+    "Firearm injuries",
+    "Incised and stab wounds",
+    "Arrhythmias and ecg",
+    "Hypertension",
+    "Ischaemic heart disease and heart failure",
+    "Valvular and congenital disease",
+    "Adrenal and pituitary disorders",
+    "Diabetes mellitus",
+    "Obesity and lipids",
+    "Thyroid disorders",
+    "Aneurysms and vasculitis",
+    "Atherosclerosis",
+    "Myocardial infarction",
+    "Vasculitis",
+    "Infective endocarditis",
+    "Rheumatic heart disease",
+    "Antiarrhythmic classes",
+    "Statins and other lipid drugs",
+    "Ace inhibitors and arbs",
+    "Calcium channel blockers",
+    "Diuretics",
+    "Heart failure and antianginal drugs",
+    "Asthma and copd",
+    "Pleural diseases",
+    "Pneumonia and tuberculosis",
+    "Respiratory failure and abg",
+    "Ards",
+    "Interstitial lung diseases",
+    "Copd, asthma and bronchiectasis",
+    "Pneumonia and lung abscess",
+    "Asthma and allergy drugs",
+    "Epidemiology of communicable diseases",
+    "Immunisation programme",
+    "Tuberculosis and hiv control",
+    "Vector-borne diseases",
+    "Measures of disease frequency",
+    "Screening",
+    "Statistics and probability",
+    "Study designs",
+    "Health care delivery",
+    "Health economics",
+    "Health education and communication",
+    "Health management and planning",
+    "Concept of health and disease",
+    "Health indicators",
+    "Levels of prevention",
+    "Antenatal and postnatal care",
+    "Child health and growth",
+    "Demography",
+    "Family planning",
+    "Hypertension, diabetes and obesity",
+    "Nutrition and deficiencies",
+    "Occupational health",
+    "Water, sanitation and environment",
+    "Acid-base disorders",
+    "Fluid and electrolyte disorders",
+    "History and examination",
+    "Acute and chronic kidney disease",
+    "Gi bleeding and diarrhoea",
+    "Liver disease and jaundice",
+    "Glomerular diseases",
+    "Urinary tract infection and stones",
+    "Antidotes",
+    "Classification of poisons",
+    "Diagnosis and management of poisoning",
+    "Gastric lavage and elimination",
+    "Agricultural poisons",
+    "Corrosives and heavy metals",
+    "Drugs of dependence and alcohol",
+    "Plant and animal poisons"
+  ]
+}

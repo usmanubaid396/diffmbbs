@@ -22,7 +22,7 @@ const number = (n:number)=>n.toLocaleString("en-US");
 
 export function Practice({first:yearOne=false,third=false}:{first?:boolean;third?:boolean}={}){
   const modular=yearOne || third;
-  const {modules,blocks}=catalogue(third);
+  const {modules,blocks,topics:catalog}=catalogue(third);
   const [filters,filter]=useState(all);
   const {block,module,query}=filters;
   function change(next:Filters){
@@ -58,7 +58,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
     if (!size || busy) return;
     loading(true); fail(false);
     // Ticking every topic is equivalent to practising the whole subject.
-    const key = third ? "diff.third.v2/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
+    const key = third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
       "diff.final.v3/"+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
@@ -85,8 +85,8 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
           <a href="/#years" className={styles.back}><ArrowLeft size={16}/> MBBS years</a>
           <h1>{third?"Third year":modular?"First year":"Final year"}<br/><em>MCQ practice</em></h1>
           {third ? <>
-            <p>UHS · Third Professional · 15,367 MCQs · 199 subtopics</p>
-            <p>Choose a block, then narrow your quiz by module, subject or topic. Each answer includes an explanation and a printed textbook reference.</p>
+            <p>UHS · Third Professional · {number(catalog.reduce((n,t)=>n+t.count,0))} MCQs · {catalog.length} subtopics</p>
+            <p>Choose a block, module and subject, or search by topic or UHS code.</p>
           </> : modular ? <>
             <p>UHS · First Professional · 12,072 MCQs</p>
             <p>Choose a module on the shelf or browse by topic below. Every answer includes a printed textbook reference.</p>

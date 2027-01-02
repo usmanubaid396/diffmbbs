@@ -1,5 +1,5 @@
 import firstTopics from "./firstTopics.json";
-import thirdTopics from "./thirdTopics.json";
+import thirdTopics from "./thirdCurriculum.json";
 
 export function catalogue(third:boolean){
   const topics=third ? thirdTopics : firstTopics;
