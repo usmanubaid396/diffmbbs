@@ -16,7 +16,7 @@ test("Third Professional bundles preserve every eligible key and printed page",(
   const originals=[7,8,9].flatMap(b=>read("third-bank/block-"+b+".json"));
   const originalById=new Map(originals.map(q=>[q.id,q]));
   for(const q of mapped) assert.deepEqual({...q,topic:originalById.get(q.id).topic},originalById.get(q.id));
-  for(const block of ["Block 7","Block 8","Block 9","Additional practice"]){
+  for(const block of ["Block 7","Block 8","Block 9"]){
     const bank=mapped.filter(q=>topics[q.topic].block===block);
     for(const q of bank){
       assert.equal(topics[q.topic].block,block);
@@ -36,7 +36,7 @@ test("Third Professional bundles preserve every eligible key and printed page",(
       });
     }
   }
-  assert.equal(ids.size,15367);
+  assert.equal(ids.size,13419);
 });
 
 test("Third Professional balances blocks and exhausts the selection without repeats",()=>{
@@ -70,10 +70,12 @@ test("Third Professional honours the selected module and subject",()=>{
 });
 
 test("Third Professional subtopics stay isolated and follow the module boundaries",()=>{
-  assert.ok(topics.length>199);
+  assert.equal(topics.length,348);
+  assert.deepEqual([...new Set(topics.map(t=>Number(t.section.match(/Module (\d+)/)[1])))],Array.from({length:12},(_,i)=>12+i));
+  assert.deepEqual([7,8,9].map(b=>topics.filter(t=>t.block==='Block '+b).reduce((sum,t)=>sum+t.count,0)),[3880,5753,3786]);
   assert.equal(new Set(topics.map(t=>JSON.stringify([t.section,t.subject,t.parent,t.topic,t.code]))).size,topics.length);
   for (const [i,t] of topics.entries()){
-    if(!t.code){assert.equal(t.section,"Additional practice");continue;}
+    assert.ok(t.code && t.parent && t.topic && t.count>0);
     const mod=Number(t.section.match(/Module (\d+)/)[1]);
     assert.equal(t.block,"Block "+(7+Math.floor((mod-12)/4)));
     const result=plan(topics,{...args,choices:[i],count:Math.min(100,t.count)});
@@ -89,11 +91,5 @@ test("Third year routes specific stems across old category boundaries",()=>{
   };
   assert.equal(outcome("The following are true of ventricular tachycardia"),"CV2-M-008");
   assert.equal(outcome("Type IV hypersensitivity reaction is mediated"),"Re2-Pa-008");
-  assert.equal(outcome("Oil red O staining is used"),"");
-  const extra=topics.flatMap((t,i)=>t.code?[]:[i]);
-  for(const choices of [[],extra]){
-    const {questions}=plan(topics,{...args,choices});
-    assert.equal(questions.length,100);
-    assert.ok(questions.every(q=>Boolean(topics[q.group].code)===!choices.length));
-  }
+  assert.ok(!mapped.some(q=>q.question.startsWith("Oil red O staining is used")));
 });

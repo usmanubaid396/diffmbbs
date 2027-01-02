@@ -229,20 +229,23 @@ export function thirdBank(){
    ids.add(q.id);
    const [code,topic]=place(q);
    const old=source[q.topic];
-   if(code && !outcomes[code])throw Error('Unknown outcome '+code);
-   const [module,page,parent]=outcomes[code]??[0,0,old.parent];
+   if(!code)continue; // No syllabus assignment, no quiz bundle.
+   if(!outcomes[code])throw Error('Unknown outcome '+code);
+   const [module,page,parent]=outcomes[code];
+   if(!Number.isInteger(module)||module<12||module>23||!modules[module]||!parent||!topic)
+    throw Error('Incomplete Third Professional placement '+code);
    const subject=({'FM':'Family Medicine',Rh:'Medicine',Orth:'Surgery',S:'Surgery',M:'Medicine',CM:'Community Medicine',Ph:'Pharmacology',PS:'Patient Safety'})[code?.split('-')[1]] ??
      (code?.includes('-Pa-') && code!=='HIT-Pa-002'?'Pathology':old.subject);
-   const meta={block:module?'Block '+(7+Math.floor((module-12)/4)):'Additional practice',
-    section:module?'Module '+module+': '+modules[module]:'Additional practice',subject,parent,
-    discipline:old.discipline,topic,code:code||'',page,weight:null};
+   const meta={block:'Block '+(7+Math.floor((module-12)/4)),
+    section:'Module '+module+': '+modules[module],subject,parent,
+    discipline:old.discipline,topic,code,page,weight:null};
    const key=JSON.stringify([meta.block,meta.section,subject,parent,topic,code]);
    if(!groups.has(key))groups.set(key,{meta,rows:[]});
    groups.get(key).rows.push(q);
   }
  }
  const sorted=[...groups.values()].sort((a,b)=>{
-  const value=t=>[t.code?t.section:'ZZ',t.subject,t.parent,t.topic].join('/');
+  const value=t=>[t.section,t.subject,t.parent,t.topic].join('/');
   return value(a.meta).localeCompare(value(b.meta));
  });
  const topics=sorted.map(({meta,rows})=>({...meta,count:rows.length}));
