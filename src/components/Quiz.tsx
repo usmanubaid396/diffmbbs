@@ -1,3 +1,4 @@
+import { Review } from "./Review";
 import { useEffect, useState, useRef } from "react";
 import { ArrowLeft, ArrowRight, Clock, Grid3X3, X } from "lucide-react";
 import { firstYear } from "../programme";
@@ -33,6 +34,7 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
   // Fetch ahead only after the current question is available. Keep visited
   // questions for instant back navigation, scoring and review.
   useEffect(()=>{
+    if(done)return;
     let active=true;
     function fetchAt(i:number){
       session.get(i).then(item=>{
@@ -49,11 +51,10 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
     if(!q) fetchAt(index);
     else for(let i=index+1;i<Math.min(index+4,total);i++) fetchAt(i);
     return ()=>{active=false};
-  },[session,index,q,total,attempt]);
+  },[session,index,q,total,attempt,done]);
   const chosen=answers[index];
   const reveal=done || (!timed && !!chosen);
   const answered=Object.keys(answers).length;
-  const score=questions.filter((item,i)=>item && answers[i]===item.answer).length;
   const clock=[Math.floor(left/60),left%60].map(n=>String(n).padStart(2,"0")).join(":");
 
   function jump(i:number){
@@ -83,7 +84,14 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
     finish(true);
     jump(0);
   }
-  const graded=done || !timed;
+  if(done){
+    const year=session.first.pages?"First":session.first.code?"Third":"Final";
+    const title=year+" Professional · "+(timed?"Timed":"Tutor")+(timed && left===0?" · Time expired":"");
+    return <Review session={session} answers={answers} title={title} exit={exit} restart={()=>{
+      set({});jump(0);tick(total*60);deadline.current=Date.now()+total*60000;finish(false);
+    }}/>;
+  }
+  const graded=!timed;
   const states=questions.map((item,i)=>!answers[i] ? "Unanswered" :
     !graded ? "Answered" : answers[i]===item?.answer ? "Correct" : "Incorrect");
   const categories=graded ? ["Correct","Incorrect","Unanswered"] : ["Answered","Unanswered"];
@@ -92,18 +100,13 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
     <div className="quiz-page">
       <header>
         <div className="spread">
-          <button onClick={()=>done ? exit() : display("exit")}><ArrowLeft size={16}/> {done?"New quiz":"Exit"}</button>
-          {timed && !done ? <strong role="timer"><Clock size={15}/> {clock}</strong> :
-            <strong>{done?"Quiz review":"Tutor"}</strong>}
+          <button onClick={()=>display("exit")}><ArrowLeft size={16}/> Exit</button>
+          {timed ? <strong role="timer"><Clock size={15}/> {clock}</strong> :
+            <strong>Tutor</strong>}
           <button aria-label="Question map" aria-haspopup="dialog" onClick={()=>display("map")}><Grid3X3 size={16}/> Map</button>
         </div>
         <progress max={total} value={answered} aria-label="Answered"/>
       </header>
-      {done && <div className={paper.sheet+" results"} role="status">
-        <h2>{score} / {total} correct · {Math.round(score*100/total)}%</h2>
-        <p>{answered-score} incorrect · {total-answered} unanswered{timed && left===0?" · Time expired":""}</p>
-        <button onClick={()=>display("map")}>Review questions</button>
-      </div>}
       <dialog ref={dialog} className="quiz-dialog" aria-labelledby="panel-title">
         <div className="spread">
           <h2 id="panel-title">{panel==="map"?"Question map":panel==="submit"?"Submit quiz?":"Leave quiz?"}</h2>
@@ -138,7 +141,7 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
             <p>Couldn’t load this question. Check your connection and try again.</p>
             <button className="primary" onClick={()=>{setFailed(null);retry(n=>n+1)}}>Retry</button>
           </> : <p>Loading question…</p>}
-          {timed && !done && <small>Timer paused while loading</small>}
+          {timed && <small>Timer paused while loading</small>}
         </div> : <>
         <div className="quiz-topic">{q.subject} · {q.topic}</div>
         <h1 className="study-stem">{q.question}</h1>
@@ -167,9 +170,9 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
       </article>
       <nav className="spread" aria-label="Quiz navigation">
         <button disabled={!index} onClick={()=>jump(index-1)}><ArrowLeft size={16}/> Previous</button>
-        {!done && index<total-1 && <button onClick={()=>display("submit")}>Submit</button>}
+        {index<total-1 && <button onClick={()=>display("submit")}>Submit</button>}
         {index<total-1 ? <button className="primary" onClick={()=>jump(index+1)}>Next <ArrowRight size={16}/></button> :
-          <button className="primary" onClick={done?()=>display("map"):()=>display("submit")}>{done?"Review map":"Submit quiz"}</button>}
+          <button className="primary" onClick={()=>display("submit")}>Submit quiz</button>}
       </nav>
     </div>
   </main>

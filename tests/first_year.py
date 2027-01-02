@@ -70,8 +70,8 @@ with sync_playwright() as pw:
         assert not page.locator(".feedback").count()
         click("Submit quiz")
         page.locator("dialog .primary").click()
-        page.locator(".feedback").wait_for()
-        assert "Re-P-025" in page.locator(".feedback").inner_text()
+        page.locator(".feedback").first.wait_for()
+        assert "Re-P-025" in page.locator(".feedback").first.inner_text()
         assert not errors, errors
         print(width, "passed block, module, subject, search, combined topics, tutor, timed and references",flush=True)
         page.close()

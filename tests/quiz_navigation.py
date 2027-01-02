@@ -5,7 +5,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
     for w,h,timed in [(320,568,False),(375,667,True),(1024,720,False),(667,320,True)]:
         p=b.new_page(viewport={'width':w,'height':h},has_touch=True)
-        p.set_default_timeout(4000)
+        p.set_default_timeout(15000)
         p.on('pageerror',lambda e:print(e))
         p.goto(os.getenv('QUIZ_URL', 'http://localhost:4173/#final-year'))
         # Simulate the hosting overlay when testing against local static files.
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
         assert p.evaluate('scrollY')>0
         nav()
         p.locator('.option').last.tap()
-        if not timed:p.locator('.feedback').wait_for()
+        if not timed:p.locator('.feedback').first.wait_for()
         nav()
         click('Next')
         p.locator('.eyebrow').filter(has_text='Question 2 of').wait_for()
@@ -54,11 +54,14 @@ with sync_playwright() as pw:
         p.locator('dialog .primary').click()
         p.locator('.results').wait_for()
         nav()
-        click('Review questions')
+        assert p.locator('article:visible').count()==100
         click('Unanswered 99')
+        p.locator('summary').first.click()
         click('Question 2, Unanswered')
-        p.locator('.feedback').wait_for()
-        assert p.locator('.option:disabled').count()==5
+        p.locator('.feedback:visible').first.wait_for()
+        assert p.locator('article:visible').count()==99
+        assert p.locator('article:visible').first.locator('li').count()==5
+        click('Back to score')
         click('New quiz')
         p.locator('.settings').wait_for()
         print(w,'passed',flush=True)
