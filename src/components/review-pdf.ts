@@ -1,3 +1,49 @@
+// The DIFF. mark from public/favicon.svg, in its own 50 x 46 units.
+const MARK:[string,string][] = [
+  ["M1 43 24 3 31 15 15 43Z","#2476e6"],
+  ["M24 3 49 43H35L17 15Z","#164eb7"],
+  ["M17 43h16l-2.4-4.2H19.4zm4-7h8l-2.3-4h-3.4z","#164eb7"],
+];
+
+function drawBrand(context: CanvasRenderingContext2D, exam: string, size: number) {
+  context.save();
+  context.scale(size / 46, size / 46);
+  for (const [path, fill] of MARK) { context.fillStyle = fill; context.fill(new Path2D(path)); }
+  context.fillStyle = "#ffae32";
+  context.beginPath(); context.arc(41, 9, 5.2, 0, Math.PI * 2); context.fill();
+  context.fillStyle = "#102b57"; context.textBaseline = "alphabetic";
+  context.font = '800 34px "Inter Variable", Arial, sans-serif';
+  context.fillText("DIFF.", 58, 42);
+  const offset = 58 + context.measureText("DIFF. ").width;
+  context.font = '600 34px "Inter Variable", Arial, sans-serif';
+  context.fillText(exam, offset, 42);
+  context.restore();
+}
+
+// One transparent A4 sheet of repeated diagonal logos, reused on every page.
+async function watermark(exam: string) {
+  await Promise.all(["800", "600"].map(weight =>
+    document.fonts.load(weight + ' 34px "Inter Variable"').catch(() => [])));
+  const canvas = document.createElement("canvas");
+  const scale = 5; // pixels per mm
+  canvas.width = 210 * scale; canvas.height = 297 * scale;
+  const context = canvas.getContext("2d");
+  if (!context) throw new Error("Unable to prepare the watermark.");
+  context.scale(scale, scale);
+  context.globalAlpha = 0.11;
+  context.translate(105, 148.5);
+  context.rotate(-Math.PI / 6);
+  const size = 11, stepX = 78, stepY = 46;
+  for (let row = -5; row <= 5; row++) for (let column = -3; column <= 3; column++) {
+    context.save();
+    context.translate(column * stepX + (row % 2 ? stepX / 2 : 0) - 26, row * stepY - size / 2);
+    drawBrand(context, exam, size);
+    context.restore();
+  }
+  const image = canvas.toDataURL("image/png");
+  canvas.width = 0; canvas.height = 0;
+  return image;
+}
 
 // Render in an isolated document: the app's Tailwind colours (oklch / color-mix)
 // are unsupported by html2canvas and must never leak into the export.
@@ -109,8 +155,12 @@ export async function downloadReviewPdf(element: HTMLElement, title: string, onP
       y += 4;
     }
     const pages = pdf.getNumberOfPages();
+    const mark = await watermark(exam);
     for (let page = 1; page <= pages; page++) {
-      pdf.setPage(page); pdf.setFontSize(9); pdf.setTextColor(70);
+      pdf.setPage(page);
+      // Question images are opaque, so the watermark goes on top of them.
+      pdf.addImage(mark, "PNG", 0, 0, 210, pageHeight, "watermark", "FAST");
+      pdf.setFontSize(9); pdf.setTextColor(70);
       pdf.text(`DIFF. ${exam} | Quiz Review`, margin, pageHeight - 10);
       pdf.text(`${page} / ${pages}`, 198, pageHeight - 10, { align: "right" });
     }
