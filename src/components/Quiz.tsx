@@ -156,7 +156,6 @@ export function Quiz({session,timed,exit}:{session:Session;timed:boolean;exit:()
           {q.explanation && <p>{q.explanation}</p>}
           <small>{q.code?(q.pending?"Printed page · Reported by source":"Printed textbook reference"):q.pending?"Further reading · Page unverified":"Reference"}</small>
           <p>{q.reference} {q.code ? "" : q.note}</p>
-          {q.code && q.note && <small>Source · {q.note}</small>}
           {q.code && q.pages && <div className="outcome">
             <a target="_blank" rel="noopener noreferrer" href={firstYear+"#page="+parseInt(q.pages,10)}>
               UHS {q.code} · Curriculum p. {q.pages} ↗
