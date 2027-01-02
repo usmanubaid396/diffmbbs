@@ -59,7 +59,7 @@ export function Practice({first:yearOne=false,third=false}:{first?:boolean;third
     loading(true); fail(false);
     // Ticking every topic is equivalent to practising the whole subject.
     const key = third ? "diff.third.uhs3/"+pool.join(",") : modular ? "diff.first.v2/"+pool.join(",") :
-      "diff.final.v3/"+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
+      "diff.final.cp186/"+subject+"/"+(pool.length===list.length ? "" : pool.join(","));
     let seen:Seen | undefined;
     let seed = crypto.getRandomValues(new Uint32Array(1))[0], offset = 0;
     try {

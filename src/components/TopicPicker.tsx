@@ -56,7 +56,7 @@ export function TopicPicker({list,choices,toggle,clear,busy,searchUhs}:Props){
               const active=ids.filter(i=>choices.includes(i)).length;
               return <button key={t.i} aria-pressed={active===ids.length ? true : active ? "mixed" : false} onClick={()=>toggle(ids)}>
                 <span className="checkmark">{active===ids.length ? <Check size={14}/> : active ? "−" : null}</span>
-                <span>{t.topic}{t.code && <span className="lo-code">{t.code}</span>}</span><small>{t.count}</small>
+                <span>{t.topic}{searchUhs && t.code && <span className="lo-code">{t.code}</span>}</span><small>{t.count}</small>
               </button>
             })}
           </div>
